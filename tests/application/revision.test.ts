@@ -4,9 +4,16 @@ import { questionsNumbered } from '../domain/fixtures'
 
 const TODAY = new Date('2026-12-21T10:00:00')
 const keepOrder = <T>(items: readonly T[]): T[] => [...items]
-const begin = () => beginFlight(questionsNumbered(10), newProgress(), TODAY, keepOrder)
+const begin = () => beginFlight(questionsNumbered(10), 'air-law', newProgress(), TODAY, keepOrder)
 
 describe('Revision', () => {
+  it('only flies over the chosen subject', () => {
+    const weather = questionsNumbered(10, { theme: 'fronts' }).map((q) => ({ ...q, id: `w-${q.id}` }))
+    const flight = beginFlight([...questionsNumbered(10), ...weather], 'meteorology', newProgress(), TODAY, keepOrder)
+
+    expect(flight.questions.every((question) => question.theme === 'fronts')).toBe(true)
+  })
+
   it('counts each answer for mastery even when the flight is not finished', () => {
     const { progress } = answerQuestion(begin(), newProgress(), 0, TODAY)
 

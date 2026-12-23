@@ -1,5 +1,17 @@
-import type { Level, Theme } from '../domain/question'
+import type { Level, Subject, Theme } from '../domain/question'
 import type { Weather } from '../domain/weather'
+
+export const SUBJECT_LABELS: Record<Subject, string> = {
+  'air-law': 'Droit aérien',
+  'human-performance': 'Performance humaine',
+  meteorology: 'Météorologie',
+  communications: 'Communications',
+  navigation: 'Navigation',
+  'principles-of-flight': 'Principes du vol',
+  'operational-procedures': 'Procédures opérationnelles',
+  'performance-and-planning': 'Performances et préparation du vol',
+  'aircraft-knowledge': 'Connaissance de l’aéronef',
+}
 
 export const THEME_LABELS: Record<Theme, string> = {
   traffic: 'Priorités et signaux',
@@ -8,11 +20,17 @@ export const THEME_LABELS: Record<Theme, string> = {
   licences: 'Licences, médical et documents',
   information: 'Aérodromes et information aéronautique',
   safety: 'Détresse, interception et cadre international',
+  atmosphere: 'Atmosphère et altimétrie',
+  wind: 'Vent',
+  clouds: 'Nuages, brouillard et précipitations',
+  fronts: 'Masses d’air, fronts et pression',
+  hazards: 'Dangers pour le vol',
+  reports: 'Messages et cartes',
 }
 
 export const LEVEL_LABELS: Record<Level, string> = {
-  1: 'Connaître la règle',
-  2: 'Appliquer la règle',
+  1: 'Connaître',
+  2: 'Appliquer',
   3: 'Déjouer les pièges',
 }
 

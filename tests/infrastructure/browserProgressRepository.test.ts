@@ -31,13 +31,25 @@ describe('Browser progress repository', () => {
     const repository = browserProgressRepository(inMemoryStorage())
     const progress = {
       ...newProgress(),
-      exams: [{ takenAt: '2026-12-21T10:00:00.000Z', score: 15, passed: true }],
-      ongoingExam: beginExam(questionsNumbered(20), new Date('2026-12-22T10:00:00')),
+      exams: [{ subject: 'air-law' as const, takenAt: '2026-12-21T10:00:00.000Z', score: 15, asked: 20, passed: true }],
+      ongoingExam: beginExam('air-law', questionsNumbered(20), new Date('2026-12-22T10:00:00')),
     }
 
     repository.save(progress)
 
     expect(repository.load()).toEqual(progress)
+  })
+
+  it('reads exams saved when air law was the only subject', () => {
+    const { subject: _, ...ongoingExam } = beginExam('air-law', questionsNumbered(20), new Date('2026-12-22T10:00:00'))
+    const { mastery, logbook } = newProgress()
+    const exams = [{ takenAt: '2026-12-21T10:00:00.000Z', score: 15, passed: true }]
+    const storage = inMemoryStorage({ 'kpengla.progress': JSON.stringify({ mastery, logbook, exams, ongoingExam }) })
+
+    const progress = browserProgressRepository(storage).load()
+
+    expect(progress.exams[0]).toMatchObject({ subject: 'air-law', asked: 20, score: 15 })
+    expect(progress.ongoingExam?.subject).toBe('air-law')
   })
 
   it('reads progress saved before mock exams existed', () => {

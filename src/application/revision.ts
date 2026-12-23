@@ -3,18 +3,21 @@ import { answer, currentQuestion, takeOff, type Flight } from '../domain/flight'
 import { logFlight, type LogbookEntry } from '../domain/logbook'
 import { newMastery, recordAnswer, type Mastery } from '../domain/mastery'
 import type { Exam } from '../domain/exam'
-import type { Question } from '../domain/question'
+import { questionsOf, type Question, type Subject } from '../domain/question'
 
 export interface Progress {
   readonly mastery: Mastery
   readonly logbook: readonly LogbookEntry[]
   readonly exams: readonly ExamRecord[]
   readonly ongoingExam?: Exam
+  readonly subject: Subject
 }
 
 export interface ExamRecord {
+  readonly subject: Subject
   readonly takenAt: string
   readonly score: number
+  readonly asked: number
   readonly passed: boolean
 }
 
@@ -24,13 +27,19 @@ export interface ProgressRepository {
 }
 
 export function newProgress(): Progress {
-  return { mastery: newMastery(), logbook: [], exams: [] }
+  return { mastery: newMastery(), logbook: [], exams: [], subject: 'air-law' }
 }
 
-export function beginFlight(bank: readonly Question[], progress: Progress, on: Date, shuffle: Shuffle): Flight {
+export function beginFlight(
+  bank: readonly Question[],
+  subject: Subject,
+  progress: Progress,
+  on: Date,
+  shuffle: Shuffle,
+): Flight {
   if (progress.ongoingExam) throw new Error('No flight while an exam is under way')
 
-  return takeOff(prepareQuestions(bank, progress.mastery, on, shuffle))
+  return takeOff(prepareQuestions(questionsOf(bank, subject), progress.mastery, on, shuffle))
 }
 
 export function answerQuestion(

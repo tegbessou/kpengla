@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { isRight, QUESTIONS_PER_EXAM, resultOf, RIGHT_ANSWERS_TO_PASS, type Exam } from '../domain/exam'
+  import { isRight, resultOf, rightAnswersToPass, type Exam } from '../domain/exam'
   import { annotate } from '../domain/glossary'
   import { glossary } from '../infrastructure/glossary'
-  import { THEME_LABELS } from './labels'
+  import { SUBJECT_LABELS, THEME_LABELS } from './labels'
   import References from './References.svelte'
   import Vocabulary from './Vocabulary.svelte'
 
@@ -30,7 +30,7 @@
 <main>
   <h1 bind:this={heading} tabindex="-1">{result.passed ? 'Test en vol réussi' : 'Test en vol à repasser'}</h1>
   <p class="score">
-    {result.score} sur {QUESTIONS_PER_EXAM}. Il en faut {RIGHT_ANSWERS_TO_PASS}.
+    {SUBJECT_LABELS[exam.subject]} : {result.score} sur {exam.questions.length}. Il en faut {rightAnswersToPass(exam.subject)}.
   </p>
 
   <h2>Par thème</h2>

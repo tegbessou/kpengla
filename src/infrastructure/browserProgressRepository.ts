@@ -1,4 +1,5 @@
-import { newProgress, type Progress, type ProgressRepository } from '../application/revision'
+import { newProgress, type ExamRecord, type Progress, type ProgressRepository } from '../application/revision'
+import type { Exam } from '../domain/exam'
 
 const PROGRESS_KEY = 'kpengla.progress'
 const UNREADABLE_KEY = 'kpengla.progress.unreadable'
@@ -24,13 +25,33 @@ export function browserProgressRepository(storage: KeyValueStorage): ProgressRep
   }
 }
 
+type SavedExam<T> = Omit<T, 'subject' | 'asked'> & Partial<T>
+
+interface SavedProgress extends Partial<Omit<Progress, 'exams' | 'ongoingExam'>> {
+  readonly exams?: readonly SavedExam<ExamRecord>[]
+  readonly ongoingExam?: SavedExam<Exam>
+}
+
+const FIRST_SUBJECT = { subject: 'air-law', asked: 20 } as const
+
 function parseProgress(saved: string): Progress | undefined {
   try {
-    const candidate = JSON.parse(saved) as Partial<Progress> | null
-    const isComplete = candidate?.mastery?.themes && candidate.mastery.reviews && Array.isArray(candidate.logbook)
+    const candidate = JSON.parse(saved) as SavedProgress | null
+    if (!candidate?.mastery?.themes || !candidate.mastery.reviews || !Array.isArray(candidate.logbook)) return undefined
 
-    return isComplete ? { ...newProgress(), ...candidate } : undefined
+    const { exams, ongoingExam, ...rest } = candidate
+    return { ...newProgress(), ...rest, ...examsOf(exams, ongoingExam) }
   } catch {
     return undefined
   }
+}
+
+function examsOf(
+  exams: readonly SavedExam<ExamRecord>[] = [],
+  ongoingExam?: SavedExam<Exam>,
+): Pick<Progress, 'exams' | 'ongoingExam'> {
+  const completeExams = exams.map((exam) => ({ ...FIRST_SUBJECT, ...exam }))
+  if (!ongoingExam) return { exams: completeExams }
+
+  return { exams: completeExams, ongoingExam: { subject: FIRST_SUBJECT.subject, ...ongoingExam } }
 }

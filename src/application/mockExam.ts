@@ -2,14 +2,22 @@ import type { Shuffle } from '../domain/briefing'
 import { beginExam, choose, deadlineOf, isRight, isTimeUp, resultOf, submit, type Exam } from '../domain/exam'
 import { examReadiness, isExamOpen, prepareExam } from '../domain/examBriefing'
 import { reviewAnswer } from '../domain/mastery'
-import type { Question } from '../domain/question'
+import type { Question, Subject } from '../domain/question'
 import type { Progress } from './revision'
 
-export function startExam(bank: readonly Question[], progress: Progress, on: Date, shuffle: Shuffle): Progress {
+export function startExam(
+  bank: readonly Question[],
+  subject: Subject,
+  progress: Progress,
+  on: Date,
+  shuffle: Shuffle,
+): Progress {
   if (progress.ongoingExam) throw new Error('An exam is already under way')
-  if (!isExamOpen(examReadiness(bank, progress.mastery, on))) throw new Error('The exam is still locked')
+  if (!isExamOpen(examReadiness(bank, subject, progress.mastery, on))) throw new Error('The exam is still locked')
 
-  return { ...progress, ongoingExam: beginExam(prepareExam(bank, progress.mastery, shuffle), on) }
+  const questions = prepareExam(bank, subject, progress.mastery, shuffle)
+
+  return { ...progress, ongoingExam: beginExam(subject, questions, on) }
 }
 
 export function answerExam(progress: Progress, questionIndex: number, choiceIndex: number, on: Date): Progress {
@@ -28,9 +36,9 @@ export function handInExam(progress: Progress, on: Date): { progress: Progress; 
     (current, question, index) => reviewAnswer(current, question, isRight(exam, index), finishedOn),
     progress.mastery,
   )
-  const exams = [...progress.exams, { takenAt: exam.startedAt, score, passed }]
+  const examRecord = { subject: exam.subject, takenAt: exam.startedAt, score, asked: exam.questions.length, passed }
 
-  return { exam, progress: { ...progress, mastery, exams, ongoingExam: undefined } }
+  return { exam, progress: { ...progress, mastery, exams: [...progress.exams, examRecord], ongoingExam: undefined } }
 }
 
 function ongoingExamOf(progress: Progress): Exam {

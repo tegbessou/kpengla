@@ -1,7 +1,7 @@
 import coverage from '../../docs/couverture-droit-aerien.md?raw'
 import { describe, expect, it } from 'vitest'
 import { annotate } from '../../src/domain/glossary'
-import { THEMES, type Level, type Question } from '../../src/domain/question'
+import { questionsOf, SUBJECTS, THEMES_OF, type Level, type Question } from '../../src/domain/question'
 import { glossary } from '../../src/infrastructure/glossary'
 import { officialDocumentFor } from '../../src/infrastructure/officialDocuments'
 import { questionBank } from '../../src/infrastructure/questionBank'
@@ -16,7 +16,10 @@ function isExplainedAfterAnswering(word: string, question: Question): boolean {
 
 describe('Question bank', () => {
   it('offers at least two questions per theme and level', () => {
-    for (const theme of THEMES) {
+    const openThemes = SUBJECTS.filter((subject) => questionsOf(questionBank, subject).length > 0).flatMap(
+      (subject) => THEMES_OF[subject],
+    )
+    for (const theme of openThemes) {
       for (const level of LEVELS) {
         const available = questionBank.filter((question) => question.theme === theme && question.level === level)
         expect(available.length, `${theme}, level ${level}`).toBeGreaterThanOrEqual(2)
@@ -50,10 +53,14 @@ describe('Question bank', () => {
     expect(officialDocumentFor(reference)).toContain(document)
   })
 
-  it('places every question in the coverage table', () => {
+  it('places every air law question in the coverage table', () => {
     const covered = new Set([...coverage.matchAll(/`([a-z0-9-]+)`/g)].map((match) => match[1]))
 
-    expect([...covered].sort()).toEqual(questionBank.map((question) => question.id).sort())
+    expect([...covered].sort()).toEqual(
+      questionsOf(questionBank, 'air-law')
+        .map((question) => question.id)
+        .sort(),
+    )
   })
 
   it('gives each question its own id', () => {

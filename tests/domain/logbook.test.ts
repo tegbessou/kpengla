@@ -18,7 +18,7 @@ describe('Logbook', () => {
   it('records a landed flight and leaves from its destination', () => {
     const logbook = logFlight([], landed, TODAY)
 
-    expect(logbook[0]).toMatchObject({ status: 'landed', score: 10, answered: 10, from: 'LFLG' })
+    expect(logbook[0]).toMatchObject({ subject: 'air-law', status: 'landed', score: 10, answered: 10, from: 'LFLG' })
     expect(nextLeg(logbook).from.code).toBe(logbook[0]!.to)
   })
 

@@ -6,7 +6,7 @@
   import type { Flight } from './domain/flight'
   import { nextLeg, type Leg } from './domain/logbook'
   import type { Mastery } from './domain/mastery'
-  import type { Theme } from './domain/question'
+  import { questionsOf, SUBJECTS, type Subject, type Theme } from './domain/question'
   import { weatherOver } from './domain/weather'
   import { questionBank } from './infrastructure/questionBank'
   import { randomShuffle } from './infrastructure/randomShuffle'
@@ -33,9 +33,16 @@
   let now = $state.raw(new Date())
 
   const leg = $derived(nextLeg(progress.logbook))
-  const overallWeather = $derived(weatherOver(questionBank, progress.mastery, now))
+  const subject = $derived(progress.subject)
+  const subjects = $derived(
+    SUBJECTS.map((name) => {
+      const questions = questionsOf(questionBank, name)
 
-  const readiness = $derived(examReadiness(questionBank, progress.mastery, now))
+      return { subject: name, open: questions.length > 0, weather: weatherOver(questions, progress.mastery, now) }
+    }),
+  )
+  const subjectWeather = $derived(weatherOver(questionsOf(questionBank, subject), progress.mastery, now))
+  const readiness = $derived(examReadiness(questionBank, subject, progress.mastery, now))
 
   const examUnderWay = $derived(progress.ongoingExam !== undefined)
 
@@ -60,10 +67,14 @@
     progress = repository.load()
   }
 
+  function chooseSubject(chosen: Subject) {
+    record({ ...progress, subject: chosen })
+  }
+
   function goToExam() {
     now = new Date()
     if (!progress.ongoingExam && !isExamOpen(readiness)) return
-    if (!progress.ongoingExam) record(startExam(questionBank, progress, now, randomShuffle))
+    if (!progress.ongoingExam) record(startExam(questionBank, subject, progress, now, randomShuffle))
     sittingExam = true
     window.scrollTo({ top: 0 })
   }
@@ -90,7 +101,7 @@
   }
 
   function takeOff() {
-    const flight = beginFlight(questionBank, progress, new Date(), randomShuffle)
+    const flight = beginFlight(questionBank, subject, progress, new Date(), randomShuffle)
     outing = { flight, leg, masteryAtTakeOff: progress.mastery }
     window.scrollTo({ top: 0 })
   }
@@ -125,9 +136,19 @@
 {:else if sittingExam && progress.ongoingExam}
   <ExamScreen exam={progress.ongoingExam} {now} onanswer={answerInExam} onhandin={handIn} onleave={backToApron} />
 {:else if !outing}
-  <Apron {progress} {leg} {overallWeather} {weatherOf} {readiness} ontakeoff={takeOff} onexam={goToExam} />
+  <Apron
+    {progress}
+    {leg}
+    {subjects}
+    {subjectWeather}
+    {weatherOf}
+    {readiness}
+    onsubject={chooseSubject}
+    ontakeoff={takeOff}
+    onexam={goToExam}
+  />
 {:else if debriefing}
-  <Debriefing {...outing} mastery={progress.mastery} weather={overallWeather} onclose={backToApron} />
+  <Debriefing {...outing} mastery={progress.mastery} weather={subjectWeather} onclose={backToApron} />
 {:else}
-  <FlightScreen {...outing} weather={overallWeather} onanswer={answer} onfinish={debrief} onleave={backToApron} />
+  <FlightScreen {...outing} weather={subjectWeather} onanswer={answer} onfinish={debrief} onleave={backToApron} />
 {/if}

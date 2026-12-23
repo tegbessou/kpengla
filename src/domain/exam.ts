@@ -1,10 +1,26 @@
-import { THEMES, type Question, type Theme } from './question'
+import { THEMES_OF, type Question, type Subject, type Theme } from './question'
 
-export const QUESTIONS_PER_EXAM = 20
-export const RIGHT_ANSWERS_TO_PASS = 15
-export const EXAM_MINUTES = 30
+const SHARE_OF_RIGHT_ANSWERS_TO_PASS = 0.75
+
+export interface ExamFormat {
+  readonly questions: number
+  readonly minutes: number
+}
+
+export const EXAM_FORMATS: Readonly<Record<Subject, ExamFormat>> = {
+  'air-law': { questions: 20, minutes: 30 },
+  'human-performance': { questions: 12, minutes: 18 },
+  meteorology: { questions: 20, minutes: 30 },
+  communications: { questions: 8, minutes: 12 },
+  navigation: { questions: 20, minutes: 50 },
+  'principles-of-flight': { questions: 12, minutes: 18 },
+  'operational-procedures': { questions: 12, minutes: 18 },
+  'performance-and-planning': { questions: 12, minutes: 18 },
+  'aircraft-knowledge': { questions: 12, minutes: 18 },
+}
 
 export interface Exam {
+  readonly subject: Subject
   readonly questions: readonly Question[]
   readonly answers: readonly (number | null)[]
   readonly startedAt: string
@@ -23,12 +39,17 @@ export interface ExamResult {
   readonly byTheme: readonly ThemeScore[]
 }
 
-export function beginExam(questions: readonly Question[], on: Date): Exam {
-  if (questions.length !== QUESTIONS_PER_EXAM) {
-    throw new Error(`An exam needs ${QUESTIONS_PER_EXAM} questions, got ${questions.length}`)
+export function rightAnswersToPass(subject: Subject): number {
+  return Math.ceil(EXAM_FORMATS[subject].questions * SHARE_OF_RIGHT_ANSWERS_TO_PASS)
+}
+
+export function beginExam(subject: Subject, questions: readonly Question[], on: Date): Exam {
+  const expected = EXAM_FORMATS[subject].questions
+  if (questions.length !== expected) {
+    throw new Error(`An exam in ${subject} needs ${expected} questions, got ${questions.length}`)
   }
 
-  return { questions, answers: questions.map(() => null), startedAt: on.toISOString(), handedIn: false }
+  return { subject, questions, answers: questions.map(() => null), startedAt: on.toISOString(), handedIn: false }
 }
 
 export function choose(exam: Exam, questionIndex: number, choiceIndex: number, on: Date): Exam {
@@ -48,13 +69,13 @@ export function submit(exam: Exam): Exam {
 }
 
 export function deadlineOf(exam: Exam): Date {
-  return new Date(new Date(exam.startedAt).getTime() + EXAM_MINUTES * 60_000)
+  return new Date(new Date(exam.startedAt).getTime() + EXAM_FORMATS[exam.subject].minutes * 60_000)
 }
 
 export function remainingSeconds(exam: Exam, on: Date): number {
   const secondsToDeadline = Math.ceil((deadlineOf(exam).getTime() - on.getTime()) / 1000)
 
-  return Math.min(EXAM_MINUTES * 60, Math.max(0, secondsToDeadline))
+  return Math.min(EXAM_FORMATS[exam.subject].minutes * 60, Math.max(0, secondsToDeadline))
 }
 
 export function isTimeUp(exam: Exam, on: Date): boolean {
@@ -71,10 +92,12 @@ export function isRight(exam: Exam, questionIndex: number): boolean {
 export function resultOf(exam: Exam): ExamResult {
   if (!exam.handedIn) throw new Error('This exam is still under way')
 
-  const byTheme = THEMES.map((theme) => scoreOn(exam, theme)).filter((themeScore) => themeScore.asked > 0)
+  const byTheme = THEMES_OF[exam.subject]
+    .map((theme) => scoreOn(exam, theme))
+    .filter((themeScore) => themeScore.asked > 0)
   const score = byTheme.reduce((total, themeScore) => total + themeScore.right, 0)
 
-  return { score, passed: score >= RIGHT_ANSWERS_TO_PASS, byTheme }
+  return { score, passed: score >= rightAnswersToPass(exam.subject), byTheme }
 }
 
 function scoreOn(exam: Exam, theme: Theme): ThemeScore {
