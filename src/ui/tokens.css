@@ -1,0 +1,81 @@
+@import '@fontsource/barlow/latin-400.css';
+@import '@fontsource/barlow/latin-600.css';
+@import '@fontsource/barlow-condensed/latin-600.css';
+
+:root {
+  --ink: #16233b;
+  --ink-soft: #48566b;
+  --ground: #eef3f5;
+  --surface: #ffffff;
+  --line: #c5d0d8;
+  --emphasis: #f2b632;
+  --right: #1e6b4a;
+  --right-ground: #e0f1e8;
+  --wrong: #b3261e;
+  --wrong-ground: #fbe6e3;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+  --space-6: 64px;
+
+  --text-small: 0.9375rem;
+  --text-body: 1.0625rem;
+  --text-lead: 1.375rem;
+  --text-title: 1.75rem;
+  --text-display: clamp(2.75rem, 9vw, 5rem);
+
+  --font-body: 'Barlow', system-ui, sans-serif;
+  --font-title: 'Barlow Condensed', 'Barlow', system-ui, sans-serif;
+  --radius: 6px;
+  --touch: 48px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 var(--text-body) / 1.5 var(--font-body);
+}
+
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+
+h2 { font: 600 var(--text-title) / 1.15 var(--font-title); }
+
+button {
+  min-height: var(--touch);
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible { outline: 3px solid var(--emphasis); outline-offset: 2px; box-shadow: 0 0 0 2px var(--ink); }
+
+.primary {
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+}
+.primary:hover { background: #26395c; }
+
+.quiet {
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.quiet:hover { color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
