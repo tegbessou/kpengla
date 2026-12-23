@@ -26,6 +26,14 @@ export const meteorologyQuestions = [
       explanation: 'L’atmosphère standard perd 6,5 °C par 1 000 m, soit près de 2 °C par 1 000 ft.',
       references: ['FAA, Aviation Weather Handbook, chap. 4'],
     },
+    {
+      id: 'atmosphere-inversion',
+      statement: 'Qu’est-ce qu’une inversion de température ?',
+      right: 'Une couche où la température augmente avec l’altitude',
+      wrong: ['Une couche où la température baisse très vite', 'Un passage de l’été à l’hiver', 'Une chute brutale de la pression'],
+      explanation: 'Elle se forme souvent près du sol, par nuit claire et vent faible. L’air y est très stable.',
+      references: ['FAA, Aviation Weather Handbook, chap. 5'],
+    },
   ]),
   ...questionsOn('atmosphere', 2, [
     {
@@ -59,6 +67,14 @@ export const meteorologyQuestions = [
       wrong: ['720 ft', '1 000 ft', '2 000 ft'],
       explanation: 'Il manque 10 hPa pour atteindre 1013. À 28 ft par hPa, cela fait 280 ft à ajouter.',
       references: ['Écart de 28 ft par hPa : méthode usuelle de calcul'],
+    },
+    {
+      id: 'atmosphere-maritime-air-mass',
+      statement: 'De l’air polaire sec passe longuement sur une mer plus chaude. Que devient-il à la base ?',
+      right: 'Plus chaud, plus humide et plus instable',
+      wrong: ['Plus froid, plus sec et plus stable', 'Plus chaud, plus sec et plus stable', 'Il ne change pas'],
+      explanation: 'La mer lui cède chaleur et vapeur d’eau : attendez-vous à des cumulus et à des averses en arrivant sur la côte.',
+      references: ['FAA, Aviation Weather Handbook, chap. 11'],
     },
   ]),
   ...questionsOn('atmosphere', 3, [
@@ -456,6 +472,22 @@ export const meteorologyQuestions = [
       explanation: 'La visibilité s’exprime en mètres. 9999 est le code pour 10 km et au-delà.',
       references: ['Météo-France, Guide aviation 2024, p. 16'],
     },
+    {
+      id: 'reports-metar-negative-temperature',
+      statement: 'Un METAR contient « 02/M01 ». Que signifie ce groupe ?',
+      right: 'Température 2 °C, point de rosée −1 °C',
+      wrong: ['Température 2 °C, minimum prévu 1 °C', 'Vent de 2 kt, maximum 1 kt', 'Température −2 °C, point de rosée 1 °C'],
+      explanation: 'La lettre M indique une valeur négative. Un faible écart entre les deux valeurs annonce un risque de brume ou de brouillard.',
+      references: ['Météo-France, Guide aviation 2024'],
+    },
+    {
+      id: 'reports-metar-qnh',
+      statement: 'Un METAR contient « Q0995 ». Que signifie ce groupe ?',
+      right: 'QNH de 995 hPa',
+      wrong: ['Nuages à 9 950 ft', 'Visibilité de 995 m', 'QNH de 1009,5 hPa'],
+      explanation: 'La valeur est arrondie à l’hectopascal inférieur.',
+      references: ['Météo-France, Guide aviation 2024'],
+    },
   ]),
   ...questionsOn('reports', 2, [
     {
@@ -490,6 +522,38 @@ export const meteorologyQuestions = [
       explanation: 'BECMG annonce une évolution durable. BKN008 : 5 à 7 huitièmes de nuages à 800 ft. Après 19 h, les nouvelles conditions restent valables jusqu’à la fin du TAF, sauf autre changement.',
       references: ['Météo-France, Guide aviation 2024, p. 21'],
     },
+    {
+      id: 'reports-runway-visual-range',
+      statement: 'Un METAR contient « R18/1000D ». Que signifie ce groupe ?',
+      right: 'Portée visuelle de 1 000 m sur la piste 18, en baisse',
+      wrong: ['Piste 18 longue de 1 000 m, dégagée', 'Portée visuelle de 1 000 m sur la piste 18, stable', 'Plafond de 1 000 ft au-dessus de la piste 18'],
+      explanation: 'La dernière lettre donne la tendance : D en baisse, U en hausse, N sans changement.',
+      references: ['Météo-France, Guide aviation 2024'],
+    },
+    {
+      id: 'reports-from-group',
+      statement: 'Un TAF contient « FM301800 32015KT 4000 SHRA ». Que se passe-t-il le 30 à 18 h UTC ?',
+      right: 'De nouvelles conditions remplacent les précédentes',
+      wrong: ['Des conditions passagères durent moins d’une heure', 'La validité du TAF se termine', 'Une observation confirme la prévision'],
+      explanation: 'FM veut dire « à partir de ». Tout ce qui précède ne compte plus : ici, vent du 320° à 15 kt (KT), visibilité de 4 000 m et averses de pluie (SHRA).',
+      references: ['Météo-France, Guide aviation 2024'],
+    },
+    {
+      id: 'reports-probability-group',
+      statement: 'Un TAF contient « PROB40 TEMPO 2805/2807 0500 FZFG ». Comment le comprendre ?',
+      right: '40 % de risque de brouillard givrant passager, à 500 m de visibilité',
+      wrong: ['Brouillard givrant certain pendant 40 minutes', '40 % du ciel couvert de brouillard givrant', 'Brouillard givrant à 40 NM, visibilité 5 km'],
+      explanation: 'PROB40 donne la probabilité, TEMPO le caractère passager, FZFG le brouillard givrant. La période va du 28 à 5 h au 28 à 7 h UTC. En VFR, 40 % suffit à prévoir un autre plan.',
+      references: ['Météo-France, Guide aviation 2024'],
+    },
+    {
+      id: 'reports-metar-variable-wind',
+      statement: 'Un METAR contient « VRB02KT ». Que signifie ce groupe ?',
+      right: 'Vent faible de 2 kt, de direction variable',
+      wrong: ['Vent en rafales jusqu’à 20 kt', 'Vent du 020°, de force variable', 'Vent variable à partir de 2 000 ft'],
+      explanation: 'VRB veut dire variable, et KT nœuds. Regardez la manche à air avant de choisir la piste : le vent peut tourner pendant le roulage.',
+      references: ['Météo-France, Guide aviation 2024'],
+    },
   ]),
   ...questionsOn('reports', 3, [
     {
@@ -515,6 +579,22 @@ export const meteorologyQuestions = [
       wrong: ['Le METAR', 'Le TAF', 'Le NOTAM'],
       explanation: 'Le SIGMET est émis pour une région d’information de vol et précise où se trouve le phénomène dangereux. METAR et TAF concernent un aérodrome.',
       references: ['Météo-France, Guide aviation 2024, p. 23'],
+    },
+    {
+      id: 'reports-automatic-metar-and-storms',
+      statement: 'Un METAR porte la mention AUTO et le code NCD. Pouvez-vous en conclure qu’aucun cumulonimbus n’est présent ?',
+      right: 'Non, NCD signifie que le système n’en détecte pas',
+      wrong: ['Oui, NCD signifie ciel entièrement clair', 'Oui, un METAR AUTO signale toujours les orages', 'Non, NCD annonce au contraire un cumulonimbus'],
+      explanation: 'AUTO : aucun observateur n’a complété la mesure. NCD : aucun nuage n’est détecté en dessous de 1 500 m ou de l’altitude minimale de secteur, et le système ne sait pas voir les cumulonimbus. Consultez aussi TEMSI, radar et TAF.',
+      references: ['Météo-France, Guide aviation 2024'],
+    },
+    {
+      id: 'reports-temsi-fixed-time',
+      statement: 'Vous volez de 13 h 15 à 14 h 45 UTC. Les cartes TEMSI France sont établies pour 12 h et 15 h UTC. Laquelle consulter ?',
+      right: 'Les deux, puis comparer l’évolution',
+      wrong: ['Celle de 12 h, la seule déjà commencée', 'Celle de 15 h, valable pour les trois heures qui précèdent', 'Aucune, le vol tombe entre les deux'],
+      explanation: 'Une TEMSI décrit le temps prévu à une heure fixe, et non sur une période. Votre vol se situe entre deux images.',
+      references: ['Météo-France, Guide aviation 2024'],
     },
   ]),
 ]
