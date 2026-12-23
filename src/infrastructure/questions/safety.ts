@@ -26,6 +26,22 @@ export const safetyQuestions = [
       explanation: 'L’enquête de sécurité a pour unique objectif la prévention. Elle ne détermine ni fautes ni responsabilités.',
       references: ['Règlement 996/2010, art. 1er'],
     },
+    {
+      id: 'safety-security-definition',
+      statement: 'En aviation, contre quoi la sûreté protège-t-elle ?',
+      right: 'Les actes d’intervention illicite',
+      wrong: ['Les pannes mécaniques', 'Les erreurs de pilotage', 'Les phénomènes météorologiques'],
+      explanation: 'La sûreté vise les actes malveillants, comme un détournement. La sécurité, elle, concerne la prévention des accidents.',
+      references: ['Règlement 300/2008, art. 3'],
+    },
+    {
+      id: 'safety-ground-signal-v',
+      statement: 'Des survivants ont tracé un grand V au sol. Que demandent-ils ?',
+      right: 'De l’assistance',
+      wrong: ['Une assistance médicale', 'De l’eau et de la nourriture', 'De ne pas atterrir ici'],
+      explanation: 'V : besoin d’assistance. X : besoin d’assistance médicale. N : non. Y : oui. Une flèche montre la direction prise.',
+      references: ['OACI, annexe 12, appendice, § 2.1'],
+    },
   ]),
   ...questionsOn('safety', 2, [
     {
@@ -51,6 +67,22 @@ export const safetyQuestions = [
       wrong: ['Belge', 'Suisse', 'Belge et française'],
       explanation: 'Un aéronef a la nationalité de l’État où il est immatriculé, et il ne peut être valablement immatriculé dans plusieurs États à la fois.',
       references: ['Convention de Chicago, art. 17 et 18'],
+    },
+    {
+      id: 'safety-acknowledging-ground-signal',
+      statement: 'De jour, vous survolez des survivants qui ont tracé un X au sol. Comment leur montrez-vous que vous avez compris ?',
+      right: 'Vous balancez les ailes',
+      wrong: ['Vous allumez deux fois les feux de navigation', 'Vous faites un cercle complet par la droite', 'Vous sortez puis rentrez les volets'],
+      explanation: 'De jour, vous balancez les ailes. De nuit, vous éteignez et rallumez deux fois les phares d’atterrissage ou, à défaut, les feux de navigation. Le X demande une assistance médicale.',
+      references: ['OACI, annexe 12, appendice, § 2.1', 'OACI, annexe 12, appendice, § 3.1'],
+    },
+    {
+      id: 'safety-overdue-aircraft',
+      statement: 'Un avion sous plan de vol n’est pas arrivé 30 minutes après la dernière heure prévue. Personne n’a de nouvelles et on doute de sa sécurité. Quelle phase est déclenchée en premier ?',
+      right: 'La phase d’incertitude',
+      wrong: ['La phase d’alerte', 'La phase de détresse', 'Aucune avant 60 minutes'],
+      explanation: 'Les phases se suivent : incertitude, puis alerte si les recherches d’information échouent, puis détresse. D’où l’importance de clore votre plan de vol.',
+      references: ['Règlement 2020/469, ATS.TR.405 a)'],
     },
   ]),
   ...questionsOn('safety', 3, [
@@ -85,6 +117,22 @@ export const safetyQuestions = [
       wrong: ['Pour que l’aéro-club reprenne ses vols', 'Pour mettre l’épave à l’abri de la pluie', 'Pour récupérer vos affaires personnelles'],
       explanation: 'Le site reste en l’état jusqu’à l’arrivée des enquêteurs. On n’y touche que pour des raisons de sécurité, pour secourir des blessés, ou avec l’autorisation des responsables du site.',
       references: ['Règlement 996/2010, art. 13'],
+    },
+    {
+      id: 'safety-cleared-but-not-landed',
+      statement: 'Un avion autorisé à atterrir ne s’est pas posé 5 minutes après l’heure prévue, et la radio reste muette. Quelle phase s’applique ?',
+      right: 'La phase d’alerte, sans passer par l’incertitude',
+      wrong: ['La phase d’incertitude, pendant 30 minutes', 'La phase de détresse, immédiatement', 'Aucune tant que son carburant n’est pas épuisé'],
+      explanation: 'Le délai de 30 minutes vaut pour l’incertitude. Un avion autorisé à atterrir, non posé après 5 minutes et injoignable, relève directement de la phase d’alerte.',
+      references: ['Règlement 2020/469, ATS.TR.405 a)'],
+    },
+    {
+      id: 'safety-witness-of-distress',
+      statement: 'Vous êtes le premier à voir un avion accidenté, et vous avez transmis sa position. Votre sécurité et votre carburant le permettent. Que faites-vous ensuite ?',
+      right: 'Vous le gardez en vue jusqu’à ce que le centre de sauvetage vous libère',
+      wrong: ['Vous reprenez votre route, puisque la position est transmise', 'Vous vous posez à côté dans tous les cas', 'Vous quittez la zone pour laisser la place aux secours'],
+      explanation: 'Vous restez en vue jusqu’à être contraint de partir ou informé que votre présence n’est plus nécessaire. Vous suivez aussi les instructions du centre de sauvetage ou du contrôle.',
+      references: ['OACI, annexe 12, § 5.6.2'],
     },
   ]),
 ]

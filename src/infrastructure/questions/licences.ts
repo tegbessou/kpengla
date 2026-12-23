@@ -34,6 +34,14 @@ export const licencesQuestions = [
       explanation: 'Ces trois décollages, approches et atterrissages se font sur un aéronef de même type ou de même classe. Le nombre d’heures ne compte pas pour cette règle.',
       references: ['FCL.060 b) 1)'],
     },
+    {
+      id: 'licences-language-level',
+      statement: 'Quel niveau minimum de compétence linguistique faut-il pour utiliser la radio avec votre licence ?',
+      right: 'Niveau 4, dit opérationnel',
+      wrong: ['Niveau 2', 'Niveau 3', 'Niveau 6, dit expert'],
+      explanation: 'Le niveau 4 est le minimum. Il est inscrit sur la licence, avec la langue et la date de validité.',
+      references: ['FCL.055, modifié par le règlement 2019/1747'],
+    },
   ]),
   ...questionsOn('licences', 2, [
     {
@@ -60,6 +68,14 @@ export const licencesQuestions = [
       explanation: 'Classe 2 : 60 mois avant 40 ans, 24 mois de 40 à 50 ans, 12 mois après 50 ans.',
       references: ['MED.A.045 a) 3)'],
     },
+    {
+      id: 'licences-language-validity',
+      statement: 'Votre licence porte une compétence linguistique de niveau 4. Au bout de combien de temps doit-elle être réévaluée ?',
+      right: '4 ans',
+      wrong: ['2 ans', '6 ans', 'Jamais'],
+      explanation: 'Niveau 4 : tous les 4 ans. Niveau 5 : tous les 6 ans. Seul le niveau 6, dit expert, n’est pas réévalué.',
+      references: ['FCL.055, modifié par le règlement 2019/1747'],
+    },
   ]),
   ...questionsOn('licences', 3, [
     {
@@ -85,6 +101,14 @@ export const licencesQuestions = [
       wrong: ['Le certificat d’immatriculation', 'Le certificat de navigabilité', 'Le certificat d’assurance'],
       explanation: 'Pour un tel vol, les certificats, la licence radio, l’assurance et le carnet de route peuvent rester dans les bureaux de l’aérodrome. Le manuel de vol n’est pas dans cette liste.',
       references: ['NCO.GEN.135 a) et b)'],
+    },
+    {
+      id: 'licences-language-abroad',
+      statement: 'Votre licence ne porte qu’une compétence en français, de niveau 6. Pour votre vol, les échanges radio se feront en anglais. Pouvez-vous le faire comme seul pilote ?',
+      right: 'Non, il vous faut une compétence valide en anglais',
+      wrong: ['Oui, le niveau 6 vaut pour toutes les langues', 'Oui, si le vol a lieu de jour en VFR', 'Oui, si vous avez déposé un plan de vol'],
+      explanation: 'La compétence doit porter sur l’anglais ou sur la langue utilisée à la radio pendant le vol. Ici, les deux conduisent à l’anglais.',
+      references: ['FCL.055, modifié par le règlement 2019/1747'],
     },
   ]),
 ]

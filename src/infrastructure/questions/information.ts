@@ -28,6 +28,22 @@ export const informationQuestions = [
       explanation: 'Deux diagonales : atterrissage interdit. Une seule diagonale : précautions spéciales à prendre en approche et à l’atterrissage.',
       references: ['SERA, appendice 1, § 3.2.1', 'SERA, appendice 1, § 3.2.2'],
     },
+    {
+      id: 'information-runway-edge-lights',
+      statement: 'La nuit, de quelle couleur sont en règle générale les feux de bord de piste ?',
+      right: 'Blancs',
+      wrong: ['Bleus', 'Verts', 'Rouges'],
+      explanation: 'Les bords de piste sont blancs. Ils peuvent être rouges avant un seuil décalé, et jaunes sur la dernière partie de la piste.',
+      references: ['OACI, annexe 14, § 5.3.9.7'],
+    },
+    {
+      id: 'information-taxiway-edge-lights',
+      statement: 'La nuit, de quelle couleur sont les feux de bord des voies de circulation ?',
+      right: 'Bleus',
+      wrong: ['Blancs', 'Verts', 'Jaunes'],
+      explanation: 'Bleu pour le bord des voies de circulation, blanc pour le bord de piste. Cette différence évite de confondre une voie avec une piste.',
+      references: ['OACI, annexe 14, § 5.3.18.7'],
+    },
   ]),
   ...questionsOn('information', 2, [
     {
@@ -62,6 +78,22 @@ export const informationQuestions = [
       explanation: 'Une seule diagonale signale un mauvais état de l’aire de manœuvre, ou une autre raison d’être prudent en approche et à l’atterrissage. Avec deux diagonales, l’atterrissage est interdit.',
       references: ['SERA, appendice 1, § 3.2.2'],
     },
+    {
+      id: 'information-red-sign',
+      statement: 'En roulant sur un aérodrome contrôlé, vous arrivez devant un panneau rouge à inscription blanche. Que faites-vous ?',
+      right: 'Vous ne le dépassez pas sans autorisation de la tour',
+      wrong: ['Vous continuez, il indique seulement votre position', 'Vous continuez en roulant plus lentement', 'Vous faites demi-tour, la voie est fermée'],
+      explanation: 'Blanc sur rouge : c’est un panneau d’obligation. Il marque un emplacement à ne pas franchir sans autorisation de la tour, comme l’entrée d’une piste.',
+      references: ['OACI, annexe 14, § 5.4.2.1', 'OACI, annexe 14, § 5.4.2.12'],
+    },
+    {
+      id: 'information-green-row',
+      statement: 'De nuit, en finale, vous voyez une rangée de feux verts en travers de la piste. Que marque-t-elle ?',
+      right: 'Le seuil de piste',
+      wrong: ['L’extrémité opposée de la piste', 'Un point d’attente', 'Le début d’une voie de circulation'],
+      explanation: 'Les feux de seuil sont verts, vus depuis l’approche. Les feux d’extrémité de piste sont rouges, vus depuis la piste.',
+      references: ['OACI, annexe 14, § 5.3.10.9', 'OACI, annexe 14, § 5.3.11.4'],
+    },
   ]),
   ...questionsOn('information', 3, [
     {
@@ -87,6 +119,22 @@ export const informationQuestions = [
       wrong: ['Une piste fermée', 'Un point d’attente avant piste', 'Une zone réservée aux planeurs'],
       explanation: 'La couleur indique ce qui est fermé : croix blanches sur une piste, croix jaunes sur une voie de circulation.',
       references: ['SERA, appendice 1, § 3.2.5'],
+    },
+    {
+      id: 'information-displaced-threshold-lights',
+      statement: 'De nuit, en finale, vous voyez des feux de bord rouges, puis une rangée de feux verts, puis des feux de bord blancs. Où pouvez-vous poser les roues ?',
+      right: 'Seulement après les feux verts',
+      wrong: ['Dès le début des feux rouges', 'Entre les feux rouges et les feux verts', 'Nulle part, la piste est fermée'],
+      explanation: 'Le seuil est décalé. La partie bordée de rouge, vue de l’approche, précède le seuil et n’est pas utilisable pour l’atterrissage.',
+      references: ['OACI, annexe 14, § 5.3.9.7 a)', 'OACI, annexe 14, § 5.3.10.9'],
+    },
+    {
+      id: 'information-yellow-on-black-sign',
+      statement: 'En roulant, vous voyez un panneau noir portant la lettre B en jaune. Que vous indique-t-il ?',
+      right: 'Vous êtes sur la voie B',
+      wrong: ['La voie B est à la prochaine intersection', 'Vous devez attendre avant d’entrer sur la voie B', 'La voie B est fermée'],
+      explanation: 'Jaune sur noir : panneau d’emplacement, il dit où vous êtes. Noir sur jaune : il indique une direction ou une destination.',
+      references: ['OACI, annexe 14, § 5.4.3.25', 'OACI, annexe 14, § 5.4.3.26'],
     },
   ]),
 ]

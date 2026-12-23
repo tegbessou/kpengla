@@ -10,9 +10,9 @@ const LEVELS: Level[] = [1, 2, 3]
 const EXPLAINED_AFTER_ANSWERING = ['PAN', 'FUEL', 'ROGER']
 
 describe('Question bank', () => {
-  it('holds twenty questions per level', () => {
+  it('holds twenty-five questions per level', () => {
     for (const level of LEVELS) {
-      expect(questionBank.filter((question) => question.level === level)).toHaveLength(20)
+      expect(questionBank.filter((question) => question.level === level)).toHaveLength(25)
     }
   })
 
