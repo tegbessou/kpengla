@@ -88,7 +88,7 @@ export const proceduresQuestions = [
     },
     {
       id: 'procedures-below-transition-altitude',
-      statement: 'L’altitude de transition est de 5 000 ft et vous croisez à 4 500 ft AMSL. Comment indiquez-vous votre position verticale ?',
+      statement: 'L’altitude de transition est de 5 000 ft et vous croisez 500 ft plus bas. Comment indiquez-vous votre position verticale ?',
       right: 'En altitude, avec le QNH',
       wrong: ['En niveau de vol, FL 045', 'En hauteur au-dessus du sol', 'En altitude, avec 1013,2 hPa'],
       explanation: 'À l’altitude de transition et au-dessous, la position verticale s’exprime en altitude. FL 045 supposerait un calage à 1013,2 hPa.',

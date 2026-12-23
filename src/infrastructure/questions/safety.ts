@@ -90,7 +90,7 @@ export const safetyQuestions = [
       right: 'La phase d’incertitude',
       wrong: ['La phase d’alerte', 'La phase de détresse', 'Aucune avant 60 minutes'],
       explanation: 'Les phases se suivent : incertitude, puis alerte si les recherches d’information échouent, puis détresse. D’où l’importance de clore votre plan de vol.',
-      references: ['Règlement 2020/469, ATS.TR.405 a)'],
+      references: ['Règlement 2017/373, ATS.TR.405 a)'],
     },
     {
       id: 'safety-hearing-a-distress-call',
@@ -98,7 +98,15 @@ export const safetyQuestions = [
       right: 'Vous en accusez réception et notez la position donnée',
       wrong: ['Vous restez silencieux pour ne pas gêner', 'Vous changez de fréquence', 'Vous vous posez pour téléphoner aux secours'],
       explanation: 'Vous accusez réception, notez la position, puis transmettez tout au centre de sauvetage ou au contrôle. Vous pouvez ensuite vous diriger vers le lieu en attendant des instructions.',
-      references: ['OACI, annexe 12, § 5.7'],
+      references: ['OACI, annexe 12, § 5.7.1'],
+    },
+    {
+      id: 'safety-national-differences',
+      statement: 'Un État ne peut pas appliquer une norme de l’OACI. Que prévoit la convention de Chicago ?',
+      right: 'Il notifie à l’OACI la différence avec sa propre pratique',
+      wrong: ['Il est exclu de l’OACI', 'Il doit appliquer la norme sans exception', 'Il n’a aucune démarche à faire'],
+      explanation: 'Un État peut s’écarter d’une norme, à condition de notifier la différence à l’OACI. Il faut donc vérifier les règles locales avant un vol à l’étranger.',
+      references: ['Convention de Chicago, art. 38'],
     },
   ]),
   ...questionsOn('safety', 3, [
@@ -140,7 +148,7 @@ export const safetyQuestions = [
       right: 'La phase d’alerte, sans passer par l’incertitude',
       wrong: ['La phase d’incertitude, pendant 30 minutes', 'La phase de détresse, immédiatement', 'Aucune tant que son carburant n’est pas épuisé'],
       explanation: 'Le délai de 30 minutes vaut pour l’incertitude. Un avion autorisé à atterrir, non posé après 5 minutes et injoignable, relève directement de la phase d’alerte.',
-      references: ['Règlement 2020/469, ATS.TR.405 a)'],
+      references: ['Règlement 2017/373, ATS.TR.405 a)'],
     },
     {
       id: 'safety-witness-of-distress',
@@ -165,14 +173,6 @@ export const safetyQuestions = [
       wrong: ['Non, une autorisation est toujours nécessaire', 'Oui, et cet État ne peut rien exiger', 'Oui, mais seulement s’il ne se pose pas'],
       explanation: 'Le vol non régulier a le droit de survol et d’escale non commerciale, dans le respect de la convention. Chaque État garde sa souveraineté et peut exiger un atterrissage.',
       references: ['Convention de Chicago, art. 1er et 5'],
-    },
-    {
-      id: 'safety-national-differences',
-      statement: 'Un État ne peut pas appliquer une norme de l’OACI. Que prévoit la convention de Chicago ?',
-      right: 'Il notifie à l’OACI la différence avec sa propre pratique',
-      wrong: ['Il est exclu de l’OACI', 'Il doit appliquer la norme sans exception', 'Il n’a aucune démarche à faire'],
-      explanation: 'Un État peut s’écarter d’une norme, à condition de notifier la différence à l’OACI. Il faut donc vérifier les règles locales avant un vol à l’étranger.',
-      references: ['Convention de Chicago, art. 38'],
     },
   ]),
 ]

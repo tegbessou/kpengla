@@ -78,7 +78,7 @@ export const trafficQuestions = [
     },
     {
       id: 'traffic-anticollision-by-day',
-      statement: 'Vous volez de jour avec un avion équipé de feux anticollision réglementaires. Devez-vous les allumer ?',
+      statement: 'Vous volez de jour avec un avion équipé de feux anticollision à éclats réglementaires. Devez-vous les allumer ?',
       right: 'Oui, sauf s’ils vous gênent ou risquent d’éblouir quelqu’un',
       wrong: ['Non, ils ne sont obligatoires que de nuit', 'Oui, sans aucune exception', 'Seulement si la visibilité est inférieure à 5 km'],
       explanation: 'Un avion qui en est équipé les allume aussi de jour. Le pilote peut les éteindre ou les atténuer s’ils gênent son travail ou éblouissent un observateur.',
@@ -120,9 +120,9 @@ export const trafficQuestions = [
     },
     {
       id: 'traffic-dazzling-strobes',
-      statement: 'De nuit, à l’arrêt, vos feux à éclats éblouissent le pilote voisin. Que permet la règle ?',
-      right: 'De les éteindre ou d’en réduire l’intensité',
-      wrong: ['Rien, ils doivent rester allumés de nuit', 'De les éteindre seulement avec l’accord de la tour', 'D’éteindre aussi les feux de navigation'],
+      statement: 'De nuit, à l’arrêt, vos feux à éclats éblouissent le pilote voisin. Lesquels de vos feux pouvez-vous éteindre pour cette raison ?',
+      right: 'Les feux à éclats seulement',
+      wrong: ['Les feux à éclats et les feux de navigation', 'Les feux de navigation seulement', 'Aucun, tous doivent rester allumés la nuit'],
       explanation: 'La permission vise les feux à éclats qui gênent le pilote ou éblouissent quelqu’un à l’extérieur. Elle ne s’étend pas aux feux de navigation.',
       references: ['SERA.3215 e)'],
     },

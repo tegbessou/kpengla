@@ -50,6 +50,14 @@ export const licencesQuestions = [
       explanation: 'Le certificat de navigabilité porte sur l’aptitude au vol, le certificat d’immatriculation sur l’identité de l’avion.',
       references: ['Convention de Chicago, art. 31', 'NCO.GEN.135 a)'],
     },
+    {
+      id: 'licences-language-validity',
+      statement: 'Votre licence porte une compétence linguistique de niveau 4. Au bout de combien de temps doit-elle être réévaluée ?',
+      right: '4 ans',
+      wrong: ['2 ans', '6 ans', 'Jamais'],
+      explanation: 'Niveau 4 : tous les 4 ans. Niveau 5 : tous les 6 ans. Seul le niveau 6, dit expert, n’est pas réévalué.',
+      references: ['FCL.055'],
+    },
   ]),
   ...questionsOn('licences', 2, [
     {
@@ -75,14 +83,6 @@ export const licencesQuestions = [
       wrong: ['12 mois', '36 mois', '60 mois'],
       explanation: 'Classe 2 : 60 mois avant 40 ans, 24 mois de 40 à 50 ans, 12 mois après 50 ans.',
       references: ['MED.A.045 a) 3)'],
-    },
-    {
-      id: 'licences-language-validity',
-      statement: 'Votre licence porte une compétence linguistique de niveau 4. Au bout de combien de temps doit-elle être réévaluée ?',
-      right: '4 ans',
-      wrong: ['2 ans', '6 ans', 'Jamais'],
-      explanation: 'Niveau 4 : tous les 4 ans. Niveau 5 : tous les 6 ans. Seul le niveau 6, dit expert, n’est pas réévalué.',
-      references: ['FCL.055'],
     },
     {
       id: 'licences-foreign-airworthiness',

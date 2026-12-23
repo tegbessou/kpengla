@@ -41,7 +41,7 @@ export const informationQuestions = [
       statement: 'La nuit, de quelle couleur sont les feux de bord des voies de circulation ?',
       right: 'Bleus',
       wrong: ['Blancs', 'Verts', 'Jaunes'],
-      explanation: 'Bleu pour le bord des voies de circulation, blanc pour le bord de piste. Cette différence évite de confondre une voie avec une piste.',
+      explanation: 'Le bleu est réservé au bord des voies de circulation. Il évite de les confondre avec une piste.',
       references: ['OACI, annexe 14, § 5.3.18.7'],
     },
     {
@@ -57,7 +57,7 @@ export const informationQuestions = [
       statement: 'La nuit, de quelle couleur sont les feux fixes à faible intensité qui signalent un obstacle ?',
       right: 'Rouges',
       wrong: ['Blancs', 'Verts', 'Bleus'],
-      explanation: 'Les obstacles fixes signalés par des feux à faible intensité portent des feux rouges fixes. D’autres types de feux, plus puissants, peuvent être blancs à éclats.',
+      explanation: 'Les feux fixes à faible intensité sont rouges. D’autres feux d’obstacle clignotent : rouges, par exemple sur des éoliennes, ou blancs pour certains feux plus puissants.',
       references: ['OACI, annexe 14, tableau 6-1'],
     },
     {
@@ -88,7 +88,7 @@ export const informationQuestions = [
     },
     {
       id: 'information-red-sign',
-      statement: 'En roulant sur un aérodrome contrôlé, vous arrivez devant un panneau rouge à inscription blanche. Que faites-vous ?',
+      statement: 'En roulant sur un aérodrome contrôlé, vous arrivez devant un panneau rouge portant « 09-27 » en blanc. Que faites-vous ?',
       right: 'Vous ne le dépassez pas sans autorisation de la tour',
       wrong: ['Vous continuez, il indique seulement votre position', 'Vous continuez en roulant plus lentement', 'Vous faites demi-tour, la voie est fermée'],
       explanation: 'Blanc sur rouge : c’est un panneau d’obligation. Il marque un emplacement à ne pas franchir sans autorisation de la tour, comme l’entrée d’une piste.',
@@ -166,7 +166,7 @@ export const informationQuestions = [
       right: 'Non, un câble peut ne porter aucune balise',
       wrong: ['Oui, tout câble doit porter des balises', 'Oui, si les pylônes ne sont pas peints', 'Oui, de jour seulement'],
       explanation: 'Le balisage des câbles est une recommandation, limitée à ceux dont il faut signaler la présence. L’absence de balise ne prouve donc rien.',
-      references: ['OACI, annexe 14, § 6.2.5.1'],
+      references: ['OACI, annexe 14, § 6.1.1.10', 'OACI, annexe 14, § 6.2.5.1'],
     },
   ]),
 ]
