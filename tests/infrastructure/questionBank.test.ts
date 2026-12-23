@@ -8,10 +8,16 @@ import { officialDocumentFor } from '../../src/infrastructure/officialDocuments'
 import { questionBank } from '../../src/infrastructure/questionBank'
 
 const LEVELS: Level[] = [1, 2, 3]
+const OPEN_SUBJECTS: Subject[] = [
+  'air-law',
+  'meteorology',
+  'human-performance',
+  'communications',
+  'principles-of-flight',
+]
 const AIRCRAFT_REGISTRATION = /(?<!\p{L})F-(?:[A-Z]{4}|[A-Z]{2})(?!\p{L})/gu
-const OPEN_SUBJECTS: Subject[] = ['air-law', 'meteorology', 'human-performance', 'communications']
 // Leur définition aiderait à répondre : elle attend l’explication.
-const EXPLAINED_AFTER_ANSWERING = ['PAN', 'FUEL', 'ROGER', 'RMZ', 'TMZ', 'BKN', 'KT', 'SHRA', 'TEMPO', 'BECMG', 'CAVOK', 'MAYDAY', 'MINIMUM', 'PRIORITY', 'SIGMET']
+const EXPLAINED_AFTER_ANSWERING = ['PAN', 'FUEL', 'ROGER', 'RMZ', 'TMZ', 'BKN', 'KT', 'SHRA', 'TEMPO', 'BECMG', 'CAVOK', 'MAYDAY', 'MINIMUM', 'PRIORITY', 'SIGMET', 'VNE']
 
 function isExplainedAfterAnswering(word: string, question: Question): boolean {
   return EXPLAINED_AFTER_ANSWERING.includes(word) && question.explanation.includes(word)
@@ -52,6 +58,7 @@ describe('Question bank', () => {
     ['Règlement 2017/373, ATS.TR.405 a)', '02017R0373'],
     ['Code des transports, art. D. 6111-12', 'd20231031'],
     ['AMC1 SERA.6001', 'sera_complet'],
+    ['FAA, Airplane Flying Handbook, chap. 5', 'afh_ch5'],
     ['OACI, annexe 12, § 5.6.2', 'Annex-12'],
     ['OACI, annexe 14, § 5.3.9.7', 'an14'],
   ])('links %s to the right document', (reference, document) => {

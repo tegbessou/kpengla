@@ -5,6 +5,7 @@ import { humanPerformanceQuestions } from './questions/humanPerformance'
 import { informationQuestions } from './questions/information'
 import { licencesQuestions } from './questions/licences'
 import { meteorologyQuestions } from './questions/meteorology'
+import { principlesOfFlightQuestions } from './questions/principlesOfFlight'
 import { proceduresQuestions } from './questions/procedures'
 import { safetyQuestions } from './questions/safety'
 import { trafficQuestions } from './questions/traffic'
@@ -18,5 +19,6 @@ export const questionBank: readonly Question[] = [
   ...safetyQuestions,
   ...meteorologyQuestions,
   ...humanPerformanceQuestions,
+  ...principlesOfFlightQuestions,
   ...communicationsQuestions,
 ]

@@ -137,8 +137,8 @@ export const humanPerformanceQuestions = [
       statement: 'Sans horizon visible, vous perdez de l’altitude et la vitesse augmente, sans sensation de virage. Vous tirez sur le manche et l’avion descend encore plus vite. Que se passe-t-il sans doute ?',
       right: 'Vous êtes en virage engagé sans le sentir',
       wrong: ['Vous êtes en décrochage, ailes horizontales', 'Vous subissez un rabattant de forte intensité', 'L’altimètre est bloqué'],
-      explanation: 'La vitesse qui augmente écarte le décrochage. Tirer resserre la spirale et peut briser l’avion. Réduisez les gaz, remettez les ailes à plat aux instruments, puis redressez en douceur. Revoyez cette sortie avec votre instructeur.',
-      references: ['FAA, Pilot’s Handbook, chap. 5 et 17'],
+      explanation: 'Une vitesse qui augmente n’est ni celle d’une vrille, ni celle d’un décrochage ailes horizontales. Tirer resserre la spirale et peut briser l’avion. Réduisez les gaz, cessez de tirer et rendez légèrement la main pour revenir vers 1 g, remettez les ailes à plat aux instruments, puis seulement redressez en douceur. Revoyez cette sortie avec votre instructeur.',
+      references: ['FAA, Airplane Flying Handbook, chap. 5', 'FAA, Pilot’s Handbook, chap. 17'],
     },
     {
       id: 'senses-acceleration-illusion',

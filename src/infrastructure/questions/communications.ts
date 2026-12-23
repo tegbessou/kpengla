@@ -211,7 +211,7 @@ export const communicationsQuestions = [
         'Après deux minutes sans message sur la fréquence',
         'Dès que vous avez répondu « Roger » à l’avion',
       ],
-      explanation: 'Seul l’organisme qui a géré la détresse lève le silence, par cette expression. Il peut aussi vous autoriser à émettre avant, ou transférer la détresse sur une autre fréquence.',
+      explanation: 'Le message de l’avion ne suffit pas. Seul l’organisme qui a géré la détresse lève le silence, par cette expression. Il peut aussi vous autoriser à émettre avant, ou transférer la détresse sur une autre fréquence.',
       references: ['SERA.14095 b) 4) i)', 'SERA.14095 b) 5) iii)'],
     },
   ]),
