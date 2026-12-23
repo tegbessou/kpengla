@@ -1,4 +1,6 @@
 const EUR_LEX = 'https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:'
+const AIRPLANE_FLYING_HANDBOOK =
+  'https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/'
 
 const DOCUMENTS: readonly { readonly citedAs: RegExp; readonly url: string }[] = [
   {
@@ -19,10 +21,9 @@ const DOCUMENTS: readonly { readonly citedAs: RegExp; readonly url: string }[] =
   { citedAs: /^Règlement 2017\/373/, url: `${EUR_LEX}02017R0373-20261004` },
   { citedAs: /^Météo-France, Guide aviation/, url: 'https://aviation.meteo.fr/documentation/guide_aviation.pdf' },
   { citedAs: /^FAA, Aviation Weather/, url: 'https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf' },
-  {
-    citedAs: /^FAA, Airplane Flying/,
-    url: 'https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/00_afh_full.pdf',
-  },
+  { citedAs: /^FAA, Airplane Flying Handbook, chap\. 3$/, url: `${AIRPLANE_FLYING_HANDBOOK}04_afh_ch3.pdf` },
+  { citedAs: /^FAA, Airplane Flying Handbook, chap\. 5$/, url: `${AIRPLANE_FLYING_HANDBOOK}06_afh_ch5.pdf` },
+  { citedAs: /^FAA, Airplane Flying Handbook, chap\. 18$/, url: `${AIRPLANE_FLYING_HANDBOOK}19_afh_ch18.pdf` },
   {
     citedAs: /^FAA, Pilot/,
     url: 'https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/faa-h-8083-25c.pdf',
