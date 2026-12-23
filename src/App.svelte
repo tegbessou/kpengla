@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { answerExam, handInExam, startExam } from './application/mockExam'
+  import { answerExam, handInExam, isExamOverdue, startExam } from './application/mockExam'
   import { answerQuestion, beginFlight, type Progress, type ProgressRepository } from './application/revision'
-  import { isTimeUp, type Exam } from './domain/exam'
-  import { examReadiness } from './domain/examBriefing'
+  import type { Exam } from './domain/exam'
+  import { examReadiness, isExamOpen } from './domain/examBriefing'
   import type { Flight } from './domain/flight'
   import { nextLeg, type Leg } from './domain/logbook'
   import type { Mastery } from './domain/mastery'
@@ -33,27 +33,36 @@
   let now = $state.raw(new Date())
 
   const leg = $derived(nextLeg(progress.logbook))
-  const overallWeather = $derived(weatherOver(questionBank, progress.mastery, new Date()))
+  const overallWeather = $derived(weatherOver(questionBank, progress.mastery, now))
 
-  const readiness = $derived(examReadiness(questionBank, progress.mastery, new Date()))
+  const readiness = $derived(examReadiness(questionBank, progress.mastery, now))
+
+  const examUnderWay = $derived(progress.ongoingExam !== undefined)
 
   $effect(() => {
-    if (!progress.ongoingExam) return
+    if (!examUnderWay) return
 
     const clock = setInterval(() => {
       now = new Date()
-      if (progress.ongoingExam && isTimeUp(progress.ongoingExam, now)) handIn()
+      if (isExamOverdue(progress, now)) handIn()
     }, 1000)
     return () => clearInterval(clock)
   })
 
   function record(newProgress: Progress) {
+    now = new Date()
     progress = newProgress
     repository.save(progress)
   }
 
+  function refresh() {
+    now = new Date()
+    progress = repository.load()
+  }
+
   function goToExam() {
     now = new Date()
+    if (!progress.ongoingExam && !isExamOpen(readiness)) return
     if (!progress.ongoingExam) record(startExam(questionBank, progress, now, randomShuffle))
     sittingExam = true
     window.scrollTo({ top: 0 })
@@ -61,7 +70,7 @@
 
   function answerInExam(questionIndex: number, choiceIndex: number) {
     const on = new Date()
-    if (progress.ongoingExam && isTimeUp(progress.ongoingExam, on)) return handIn()
+    if (isExamOverdue(progress, on)) return handIn()
 
     record(answerExam(progress, questionIndex, choiceIndex, on))
   }
@@ -77,7 +86,7 @@
   function weatherOf(theme: Theme) {
     const themeQuestions = questionBank.filter((question) => question.theme === theme)
 
-    return weatherOver(themeQuestions, progress.mastery, new Date())
+    return weatherOver(themeQuestions, progress.mastery, now)
   }
 
   function takeOff() {
@@ -107,6 +116,9 @@
     window.scrollTo({ top: 0 })
   }
 </script>
+
+<svelte:window onstorage={refresh} />
+<svelte:document onvisibilitychange={refresh} />
 
 {#if handedInExam}
   <ExamReport exam={handedInExam} onclose={backToApron} />

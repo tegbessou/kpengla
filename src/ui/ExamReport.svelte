@@ -8,6 +8,9 @@
 
   let { exam, onclose }: { exam: Exam; onclose: () => void } = $props()
 
+  let heading = $state<HTMLElement>()
+  $effect(() => heading?.focus({ preventScroll: true }))
+
   const result = $derived(resultOf(exam))
   const corrections = $derived(
     exam.questions.map((question, index) => ({
@@ -25,7 +28,7 @@
 </script>
 
 <main>
-  <h1>{result.passed ? 'Test en vol réussi' : 'Test en vol à repasser'}</h1>
+  <h1 bind:this={heading} tabindex="-1">{result.passed ? 'Test en vol réussi' : 'Test en vol à repasser'}</h1>
   <p class="score">
     {result.score} sur {QUESTIONS_PER_EXAM}. Il en faut {RIGHT_ANSWERS_TO_PASS}.
   </p>
@@ -73,6 +76,7 @@
 <style>
   main { max-width: 46rem; margin: 0 auto; padding: var(--space-5) var(--space-3); }
   h1 { font: 600 clamp(2rem, 6vw, 3rem) / 1.1 var(--font-title); }
+  h1:focus { outline: none; box-shadow: none; }
   .score { margin-top: var(--space-2); font-size: var(--text-lead); }
   h2 { margin-top: var(--space-5); }
   .hint { color: var(--ink-soft); font-size: var(--text-small); }

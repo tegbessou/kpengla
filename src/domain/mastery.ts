@@ -3,6 +3,8 @@ import type { Level, Question, Theme } from './question'
 const RECENT_ANSWERS = 5
 const RIGHT_ANSWERS_TO_GO_UP = 4
 const RIGHT_ANSWERS_TO_GO_DOWN = 2
+const NEVER_SEEN = ''
+const SEEN_ON_UNKNOWN_DAY = '0000-00-00'
 const REVIEW_INTERVALS_IN_DAYS = [1, 3, 7, 16, 35]
 
 export interface ThemeProgress {
@@ -34,7 +36,10 @@ export function wasSeen(mastery: Mastery, questionId: string): boolean {
 }
 
 export function lastSeenOn(mastery: Mastery, questionId: string): string {
-  return mastery.reviews[questionId]?.seenOn ?? ''
+  const review = mastery.reviews[questionId]
+  if (!review) return NEVER_SEEN
+
+  return review.seenOn ?? SEEN_ON_UNKNOWN_DAY
 }
 
 export function isDue(mastery: Mastery, questionId: string, on: Date): boolean {

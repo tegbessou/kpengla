@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { newProgress } from '../../src/application/revision'
+import { beginExam } from '../../src/domain/exam'
 import { browserProgressRepository } from '../../src/infrastructure/browserProgressRepository'
+import { questionsNumbered } from '../domain/fixtures'
 
 function inMemoryStorage(initial: Record<string, string> = {}) {
   const items = new Map(Object.entries(initial))
@@ -19,6 +21,19 @@ describe('Browser progress repository', () => {
   it('gives back what was saved', () => {
     const repository = browserProgressRepository(inMemoryStorage())
     const progress = { ...newProgress(), mastery: { themes: {}, reviews: { q1: { successes: 1, dueOn: '2026-12-22' } } } }
+
+    repository.save(progress)
+
+    expect(repository.load()).toEqual(progress)
+  })
+
+  it('gives back an exam under way and past results', () => {
+    const repository = browserProgressRepository(inMemoryStorage())
+    const progress = {
+      ...newProgress(),
+      exams: [{ takenAt: '2026-12-21T10:00:00.000Z', score: 15, passed: true }],
+      ongoingExam: beginExam(questionsNumbered(20), new Date('2026-12-22T10:00:00')),
+    }
 
     repository.save(progress)
 

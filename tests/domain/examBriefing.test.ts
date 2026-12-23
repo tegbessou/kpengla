@@ -57,6 +57,19 @@ describe('Exam questions', () => {
     }
   })
 
+  it('shuffles the choices of each question', () => {
+    const reverse = <T>(items: readonly T[]): T[] => [...items].reverse()
+
+    expect(prepareExam(bank, newMastery(), reverse)[0]!.choices.map((choice) => choice.correct)).toEqual([false, true])
+  })
+
+  it('knows a question was seen even in progress saved without the date', () => {
+    const levelOne = bank.filter((q) => q.theme === 'traffic' && q.level === 1)
+    const undated: Mastery = { themes: {}, reviews: { [levelOne[0]!.id]: { successes: 1, dueOn: '2026-12-30' } } }
+
+    expect(prepareExam(bank, undated, keepOrder).map((q) => q.id)).not.toContain(levelOne[0]!.id)
+  })
+
   it('prefers questions never seen, then those seen longest ago', () => {
     const trafficLevelOne = bank.filter((q) => q.theme === 'traffic' && q.level === 1)
     const [recent, old, ...unseen] = trafficLevelOne as [Question, Question, ...Question[]]

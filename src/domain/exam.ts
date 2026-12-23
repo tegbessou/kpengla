@@ -47,10 +47,14 @@ export function submit(exam: Exam): Exam {
   return { ...exam, handedIn: true }
 }
 
-export function remainingSeconds(exam: Exam, on: Date): number {
-  const deadline = new Date(exam.startedAt).getTime() + EXAM_MINUTES * 60_000
+export function deadlineOf(exam: Exam): Date {
+  return new Date(new Date(exam.startedAt).getTime() + EXAM_MINUTES * 60_000)
+}
 
-  return Math.max(0, Math.ceil((deadline - on.getTime()) / 1000))
+export function remainingSeconds(exam: Exam, on: Date): number {
+  const secondsToDeadline = Math.ceil((deadlineOf(exam).getTime() - on.getTime()) / 1000)
+
+  return Math.min(EXAM_MINUTES * 60, Math.max(0, secondsToDeadline))
 }
 
 export function isTimeUp(exam: Exam, on: Date): boolean {

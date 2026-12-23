@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { answerExam, handInExam, startExam } from '../../src/application/mockExam'
-import { newProgress, type Progress } from '../../src/application/revision'
+import { answerExam, handInExam, isExamOverdue, startExam } from '../../src/application/mockExam'
+import { beginFlight, newProgress, type Progress } from '../../src/application/revision'
 import { isDue, levelOf, recordAnswer } from '../../src/domain/mastery'
 import { questionBank } from '../../src/infrastructure/questionBank'
 
@@ -22,6 +22,51 @@ describe('Mock exam session', () => {
     const progress = answerExam(startExam(questionBank, readyForExam(), NOW, keepOrder), 0, 1, NOW)
 
     expect(progress.ongoingExam?.answers[0]).toBe(1)
+  })
+
+  it('can be finished after the lock closes again', () => {
+    const started = startExam(questionBank, readyForExam(), NOW, keepOrder)
+    const locked = { ...started, mastery: newProgress().mastery }
+
+    expect(answerExam(locked, 0, 1, NOW).ongoingExam?.answers[0]).toBe(1)
+  })
+
+  it('keeps aircraft on the ground while an exam is under way', () => {
+    const progress = startExam(questionBank, readyForExam(), NOW, keepOrder)
+
+    expect(() => beginFlight(questionBank, progress, NOW, keepOrder)).toThrow()
+  })
+
+  it('is overdue once the thirty minutes are gone', () => {
+    const progress = startExam(questionBank, readyForExam(), NOW, keepOrder)
+
+    expect(isExamOverdue(newProgress(), LATER)).toBe(false)
+    expect(isExamOverdue(progress, NOW)).toBe(false)
+    expect(isExamOverdue(progress, LATER)).toBe(true)
+  })
+
+  it('does not count right answers as mistakes to review', () => {
+    const started = startExam(questionBank, readyForExam(), NOW, keepOrder)
+    const question = started.ongoingExam!.questions[0]!
+    const rightChoice = question.choices.findIndex((choice) => choice.correct)
+
+    const { progress } = handInExam(answerExam(started, 0, rightChoice, NOW), NOW)
+
+    expect(isDue(progress.mastery, question.id, NOW)).toBe(false)
+  })
+
+  it('adds to the previous results', () => {
+    const previous = { takenAt: '2026-12-01T10:00:00.000Z', score: 12, passed: false }
+    const started = startExam(questionBank, { ...readyForExam(), exams: [previous] }, NOW, keepOrder)
+
+    expect(handInExam(started, NOW).progress.exams).toEqual([previous, expect.objectContaining({ score: 0 })])
+  })
+
+  it('dates the review from the end of the exam when it is handed in days later', () => {
+    const daysLater = new Date('2026-12-24T10:00:00')
+    const { progress, exam } = handInExam(startExam(questionBank, readyForExam(), NOW, keepOrder), daysLater)
+
+    expect(progress.mastery.reviews[exam.questions[0]!.id]).toMatchObject({ dueOn: '2026-12-21', seenOn: '2026-12-21' })
   })
 
   it('does not start a second exam over the first', () => {

@@ -28,6 +28,8 @@ export function newProgress(): Progress {
 }
 
 export function beginFlight(bank: readonly Question[], progress: Progress, on: Date, shuffle: Shuffle): Flight {
+  if (progress.ongoingExam) throw new Error('No flight while an exam is under way')
+
   return takeOff(prepareQuestions(bank, progress.mastery, on, shuffle))
 }
 

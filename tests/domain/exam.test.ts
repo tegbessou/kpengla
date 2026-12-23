@@ -27,6 +27,10 @@ describe('Mock exam', () => {
     expect(remainingSeconds(exam, minutesLater(45))).toBe(0)
   })
 
+  it('never shows more than thirty minutes, even if the clock goes back', () => {
+    expect(remainingSeconds(beginExam(questionsNumbered(20), START), minutesLater(-120))).toBe(1800)
+  })
+
   it('lets the candidate change an answer before handing in', () => {
     const exam = choose(choose(beginExam(questionsNumbered(20), START), 3, WRONG, START), 3, RIGHT, START)
 

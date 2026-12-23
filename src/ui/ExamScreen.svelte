@@ -63,20 +63,22 @@
     <p class="position">Question {position + 1} sur {exam.questions.length}</p>
     <h2 bind:this={heading} tabindex="-1">{question.statement}</h2>
 
-    <fieldset>
-      <legend>Votre réponse</legend>
-      {#each question.choices as choice, index (choice.text)}
-        <label class={{ chosen: chosen === index }}>
-          <input
-            type="radio"
-            name="question-{position}"
-            checked={chosen === index}
-            onchange={() => onanswer(position, index)}
-          />
-          {choice.text}
-        </label>
-      {/each}
-    </fieldset>
+    {#key position}
+      <fieldset>
+        <legend>Votre réponse</legend>
+        {#each question.choices as choice, index (choice.text)}
+          <label class={{ chosen: chosen === index }}>
+            <input
+              type="radio"
+              name="question-{position}"
+              checked={chosen === index}
+              onchange={() => onanswer(position, index)}
+            />
+            {choice.text}
+          </label>
+        {/each}
+      </fieldset>
+    {/key}
 
     <div class="actions">
       <button class="secondary" disabled={position === 0} onclick={() => goTo(position - 1)}>Précédente</button>
