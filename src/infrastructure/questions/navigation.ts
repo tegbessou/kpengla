@@ -200,10 +200,10 @@ export const navigationQuestions = [
     },
     {
       id: 'charts-lambert-straight-line',
-      statement: 'Vous tracez un long trait droit sur une carte en projection Lambert. Que représente-t-il, à peu près ?',
+      statement: 'Vous tracez un long trait droit, d’est en ouest, sur une carte en projection Lambert. Que représente-t-il, à peu près ?',
       right: 'Une orthodromie',
       wrong: ['Une loxodromie', 'Une ligne isogone', 'Un parallèle'],
-      explanation: 'Les méridiens convergent vers le pôle : l’angle du trait avec eux change en chemin. Sur une carte de Mercator, le même trait serait une loxodromie.',
+      explanation: 'Les méridiens convergent vers le pôle : l’angle du trait avec eux change en chemin. Sur une carte de Mercator, un trait droit est une loxodromie.',
       references: ['US Navy, P-203, projection Lambert'],
     },
   ]),
