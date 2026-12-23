@@ -58,6 +58,22 @@ export const licencesQuestions = [
       explanation: 'Niveau 4 : tous les 4 ans. Niveau 5 : tous les 6 ans. Seul le niveau 6, dit expert, n’est pas réévalué.',
       references: ['FCL.055'],
     },
+    {
+      id: 'licences-french-nationality-mark',
+      statement: 'Par quelle lettre commence l’immatriculation d’un avion inscrit au registre français ?',
+      right: 'F',
+      wrong: ['D', 'G', 'R'],
+      explanation: 'La marque de nationalité française est F. Elle est suivie d’un tiret et de quatre lettres.',
+      references: ['Code des transports, art. D. 6111-12'],
+    },
+    {
+      id: 'licences-sep-validity',
+      statement: 'Quelle est la durée de validité habituelle d’une qualification de classe SEP ?',
+      right: '2 ans',
+      wrong: ['1 an', '3 ans', '5 ans'],
+      explanation: 'Une qualification de classe monomoteur monopilote est valable 2 ans. La licence PPL, elle, ne suffit pas pour voler si cette qualification a expiré.',
+      references: ['FCL.740 a)'],
+    },
   ]),
   ...questionsOn('licences', 2, [
     {
@@ -100,6 +116,22 @@ export const licencesQuestions = [
       explanation: 'La règle vise tous les médicaments, prescrits ou non, qui peuvent gêner l’exercice sûr de vos privilèges.',
       references: ['MED.A.020 a) 2)'],
     },
+    {
+      id: 'licences-medical-at-52',
+      statement: 'Vous avez 52 ans. Combien de temps votre nouveau certificat médical de classe 2 est-il valable ?',
+      right: '12 mois',
+      wrong: ['24 mois', '6 mois', '60 mois'],
+      explanation: 'Après 50 ans, le certificat de classe 2 est valable 12 mois.',
+      references: ['MED.A.045 a) 3) iii)'],
+    },
+    {
+      id: 'licences-sep-proficiency-check',
+      statement: 'Vous n’avez presque pas volé et choisissez de proroger votre qualification SEP par un contrôle de compétences. Dans quelle période le passer pour ne pas perdre de validité ?',
+      right: 'Dans les 3 mois qui précèdent l’expiration',
+      wrong: ['Dans les 12 mois qui précèdent l’expiration', 'Dans les 45 jours qui précèdent l’expiration', 'Dans les 3 mois qui suivent l’expiration'],
+      explanation: 'Le contrôle de compétences se passe avec un examinateur, dans les 3 derniers mois de validité. Passé plus tôt, il compte aussi, mais les 2 ans repartent de sa date. Les 12 mois concernent la prorogation par l’expérience.',
+      references: ['FCL.740.A b) 1) i)', 'FCL.740 a)'],
+    },
   ]),
   ...questionsOn('licences', 3, [
     {
@@ -133,6 +165,22 @@ export const licencesQuestions = [
       wrong: ['Oui, le niveau 6 vaut pour toutes les langues', 'Oui, si le vol a lieu de jour en VFR', 'Oui, si vous avez déposé un plan de vol'],
       explanation: 'La compétence doit porter sur l’anglais ou sur la langue utilisée à la radio pendant le vol. Ici, les deux conduisent à l’anglais.',
       references: ['FCL.055'],
+    },
+    {
+      id: 'licences-medical-before-50',
+      statement: 'Vous obtenez un certificat médical de classe 2 à 49 ans et demi. Jusqu’à quel âge est-il valable au plus ?',
+      right: '51 ans',
+      wrong: ['50 ans', '51 ans et demi', '54 ans et demi'],
+      explanation: 'La durée est de 24 mois, ce qui mènerait à 51 ans et demi. Mais un certificat délivré avant 50 ans cesse d’être valable à 51 ans.',
+      references: ['MED.A.045 a) 3) ii)'],
+    },
+    {
+      id: 'licences-endorsed-licence',
+      statement: 'Votre licence porte une mention : elle ne remplit pas toutes les conditions de la norme internationale. Pouvez-vous l’utiliser pour voler dans un autre pays ?',
+      right: 'Seulement avec l’autorisation du pays survolé',
+      wrong: ['Oui, toute licence valide est reconnue partout', 'Non, jamais', 'Oui, si vous n’emportez pas de passager'],
+      explanation: 'Une licence annotée ainsi ne permet la navigation internationale qu’avec l’autorisation de chaque État survolé.',
+      references: ['Convention de Chicago, art. 39 et 40'],
     },
   ]),
 ]

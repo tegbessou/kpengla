@@ -42,6 +42,8 @@ describe('Question bank', () => {
     ['Règlement 2015/1018, annexe V, § 1.1', '02015R1018'],
     ['Règlement 300/2008, art. 3', '02008R0300'],
     ['Règlement 2017/373, ATS.TR.405 a)', '02017R0373'],
+    ['Code des transports, art. D. 6111-12', 'd20231031'],
+    ['AMC1 SERA.6001', 'sera_complet'],
     ['OACI, annexe 12, § 5.6.2', 'Annex-12'],
     ['OACI, annexe 14, § 5.3.9.7', 'an14'],
   ])('links %s to the right document', (reference, document) => {

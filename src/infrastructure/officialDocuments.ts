@@ -2,7 +2,7 @@ const EUR_LEX = 'https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:'
 
 const DOCUMENTS: readonly { readonly citedAs: RegExp; readonly url: string }[] = [
   {
-    citedAs: /^(GM1 )?(SERA|FRA)/,
+    citedAs: /^((GM|AMC)\d )?(SERA|FRA)/,
     url: 'https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf',
   },
   {
@@ -24,6 +24,10 @@ const DOCUMENTS: readonly { readonly citedAs: RegExp; readonly url: string }[] =
   {
     citedAs: /^OACI, annexe 14/,
     url: 'https://www.bazl.admin.ch/dam/fr/sd-web/PzvzqQpFptul/an14_v1_cons_fr.pdf',
+  },
+  {
+    citedAs: /^Code des transports/,
+    url: 'https://aida.ineris.fr/sites/aida/files/2023-11/d20231031_annexe.pdf',
   },
   {
     citedAs: /^Convention de Chicago/,
