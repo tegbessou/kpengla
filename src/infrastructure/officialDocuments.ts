@@ -24,6 +24,7 @@ const DOCUMENTS: readonly { readonly citedAs: RegExp; readonly url: string }[] =
   { citedAs: /^FAA, Airplane Flying Handbook, chap\. 3$/, url: `${AIRPLANE_FLYING_HANDBOOK}04_afh_ch3.pdf` },
   { citedAs: /^FAA, Airplane Flying Handbook, chap\. 5$/, url: `${AIRPLANE_FLYING_HANDBOOK}06_afh_ch5.pdf` },
   { citedAs: /^FAA, Airplane Flying Handbook, chap\. 9$/, url: `${AIRPLANE_FLYING_HANDBOOK}10_afh_ch9.pdf` },
+  { citedAs: /^Définition de l’OACI, reprise par SKYbrary/, url: 'https://skybrary.aero/articles/runway-incursion' },
   { citedAs: /^INRS/, url: 'https://www.inrs.fr/media.html?refINRS=ED%206054' },
   {
     citedAs: /^SPHAIR/,
