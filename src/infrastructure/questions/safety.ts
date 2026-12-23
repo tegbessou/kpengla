@@ -66,6 +66,14 @@ export const safetyQuestions = [
       explanation: 'Un incident grave est un accident évité de peu. Avec un blessé grave ou un avion détruit, il s’agit d’un accident.',
       references: ['Règlement 996/2010, art. 2'],
     },
+    {
+      id: 'safety-icao-bodies',
+      statement: 'De quels organes la convention de Chicago compose-t-elle l’OACI ?',
+      right: 'D’une Assemblée, d’un Conseil et des organismes nécessaires',
+      wrong: ['D’un Parlement et d’une Cour de justice', 'D’un Conseil de sécurité et d’une Commission', 'D’une Assemblée de compagnies aériennes'],
+      explanation: 'La convention institue une Assemblée, où chaque État contractant a une voix, et un Conseil.',
+      references: ['Convention de Chicago, art. 43 et 48'],
+    },
   ]),
   ...questionsOn('safety', 2, [
     {
@@ -123,14 +131,6 @@ export const safetyQuestions = [
       wrong: ['Il est exclu de l’OACI', 'Il doit appliquer la norme sans exception', 'Il n’a aucune démarche à faire'],
       explanation: 'Un État peut s’écarter d’une norme, à condition de notifier la différence à l’OACI. Il faut donc vérifier les règles locales avant un vol à l’étranger.',
       references: ['Convention de Chicago, art. 38'],
-    },
-    {
-      id: 'safety-icao-bodies',
-      statement: 'De quels organes la convention de Chicago compose-t-elle l’OACI ?',
-      right: 'D’une Assemblée, d’un Conseil et des organismes nécessaires',
-      wrong: ['D’un Parlement et d’une Cour de justice', 'D’un Conseil de sécurité et d’une Commission', 'D’une Assemblée de compagnies aériennes'],
-      explanation: 'La convention institue une Assemblée, où chaque État contractant a une voix, et un Conseil.',
-      references: ['Convention de Chicago, art. 43 et 48'],
     },
     {
       id: 'safety-customs-airport',

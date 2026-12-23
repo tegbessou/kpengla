@@ -216,10 +216,10 @@ export const airspaceQuestions = [
     },
     {
       id: 'airspace-fast-in-low-class-g',
-      statement: 'En avion à 160 kt IAS, de jour, en classe G, vous volez à 2 000 ft AMSL au-dessus de la mer. Quelle visibilité vous faut-il en France ?',
+      statement: 'Avec un avion capable de voler plus lentement, vous tenez 160 kt IAS, de jour, en classe G, à 2 000 ft AMSL au-dessus de la mer. Quelle visibilité vous faut-il en France ?',
       right: '5 km',
       wrong: ['1 500 m', '3 km', '8 km'],
-      explanation: 'La visibilité réduite à 1 500 m suppose une vitesse indiquée de 140 kt au plus. Au-dessus, il faut 5 km, sauf cas particulier d’avions incapables de voler plus lentement.',
+      explanation: 'La visibilité réduite à 1 500 m suppose une vitesse indiquée de 140 kt au plus. Au-dessus, il faut 5 km, sauf pour les avions qui ne peuvent pas voler à 140 kt ou moins.',
       references: ['FRA.5001 a)'],
     },
     {

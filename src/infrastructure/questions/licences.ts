@@ -126,11 +126,11 @@ export const licencesQuestions = [
     },
     {
       id: 'licences-sep-proficiency-check',
-      statement: 'Vous n’avez presque pas volé et choisissez de proroger votre qualification SEP par un contrôle de compétences. Quand pouvez-vous le passer ?',
+      statement: 'Vous n’avez presque pas volé et choisissez de proroger votre qualification SEP par un contrôle de compétences. Dans quelle période le passer pour ne pas perdre de validité ?',
       right: 'Dans les 3 mois qui précèdent l’expiration',
       wrong: ['Dans les 12 mois qui précèdent l’expiration', 'Dans les 45 jours qui précèdent l’expiration', 'Dans les 3 mois qui suivent l’expiration'],
-      explanation: 'Le contrôle de compétences se passe avec un examinateur, dans les 3 derniers mois de validité. Les 12 mois concernent la prorogation par l’expérience.',
-      references: ['FCL.740.A b) 1) i)'],
+      explanation: 'Le contrôle de compétences se passe avec un examinateur, dans les 3 derniers mois de validité. Passé plus tôt, il compte aussi, mais les 2 ans repartent de sa date. Les 12 mois concernent la prorogation par l’expérience.',
+      references: ['FCL.740.A b) 1) i)', 'FCL.740 a)'],
     },
   ]),
   ...questionsOn('licences', 3, [

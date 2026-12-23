@@ -100,6 +100,14 @@ export const informationQuestions = [
       explanation: 'Un aérodrome a au moins un indicateur de direction du vent, visible en vol ou depuis l’aire de mouvement. Les autres dépendent de l’aérodrome.',
       references: ['OACI, annexe 14, § 5.1.1.1'],
     },
+    {
+      id: 'information-rescue-category',
+      statement: 'Sur quoi se fonde la catégorie d’un aérodrome pour la lutte contre l’incendie ?',
+      right: 'La taille du fuselage des plus longs avions qui l’utilisent normalement',
+      wrong: ['La longueur de la piste', 'Le nombre d’habitants à proximité', 'Le nombre de pistes'],
+      explanation: 'La longueur et la largeur du fuselage des plus longs avions habituels fixent la catégorie, donc le niveau de protection.',
+      references: ['OACI, annexe 14, § 9.2.5'],
+    },
   ]),
   ...questionsOn('information', 2, [
     {
@@ -152,7 +160,7 @@ export const informationQuestions = [
     },
     {
       id: 'information-opposite-runway',
-      statement: 'Vous vous posez face à l’extrémité opposée de la piste 04. Quel est à peu près votre cap magnétique en finale, sans vent ?',
+      statement: 'Une piste porte le numéro 04 à une extrémité. Vous vous posez dans l’autre sens. Quel est à peu près votre cap magnétique en finale, sans vent ?',
       right: '220°',
       wrong: ['040°', '140°', '400°'],
       explanation: 'L’autre extrémité porte le numéro 22, soit 04 plus 18. Son orientation est donc proche de 220°.',
@@ -173,14 +181,6 @@ export const informationQuestions = [
       wrong: ['Les bords d’une piste', 'Une zone interdite au roulage', 'Un poste de stationnement'],
       explanation: 'Les balises de bord de voie de circulation sont bleues, comme les feux qu’elles remplacent.',
       references: ['OACI, annexe 14, § 5.5.5.3'],
-    },
-    {
-      id: 'information-rescue-category',
-      statement: 'Sur quoi se fonde la catégorie d’un aérodrome pour la lutte contre l’incendie ?',
-      right: 'La taille du fuselage des plus longs avions qui l’utilisent normalement',
-      wrong: ['La longueur de la piste', 'Le nombre d’habitants à proximité', 'Le nombre de pistes'],
-      explanation: 'La longueur et la largeur du fuselage des plus longs avions habituels fixent la catégorie, donc le niveau de protection.',
-      references: ['OACI, annexe 14, § 9.2.5'],
     },
   ]),
   ...questionsOn('information', 3, [

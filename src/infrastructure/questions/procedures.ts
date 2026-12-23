@@ -70,10 +70,10 @@ export const proceduresQuestions = [
     },
     {
       id: 'procedures-minimum-height-country',
-      statement: 'En croisière VFR de jour, hors agglomération, rassemblement et obstacle, quelle est la hauteur minimale au-dessus du sol ?',
+      statement: 'En croisière VFR de jour, au-dessus de champs sans obstacle ni rassemblement, quelle est la hauteur minimale au-dessus du sol ?',
       right: '500 ft',
       wrong: ['300 ft', '1 000 ft', '1 500 ft'],
-      explanation: 'Hors des zones habitées, la hauteur minimale est de 500 ft, soit 150 m. Elle ne s’applique pas au décollage ni à l’atterrissage.',
+      explanation: 'En rase campagne, la hauteur minimale est de 500 ft, soit 150 m. Les agglomérations, les rassemblements et certains sites, comme les hôpitaux ou les usines isolées, exigent plus. La règle ne s’applique pas au décollage ni à l’atterrissage.',
       references: ['SERA.5005 f) 2)'],
     },
     {
@@ -81,7 +81,7 @@ export const proceduresQuestions = [
       statement: 'Au sens de la réglementation, quand la nuit commence-t-elle ?',
       right: 'À la fin du crépuscule civil',
       wrong: ['Au coucher du soleil', 'Une heure après le coucher du soleil', 'Quand la visibilité devient inférieure à 5 km'],
-      explanation: 'La nuit va de la fin du crépuscule civil au début de l’aube civile, quand le soleil est à 6° sous l’horizon.',
+      explanation: 'La nuit va de la fin du crépuscule civil au début de l’aube civile, quand le soleil est à 6° sous l’horizon. En pratique, aux latitudes de la métropole, elle commence 30 minutes après le coucher du soleil et finit 30 minutes avant son lever.',
       references: ['SERA, article 2, définition 97'],
     },
     {
@@ -91,6 +91,14 @@ export const proceduresQuestions = [
       wrong: ['En heure locale du départ', 'En heure locale de l’arrivée', 'En heure légale française'],
       explanation: 'L’aviation utilise le temps universel coordonné, UTC. En France métropolitaine, l’heure légale a une heure d’avance l’hiver et deux l’été.',
       references: ['SERA.3401 a)'],
+    },
+    {
+      id: 'procedures-takeoff-word',
+      statement: 'Quand le mot « décollage » s’emploie-t-il à la radio ?',
+      right: 'Pour autoriser un décollage ou annuler cette autorisation',
+      wrong: ['Dès la demande de roulage', 'Quand le pilote annonce qu’il est prêt', 'Dans tout message avant le départ'],
+      explanation: 'Réserver ce mot évite qu’un pilote croie, à tort, être autorisé à décoller. Avant l’autorisation, on parle de « départ ».',
+      references: ['SERA.14045 c)', 'FRA.14045 c)'],
     },
   ]),
   ...questionsOn('procedures', 2, [
@@ -167,14 +175,6 @@ export const proceduresQuestions = [
       references: ['SERA.13001 b)'],
     },
     {
-      id: 'procedures-takeoff-word',
-      statement: 'Quand le mot « décollage » s’emploie-t-il à la radio ?',
-      right: 'Pour autoriser un décollage ou annuler cette autorisation',
-      wrong: ['Dès la demande de roulage', 'Quand le pilote annonce qu’il est prêt', 'Dans tout message avant le départ'],
-      explanation: 'Réserver ce mot évite qu’un pilote croie, à tort, être autorisé à décoller. Avant l’autorisation, on parle de « départ ».',
-      references: ['SERA.14045 c)', 'FRA.14045 c)'],
-    },
-    {
       id: 'procedures-wilco',
       statement: 'Le contrôleur vous demande de rappeler en vent arrière. Vous répondez « Wilco ». Qu’avez-vous dit ?',
       right: 'Que vous avez compris et le ferez',
@@ -192,11 +192,11 @@ export const proceduresQuestions = [
     },
     {
       id: 'procedures-crowded-beach',
-      statement: 'Un dimanche d’été, vous longez à la verticale une plage où se trouvent quelques centaines de personnes, avec un avion à un seul moteur à pistons. Quelle hauteur minimale respectez-vous en France ?',
+      statement: 'Un dimanche d’été, vous survolez en croisière une plage où se trouvent quelques centaines de personnes, avec un avion à un seul moteur à pistons. Quelle hauteur minimale respectez-vous en France ?',
       right: '500 m',
       wrong: ['150 m', '300 m', '1 500 m'],
       explanation: 'Une plage fréquentée est un rassemblement de personnes. L’arrêté français impose 500 m pour un seul moteur à pistons, plus que la règle européenne.',
-      references: ['Arrêté du 10 octobre 1957, art. 1er, B', 'FRA.3105'],
+      references: [`${OVERFLIGHT_ORDER}, B`, 'FRA.3105'],
     },
     {
       id: 'procedures-medium-town',
@@ -204,7 +204,7 @@ export const proceduresQuestions = [
       right: '1 000 m',
       wrong: ['300 m', '500 m', '1 500 m'],
       explanation: 'Entre 1 200 m et 3 600 m de largeur moyenne, l’arrêté impose 1 000 m, quel que soit le nombre de moteurs.',
-      references: ['Arrêté du 10 octobre 1957, art. 1er, C', 'FRA.3105'],
+      references: [`${OVERFLIGHT_ORDER}, C`, 'FRA.3105'],
     },
     {
       id: 'procedures-airfiled-flight-plan',
@@ -310,7 +310,7 @@ export const proceduresQuestions = [
       right: '1 000 m',
       wrong: ['300 m', '500 m', '1 500 m'],
       explanation: 'Jusqu’à 1 200 m de largeur, l’arrêté impose 500 m à un avion à un seul moteur à pistons, mais 1 000 m dès qu’il en a plusieurs.',
-      references: ['Arrêté du 10 octobre 1957, art. 1er, B'],
+      references: [`${OVERFLIGHT_ORDER}, B`, 'FRA.3105'],
     },
     {
       id: 'procedures-distant-obstacle',
