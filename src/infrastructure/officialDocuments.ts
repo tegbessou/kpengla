@@ -21,6 +21,7 @@ const DOCUMENTS: readonly { readonly citedAs: RegExp; readonly url: string }[] =
   { citedAs: /^Règlement 2017\/373/, url: `${EUR_LEX}02017R0373-20261004` },
   { citedAs: /^Météo-France, Guide aviation/, url: 'https://aviation.meteo.fr/documentation/guide_aviation.pdf' },
   { citedAs: /^FAA, Aviation Weather/, url: 'https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf' },
+  { citedAs: /^FAA, Airplane Flying Handbook, chap\. 2$/, url: `${AIRPLANE_FLYING_HANDBOOK}03_afh_ch2.pdf` },
   { citedAs: /^FAA, Airplane Flying Handbook, chap\. 3$/, url: `${AIRPLANE_FLYING_HANDBOOK}04_afh_ch3.pdf` },
   { citedAs: /^FAA, Airplane Flying Handbook, chap\. 5$/, url: `${AIRPLANE_FLYING_HANDBOOK}06_afh_ch5.pdf` },
   { citedAs: /^FAA, Airplane Flying Handbook, chap\. 9$/, url: `${AIRPLANE_FLYING_HANDBOOK}10_afh_ch9.pdf` },
