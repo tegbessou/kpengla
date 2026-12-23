@@ -26,6 +26,14 @@ export const humanPerformanceQuestions = [
       explanation: 'Il se fixe sur l’hémoglobine environ 200 fois mieux que l’oxygène. Il vient souvent d’une fuite d’échappement, par le chauffage cabine.',
       references: ['FAA, Pilot’s Handbook, chap. 17'],
     },
+    {
+      id: 'physiology-ear-equalising',
+      statement: 'En descente, vos oreilles se bouchent. Quel geste simple essayer d’abord ?',
+      right: 'Avaler ou bâiller',
+      wrong: ['Retenir sa respiration', 'Descendre plus vite', 'Se boucher les oreilles'],
+      explanation: 'Ces gestes ouvrent la trompe d’Eustache, qui relie l’oreille au nez. Sinon, pincez le nez et soufflez doucement, bouche fermée.',
+      references: ['FAA, AIM, chap. 8-1'],
+    },
   ]),
   ...questionsOn('physiology', 2, [
     {
@@ -50,6 +58,14 @@ export const humanPerformanceQuestions = [
       right: 'De ralentir sa respiration et de parler à voix haute',
       wrong: ['De respirer plus vite et plus profondément', 'De bloquer sa respiration le plus longtemps possible', 'De s’allonger et de boire de l’eau froide'],
       explanation: 'Il élimine trop de gaz carbonique : c’est l’hyperventilation. Respirer normalement suffit en général à la faire cesser.',
+      references: ['FAA, Pilot’s Handbook, chap. 17'],
+    },
+    {
+      id: 'physiology-blood-donation',
+      statement: 'Vous avez donné votre sang hier. Quel est le risque en vol ?',
+      right: 'Souffrir plus tôt du manque d’oxygène',
+      wrong: ['Souffrir plus tôt du mal de l’air', 'Avoir une meilleure vision de nuit', 'Aucun, le volume se refait en une heure'],
+      explanation: 'Le sang transporte moins d’oxygène. Le retour à la normale peut prendre plusieurs semaines : demandez conseil à un médecin aéronautique.',
       references: ['FAA, Pilot’s Handbook, chap. 17'],
     },
   ]),
@@ -78,6 +94,14 @@ export const humanPerformanceQuestions = [
       explanation: 'En descente, la pression extérieure pousse le tympan vers l’intérieur et la trompe d’Eustache enflée reste fermée. Ne volez pas enrhumé : le tympan peut être lésé.',
       references: ['FAA, Pilot’s Handbook, chap. 17'],
     },
+    {
+      id: 'physiology-sinus-block',
+      statement: 'Avec une sinusite, vous montez sans gêne. En descente, une douleur violente apparaît au front. Quelle en est la cause ?',
+      right: 'La pression ne s’équilibre plus dans les sinus',
+      wrong: ['Un manque d’oxygène', 'Une intoxication au monoxyde de carbone', 'Une déshydratation'],
+      explanation: 'La douleur survient le plus souvent en descente. Si la situation le permet, remontez un peu puis descendez plus doucement. On l’évite en ne volant pas enrhumé.',
+      references: ['FAA, AIM, chap. 8-1'],
+    },
   ]),
   ...questionsOn('senses', 1, [
     {
@@ -104,6 +128,14 @@ export const humanPerformanceQuestions = [
       explanation: 'Le centre de la rétine voit mal dans l’obscurité. En décalant le regard de 5 à 10°, on utilise les cellules les plus sensibles.',
       references: ['FAA, Pilot’s Handbook, chap. 17'],
     },
+    {
+      id: 'senses-scan-by-sectors',
+      statement: 'Quelle est la bonne méthode pour chercher les autres avions ?',
+      right: 'Regarder le ciel par petits secteurs, avec un arrêt sur chacun',
+      wrong: ['Balayer le ciel d’un seul mouvement rapide', 'Fixer un point droit devant', 'Regarder surtout l’écran du GPS'],
+      explanation: 'L’œil ne voit net que sur une zone étroite, et pas pendant qu’il bouge. Des secteurs de 10°, une seconde au moins chacun, conviennent.',
+      references: ['FAA, AIM, chap. 8-1'],
+    },
   ]),
   ...questionsOn('senses', 2, [
     {
@@ -128,6 +160,22 @@ export const humanPerformanceQuestions = [
       right: 'Vous vous fiez aux instruments ou à l’horizon visible',
       wrong: ['Vous inclinez l’avion jusqu’à ce que la sensation cesse', 'Vous fermez les yeux quelques secondes', 'Vous penchez vivement la tête de l’autre côté'],
       explanation: 'L’oreille interne ne détecte pas un virage très progressif. Elle signale ensuite un faux virage quand on revient à plat.',
+      references: ['FAA, Pilot’s Handbook, chap. 17'],
+    },
+    {
+      id: 'senses-collision-course',
+      statement: 'Un avion reste au même endroit de votre pare-brise et grossit. Que faut-il comprendre ?',
+      right: 'Il est en route de collision',
+      wrong: ['Il s’éloigne', 'Il vole en parallèle, sans danger', 'Il va passer derrière vous'],
+      explanation: 'Sans mouvement apparent, il est difficile à repérer. Manœuvrez tout de suite, et continuez à surveiller les autres avions.',
+      references: ['FAA, AIM, chap. 8-1'],
+    },
+    {
+      id: 'senses-black-hole',
+      statement: 'De nuit, vous approchez d’une piste éclairée entourée d’une zone sans aucune lumière. Quel est le piège ?',
+      right: 'Se croire trop haut et approcher trop bas',
+      wrong: ['Se croire trop bas et approcher trop haut', 'Voir la piste plus courte et freiner trop tôt', 'Perdre l’audition'],
+      explanation: 'Sans repère au sol, l’œil juge mal la hauteur. Servez-vous de l’altimètre et des feux d’indication de pente.',
       references: ['FAA, Pilot’s Handbook, chap. 17'],
     },
   ]),
@@ -156,6 +204,14 @@ export const humanPerformanceQuestions = [
       explanation: 'C’est la myopie de champ vide : l’œil se relâche et ne voit plus au loin. Regardez de temps en temps un nuage distinct ou un relief lointain.',
       references: ['FAA, Pilot’s Handbook, chap. 17'],
     },
+    {
+      id: 'senses-autokinesis',
+      statement: 'De nuit, vous fixez une lumière isolée. Elle semble se déplacer. Quelle explication envisager en premier, si elle ne grossit pas ?',
+      right: 'Une illusion due au regard fixe sur un point isolé',
+      wrong: ['Un avion qui vous croise forcément', 'Un défaut du pare-brise', 'Un début de mal de l’air'],
+      explanation: 'Déplacez le regard et comparez avec d’autres repères. N’alignez jamais l’avion sur une lumière seule.',
+      references: ['FAA, Pilot’s Handbook, chap. 17'],
+    },
   ]),
   ...questionsOn('health', 1, [
     {
@@ -181,6 +237,14 @@ export const humanPerformanceQuestions = [
       wrong: ['D’un manque d’oxygène au niveau de l’oreille interne', 'D’une allergie au carburant', 'D’un excès de sommeil'],
       explanation: 'L’oreille interne sent des mouvements que les yeux ne confirment pas. Regarder l’horizon, aérer et bouger peu la tête aide à le réduire.',
       references: ['FAA, Pilot’s Handbook, chap. 17'],
+    },
+    {
+      id: 'health-alcohol-elimination',
+      statement: 'Qu’est-ce qui accélère l’élimination de l’alcool par le corps ?',
+      right: 'Rien, seul le temps agit',
+      wrong: ['Le café', 'Une douche froide', 'L’oxygène pur'],
+      explanation: 'Le café tient éveillé, mais le taux d’alcool reste le même.',
+      references: ['FAA, AIM, chap. 8-1'],
     },
   ]),
   ...questionsOn('health', 2, [
@@ -216,6 +280,14 @@ export const humanPerformanceQuestions = [
       explanation: 'Avant chaque vol, on passe en revue maladie, médicaments, stress, alcool, fatigue et émotions. Un seul de ces points peut suffire à renoncer.',
       references: ['FAA, Pilot’s Handbook, chap. 2'],
     },
+    {
+      id: 'health-eight-hours',
+      statement: 'Après une soirée très arrosée, votre dernier verre date de huit heures. Pouvez-vous voler ?',
+      right: 'Non, l’alcool et ses effets peuvent durer plus longtemps',
+      wrong: ['Oui, huit heures suffisent toujours', 'Oui, si vous avez dormi', 'Oui, avec un instructeur à bord'],
+      explanation: 'De l’alcool peut rester plus de 16 heures dans le corps, et la gueule de bois diminue aussi vos capacités. La règle interdit de voler sous influence, quel que soit le délai.',
+      references: ['SERA.2020', 'FAA, Pilot’s Handbook, chap. 17'],
+    },
   ]),
   ...questionsOn('health', 3, [
     {
@@ -232,6 +304,14 @@ export const humanPerformanceQuestions = [
       right: 'Non, l’organisme peut mettre jusqu’à 48 heures à l’éliminer',
       wrong: ['Oui, dès que le mal de tête a disparu', 'Oui, après trente minutes au grand air', 'Oui, si vous restez sous 5 000 ft'],
       explanation: 'Le monoxyde quitte lentement le sang. Se sentir mieux ne prouve pas que le transport de l’oxygène est redevenu normal. Consultez un médecin.',
+      references: ['FAA, Pilot’s Handbook, chap. 17'],
+    },
+    {
+      id: 'health-alcohol-and-hypoxia',
+      statement: 'Un pilote a bu un verre avant de monter à 9 000 ft. Pourquoi l’altitude aggrave-t-elle son état ?',
+      right: 'L’alcool empêche les cellules de bien utiliser l’oxygène, déjà plus rare',
+      wrong: ['L’alcool s’évapore dans les poumons', 'L’air sec concentre l’alcool dans le sang', 'L’altitude n’y change rien'],
+      explanation: 'Les deux effets s’ajoutent. Un pilote ne vole pas après avoir bu, même un seul verre.',
       references: ['FAA, Pilot’s Handbook, chap. 17'],
     },
   ]),
@@ -268,6 +348,14 @@ export const humanPerformanceQuestions = [
       explanation: 'L’antidote est de se rappeler que l’on n’est pas impuissant : on peut toujours améliorer la situation, au moins choisir où se poser.',
       references: ['FAA, Pilot’s Handbook, chap. 2'],
     },
+    {
+      id: 'decision-situational-awareness',
+      statement: 'Qu’appelle-t-on la conscience de la situation ?',
+      right: 'Percevoir et comprendre ce qui se passe, pour prévoir la suite',
+      wrong: ['Connaître par cœur le manuel de vol', 'Avoir confiance en ses capacités', 'Rester calme en toute occasion'],
+      explanation: 'Elle porte sur le pilote, l’avion, le trafic, la météo et le terrain. Une surcharge ou une fixation la dégrade.',
+      references: ['FAA, Pilot’s Handbook, chap. 2'],
+    },
   ]),
   ...questionsOn('decision', 2, [
     {
@@ -284,6 +372,14 @@ export const humanPerformanceQuestions = [
       right: 'Le besoin de prouver sa valeur',
       wrong: ['La résignation', 'L’hypoxie', 'Le rejet de l’autorité'],
       explanation: 'Prendre des risques pour impressionner est une attitude dangereuse, dite « macho ». L’antidote : prendre des risques inutiles est stupide.',
+      references: ['FAA, Pilot’s Handbook, chap. 2'],
+    },
+    {
+      id: 'decision-personal-minimums',
+      statement: 'Pourquoi fixer ses propres limites de météo et de vent avant le vol, à froid ?',
+      right: 'Pour décider sans la pression du moment',
+      wrong: ['Pour remplacer les limites réglementaires', 'Pour pouvoir les dépasser une fois en l’air', 'Pour éviter de consulter la météo'],
+      explanation: 'Elles sont au moins aussi strictes que la règle. On ne les assouplit pas en vol.',
       references: ['FAA, Pilot’s Handbook, chap. 2'],
     },
   ]),
@@ -311,6 +407,14 @@ export const humanPerformanceQuestions = [
       wrong: ['Continuer en accélérant, pour atterrir plus vite', 'Sauter la liste de vérification', 'Vous concentrer sur la radio seulement'],
       explanation: 'Quand la charge dépasse vos capacités, les erreurs s’enchaînent. Remettre les gaz ou s’éloigner permet de reprendre les tâches dans l’ordre.',
       references: ['FAA, Pilot’s Handbook, chap. 2'],
+    },
+    {
+      id: 'decision-head-down',
+      statement: 'Le GPS vous guide bien. Vous réglez un menu depuis deux minutes, sans regarder dehors. Quel est le premier problème ?',
+      right: 'Vous ne surveillez plus ni le ciel, ni la trajectoire',
+      wrong: ['Le GPS risque de surchauffer', 'La batterie risque de se vider', 'Aucun, l’écran montre tout le trafic'],
+      explanation: 'Un écran absorbe l’attention. Réglez-le au sol, ou par gestes courts entre deux regards dehors.',
+      references: ['FAA, Pilot’s Handbook, chap. 2', 'GM1 SERA.3201'],
     },
   ]),
 ]

@@ -26,6 +26,14 @@ export const communicationsQuestions = [
       explanation: '« Veillez » demande seulement d’écouter. « Contactez » demande d’établir le contact.',
       references: ['SERA.14045, tableau S14-4'],
     },
+    {
+      id: 'phraseology-affirm',
+      statement: 'Le contrôleur vous demande si vous avez la piste en vue. C’est le cas. Quel mot répondez-vous ?',
+      right: '« Affirm »',
+      wrong: ['« Roger »', '« Wilco »', '« Correction »'],
+      explanation: '« Roger » dit seulement que le message est reçu. Une question appelle « Affirm » ou « Négatif ».',
+      references: ['SERA.14045 b)'],
+    },
   ]),
   ...questionsOn('phraseology', 2, [
     {
@@ -52,6 +60,22 @@ export const communicationsQuestions = [
       explanation: '« Correction » annonce que le message contenait une erreur et que le texte exact suit. « Ignorez » annule tout le message.',
       references: ['SERA.14045, tableau S14-4'],
     },
+    {
+      id: 'phraseology-standby',
+      statement: 'Vous demandez à traverser une zone. Le contrôleur répond « Stand-by ». Que faites-vous ?',
+      right: 'Vous attendez hors de la zone qu’il vous rappelle',
+      wrong: ['Vous entrez dans la zone, la demande est acceptée', 'Vous renoncez, la demande est refusée', 'Vous quittez la fréquence'],
+      explanation: 'Ce mot n’est ni un accord ni un refus. Si l’attente dure, rappelez.',
+      references: ['SERA.14045 b)'],
+    },
+    {
+      id: 'phraseology-four-digit-frequency',
+      statement: 'Comment énoncez-vous à la radio la fréquence 121,500 ?',
+      right: '« Unité deux unité décimale cinq »',
+      wrong: ['« Cent vingt et un cinq cents »', '« Unité deux unité cinq »', '« Unité deux unité décimale cinq zéro zéro »'],
+      explanation: 'On donne les six chiffres, sauf si les deux derniers sont des zéros : quatre suffisent alors.',
+      references: ['SERA.14035 a) 6)'],
+    },
   ]),
   ...questionsOn('phraseology', 3, [
     {
@@ -69,6 +93,14 @@ export const communicationsQuestions = [
       wrong: ['Vous êtes autorisé à atterrir sans autre appel', 'Votre demande est reçue, la réponse viendra plus tard', 'Vous devez refaire la demande en vent arrière'],
       explanation: '« Approuvé » accorde la mesure demandée, rien de plus. L’atterrissage sur un aérodrome contrôlé demande sa propre autorisation.',
       references: ['SERA.14045, tableau S14-4', 'SERA.8015 e) 1) ii)'],
+    },
+    {
+      id: 'phraseology-take-off-word',
+      statement: 'Vous êtes prêt, au point d’attente. Pourquoi annoncer « prêt au départ » et non « prêt au décollage » ?',
+      right: 'Le mot « décollage » est réservé à l’autorisation et à son annulation',
+      wrong: ['Le mot « décollage » est réservé aux avions de ligne', '« Départ » est plus court à prononcer', 'Rien ne l’impose, les deux se valent'],
+      explanation: 'Entendu à tort, ce mot peut faire croire à une autorisation. Il ne s’emploie donc qu’au moment où elle est donnée ou annulée.',
+      references: ['FRA.14045 c)'],
     },
   ]),
   ...questionsOn('exchanges', 1, [
@@ -96,6 +128,14 @@ export const communicationsQuestions = [
       explanation: 'Le relief et la courbure de la Terre arrêtent ces ondes. Bas ou derrière une montagne, vous pouvez perdre le contact.',
       references: ['FAA, Pilot’s Handbook, chap. 14 et 16'],
     },
+    {
+      id: 'exchanges-read-back',
+      statement: 'Que veut dire « collationner » un message ?',
+      right: 'Le répéter tel qu’on l’a reçu',
+      wrong: ['Le noter sans répondre', 'Répondre « Roger »', 'Demander qu’il soit répété'],
+      explanation: 'Le contrôleur écoute votre répétition et corrige l’erreur éventuelle.',
+      references: ['SERA.14045 b)', 'SERA.8015 e)'],
+    },
   ]),
   ...questionsOn('exchanges', 2, [
     {
@@ -122,6 +162,14 @@ export const communicationsQuestions = [
       explanation: 'Sans annonce, l’organisme peut croire à une panne radio ou à un accident, et déclencher des recherches.',
       references: ['SERA.14060 a)'],
     },
+    {
+      id: 'exchanges-mandatory-read-back',
+      statement: 'La tour vous donne la piste en service, le QNH, un code transpondeur et le vent. Lequel n’est pas dans la liste des éléments à toujours collationner ?',
+      right: 'Le vent',
+      wrong: ['La piste en service', 'Le QNH', 'Le code transpondeur'],
+      explanation: 'La liste comprend aussi les autorisations liées à une piste, les niveaux, les caps, les vitesses et les nouvelles fréquences.',
+      references: ['SERA.8015 e)'],
+    },
   ]),
   ...questionsOn('exchanges', 3, [
     {
@@ -139,6 +187,14 @@ export const communicationsQuestions = [
       wrong: ['Vous partez, car toute réponse prouve que la radio marche', 'Vous affichez 7600 et partez quand même', 'Vous répétez le même appel jusqu’à obtenir 1'],
       explanation: 'L’échelle va de 1, illisible, à 5, parfaitement lisible. Avec 2, on ne vous comprend que par instants.',
       references: ['SERA.14070 c)'],
+    },
+    {
+      id: 'exchanges-hold-short-reply',
+      statement: 'La tour : « F-BC, maintenez avant piste 24 ». Quelle est la bonne réponse ?',
+      right: '« Maintenons avant piste 24, F-BC »',
+      wrong: ['« Roger, F-BC »', '« Wilco, F-BC »', '« F-BC » seulement'],
+      explanation: 'Une instruction qui touche une piste se répète toujours. « Wilco » promet d’obéir, mais ne montre pas que vous avez compris la bonne piste.',
+      references: ['SERA.8015 e)'],
     },
   ]),
   ...questionsOn('distress', 1, [
@@ -166,6 +222,14 @@ export const communicationsQuestions = [
       explanation: 'MAYDAY signale une détresse : son trafic garde la fréquence. N’émettez que si vous pouvez aider, ou si l’organisme qui gère la détresse vous y autorise.',
       references: ['SERA.14095 b) 3) et 4)'],
     },
+    {
+      id: 'distress-speech-rate',
+      statement: 'Comment prononcer un message de détresse ?',
+      right: 'Lentement et distinctement',
+      wrong: ['Le plus vite possible', 'À voix basse', 'En code Morse'],
+      explanation: 'Celui qui écoute doit souvent noter. Un message compris du premier coup fait gagner du temps.',
+      references: ['SERA.14095 a) 6)'],
+    },
   ]),
   ...questionsOn('distress', 2, [
     {
@@ -192,6 +256,22 @@ export const communicationsQuestions = [
       explanation: 'On commence par « Transmission en l’air par suite de panne de récepteur », puis on répète le message en entier et on annonce l’heure de la prochaine transmission. La station peut vous entendre même si vous ne l’entendez pas. Affichez aussi 7600.',
       references: ['SERA.14085', 'SERA.14083 c) 2)'],
     },
+    {
+      id: 'distress-useful-extra-information',
+      statement: 'Dans votre message de détresse, vous avez donné indicatif, nature, intentions et position. Quel ajout aide le plus les secours ?',
+      right: 'Le nombre de personnes à bord',
+      wrong: ['Le numéro de votre licence', 'Votre heure de décollage', 'Le nom de votre aéroclub'],
+      explanation: 'L’autonomie restante, la couleur de l’avion et les moyens de survie sont utiles aussi, si le temps le permet.',
+      references: ['SERA.14095 c) 1)'],
+    },
+    {
+      id: 'distress-mobile-phone',
+      statement: 'En VFR, votre radio est muette sur toutes les fréquences. Pouvez-vous tenter de joindre le contrôle par téléphone mobile ?',
+      right: 'Oui, tous les moyens disponibles sont permis',
+      wrong: ['Non, c’est interdit en toute circonstance', 'Non, sauf après l’atterrissage', 'Oui, mais seulement en espace de classe A'],
+      explanation: 'Affichez aussi 7600, restez en conditions de vol à vue et posez-vous. Le pilotage passe avant l’appel.',
+      references: ['SERA.14083'],
+    },
   ]),
   ...questionsOn('distress', 3, [
     {
@@ -213,6 +293,14 @@ export const communicationsQuestions = [
       ],
       explanation: 'Le message de l’avion ne suffit pas. Seul l’organisme qui a géré la détresse lève le silence, par cette expression. Il peut aussi vous autoriser à émettre avant, ou transférer la détresse sur une autre fréquence.',
       references: ['SERA.14095 b) 4) i)', 'SERA.14095 b) 5) iii)'],
+    },
+    {
+      id: 'distress-from-urgency-to-distress',
+      statement: 'Vous avez lancé « PAN PAN » pour un moteur qui tousse. Il s’arrête maintenant. Que dites-vous ?',
+      right: '« MAYDAY » : le danger est devenu grave et imminent',
+      wrong: ['Rien, le « PAN PAN » suffit', '« PAN PAN » une seconde fois, plus fort', '« Correction », puis votre position'],
+      explanation: 'PAN PAN signale l’urgence, MAYDAY la détresse : un danger grave, qui demande une aide immédiate et passe avant tout autre message. Pilotez d’abord, puis annoncez.',
+      references: ['SERA.14095 a) 1)'],
     },
   ]),
 ]
