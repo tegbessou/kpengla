@@ -34,6 +34,22 @@ export const trafficQuestions = [
       explanation: 'Les virages se font à gauche, sauf instruction ou indication contraire. Un circuit à droite est donc une exception qui doit être indiquée.',
       references: ['SERA.3225 c)'],
     },
+    {
+      id: 'traffic-lights-at-night',
+      statement: 'De nuit, en vol, quels feux un avion doit-il allumer ?',
+      right: 'Les feux anticollision et les feux de navigation',
+      wrong: ['Les feux de navigation seulement', 'Les feux anticollision seulement', 'Les feux de navigation et les phares d’atterrissage'],
+      explanation: 'Les feux anticollision attirent l’attention, les feux de navigation montrent la trajectoire. Les phares peuvent s’y ajouter pour être mieux vu, sans être exigés par cette règle.',
+      references: ['SERA.3215 a)'],
+    },
+    {
+      id: 'traffic-marshaller-stop',
+      statement: 'Au parking, le signaleur tend les bras à l’horizontale, puis les lève lentement jusqu’à croiser ses bâtons au-dessus de la tête. Que vous demande-t-il ?',
+      right: 'De vous arrêter',
+      wrong: ['De couper le moteur', 'D’avancer tout droit', 'De reculer'],
+      explanation: 'C’est l’arrêt normal. Si les bâtons se croisent et se décroisent rapidement, l’arrêt est urgent.',
+      references: ['SERA, appendice 1, § 4.1, signaux 6 a) et 6 b)'],
+    },
   ]),
   ...questionsOn('traffic', 2, [
     {
@@ -60,6 +76,22 @@ export const trafficQuestions = [
       explanation: 'L’aéronef dépassé a la priorité. Celui qui dépasse s’écarte vers la droite, en montée, en descente comme en palier, jusqu’à l’avoir entièrement distancé.',
       references: ['SERA.3210 c) 3)'],
     },
+    {
+      id: 'traffic-anticollision-by-day',
+      statement: 'Vous volez de jour avec un avion équipé de feux anticollision à éclats réglementaires. Devez-vous les allumer ?',
+      right: 'Oui, sauf s’ils vous gênent ou risquent d’éblouir quelqu’un',
+      wrong: ['Non, ils ne sont obligatoires que de nuit', 'Oui, sans aucune exception', 'Seulement si la visibilité est inférieure à 5 km'],
+      explanation: 'Un avion qui en est équipé les allume aussi de jour. Le pilote peut les éteindre ou les atténuer s’ils gênent son travail ou éblouissent un observateur.',
+      references: ['SERA.3215 c)', 'SERA.3215 e)'],
+    },
+    {
+      id: 'traffic-marshaller-turn',
+      statement: 'Le signaleur, face à vous, tend son bras droit à l’horizontale et fait le signe « tout droit » de la main gauche. Que faites-vous ?',
+      right: 'Vous virez à votre gauche',
+      wrong: ['Vous virez à votre droite', 'Vous continuez tout droit', 'Vous vous arrêtez'],
+      explanation: 'Le bras tendu montre le côté du virage. Comme le signaleur est face à vous, son bras droit pointe vers votre gauche.',
+      references: ['SERA, appendice 1, § 4.1, signal 5 a)'],
+    },
   ]),
   ...questionsOn('traffic', 3, [
     {
@@ -85,6 +117,22 @@ export const trafficQuestions = [
       wrong: ['Vous êtes autorisé à atterrir', 'Vous devez atterrir ici et gagner l’aire de trafic', 'Vous devez rester dans le circuit et céder le passage'],
       explanation: 'Éclats verts en vol : revenez pour atterrir. Seul le feu vert continu autorise l’atterrissage. Les éclats blancs demandent d’atterrir et de gagner l’aire de trafic.',
       references: ['SERA, appendice 1, § 3.1.1'],
+    },
+    {
+      id: 'traffic-dazzling-strobes',
+      statement: 'De nuit, à l’arrêt, vos feux à éclats éblouissent le pilote voisin. Lesquels de vos feux pouvez-vous éteindre pour cette raison ?',
+      right: 'Les feux à éclats seulement',
+      wrong: ['Les feux à éclats et les feux de navigation', 'Les feux de navigation seulement', 'Aucun, tous doivent rester allumés la nuit'],
+      explanation: 'La permission vise les feux à éclats qui gênent le pilote ou éblouissent quelqu’un à l’extérieur. Elle ne s’étend pas aux feux de navigation.',
+      references: ['SERA.3215 e)'],
+    },
+    {
+      id: 'traffic-lookout-under-control',
+      statement: 'En VFR en classe D, sous clairance et en contact radio, qui doit éviter l’abordage avec un autre avion en VFR ?',
+      right: 'Vous, comme l’autre pilote',
+      wrong: ['Le contrôleur seul, puisqu’il a délivré la clairance', 'L’autre pilote seul, s’il vous voit à sa gauche', 'Personne, la séparation est assurée'],
+      explanation: 'Aucune règle ne décharge le pilote de sa responsabilité d’éviter un abordage. En classe D, le contrôle informe les VFR du trafic mais ne les sépare pas.',
+      references: ['SERA.3201', 'SERA.6001 a) 4)'],
     },
   ]),
 ]

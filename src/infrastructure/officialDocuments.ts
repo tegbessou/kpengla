@@ -13,6 +13,18 @@ const DOCUMENTS: readonly { readonly citedAs: RegExp; readonly url: string }[] =
   { citedAs: /^MED\./, url: `${EUR_LEX}02011R1178-20260430` },
   { citedAs: /^NCO\./, url: `${EUR_LEX}02012R0965-20261203` },
   { citedAs: /^Règlement 996\/2010/, url: `${EUR_LEX}02010R0996-20240519` },
+  { citedAs: /^Règlement 376\/2014/, url: `${EUR_LEX}02014R0376-20180911` },
+  { citedAs: /^Règlement 2015\/1018/, url: `${EUR_LEX}02015R1018-20260817` },
+  { citedAs: /^Règlement 300\/2008/, url: `${EUR_LEX}02008R0300-20260802` },
+  { citedAs: /^Règlement 2017\/373/, url: `${EUR_LEX}02017R0373-20261004` },
+  {
+    citedAs: /^OACI, annexe 12/,
+    url: 'https://ffac.ch/wp-content/uploads/2019/12/ICAO-Annex-12-Search-and-Rescue-9th-ed.-amd.-19-2024.pdf',
+  },
+  {
+    citedAs: /^OACI, annexe 14/,
+    url: 'https://www.bazl.admin.ch/dam/fr/sd-web/PzvzqQpFptul/an14_v1_cons_fr.pdf',
+  },
   {
     citedAs: /^Convention de Chicago/,
     url: 'https://treaties.un.org/doc/Publication/UNTS/Volume%2015/volume-15-II-102-French.pdf',

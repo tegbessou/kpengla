@@ -1,3 +1,4 @@
+import coverage from '../../docs/couverture-droit-aerien.md?raw'
 import { describe, expect, it } from 'vitest'
 import { annotate } from '../../src/domain/glossary'
 import { THEMES, type Level, type Question } from '../../src/domain/question'
@@ -7,7 +8,7 @@ import { questionBank } from '../../src/infrastructure/questionBank'
 
 const LEVELS: Level[] = [1, 2, 3]
 // Leur définition aiderait à répondre : elle attend l’explication.
-const EXPLAINED_AFTER_ANSWERING = ['PAN', 'FUEL', 'ROGER']
+const EXPLAINED_AFTER_ANSWERING = ['PAN', 'FUEL', 'ROGER', 'RMZ', 'TMZ']
 
 function isExplainedAfterAnswering(word: string, question: Question): boolean {
   return EXPLAINED_AFTER_ANSWERING.includes(word) && question.explanation.includes(word)
@@ -37,8 +38,20 @@ describe('Question bank', () => {
     ['NCO.GEN.135 a) et b)', '02012R0965'],
     ['Règlement 996/2010, art. 1er', '02010R0996'],
     ['FRA.5001 a)', 'sera_complet'],
+    ['Règlement 376/2014, art. 4', '02014R0376'],
+    ['Règlement 2015/1018, annexe V, § 1.1', '02015R1018'],
+    ['Règlement 300/2008, art. 3', '02008R0300'],
+    ['Règlement 2017/373, ATS.TR.405 a)', '02017R0373'],
+    ['OACI, annexe 12, § 5.6.2', 'Annex-12'],
+    ['OACI, annexe 14, § 5.3.9.7', 'an14'],
   ])('links %s to the right document', (reference, document) => {
     expect(officialDocumentFor(reference)).toContain(document)
+  })
+
+  it('places every question in the coverage table', () => {
+    const covered = new Set([...coverage.matchAll(/`([a-z0-9-]+)`/g)].map((match) => match[1]))
+
+    expect([...covered].sort()).toEqual(questionBank.map((question) => question.id).sort())
   })
 
   it('gives each question its own id', () => {
