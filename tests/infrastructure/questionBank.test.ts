@@ -16,6 +16,7 @@ const OPEN_SUBJECTS: Subject[] = [
   'principles-of-flight',
   'operational-procedures',
   'aircraft-knowledge',
+  'performance-and-planning',
 ]
 const AIRCRAFT_REGISTRATION = /(?<!\p{L})F-(?:[A-Z]{4}|[A-Z]{2})(?!\p{L})/gu
 // Leur définition aiderait à répondre : elle attend l’explication.
