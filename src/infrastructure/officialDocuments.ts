@@ -21,6 +21,7 @@ const DOCUMENTS: readonly { readonly citedAs: RegExp; readonly url: string }[] =
   { citedAs: /^Règlement 2017\/373/, url: `${EUR_LEX}02017R0373-20261004` },
   { citedAs: /^Météo-France, Guide aviation/, url: 'https://aviation.meteo.fr/documentation/guide_aviation.pdf' },
   { citedAs: /^FAA, Aviation Weather/, url: 'https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf' },
+  { citedAs: /^FAA, Airplane Flying Handbook, chap\. 2$/, url: `${AIRPLANE_FLYING_HANDBOOK}03_afh_ch2.pdf` },
   { citedAs: /^FAA, Airplane Flying Handbook, chap\. 3$/, url: `${AIRPLANE_FLYING_HANDBOOK}04_afh_ch3.pdf` },
   { citedAs: /^FAA, Airplane Flying Handbook, chap\. 5$/, url: `${AIRPLANE_FLYING_HANDBOOK}06_afh_ch5.pdf` },
   { citedAs: /^FAA, Airplane Flying Handbook, chap\. 9$/, url: `${AIRPLANE_FLYING_HANDBOOK}10_afh_ch9.pdf` },
@@ -37,6 +38,19 @@ const DOCUMENTS: readonly { readonly citedAs: RegExp; readonly url: string }[] =
   {
     citedAs: /^FAA, AIM, chap\. 4-5$/,
     url: 'https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_5.html',
+  },
+  { citedAs: /^Cessna 172RG, manuel de vol, feux$/, url: 'https://edwilliams.org/172RG_POH/3-6.html' },
+  {
+    citedAs: /^Cessna 172RG, manuel de vol, atterrissage forcé$/,
+    url: 'https://edwilliams.org/172RG_POH/3-4.html',
+  },
+  {
+    citedAs: /^FAA, SAFO 09013$/,
+    url: 'https://www.faa.gov/sites/faa.gov/files/other_visit/aviation_industry/airline_operators/airline_safety/SAFO09013.pdf',
+  },
+  {
+    citedAs: /^AMC1 NCO\.OP\.125/,
+    url: 'https://regulatorylibrary.caa.co.uk/965-2012/Content/Document%20Structure/07%20NCO/3%20AMC/AMC1%20NCO%20OP%20125%20b%20Fuel%20energy.htm',
   },
   { citedAs: /^INRS/, url: 'https://www.inrs.fr/media.html?refINRS=ED%206054' },
   {

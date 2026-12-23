@@ -69,6 +69,10 @@ describe('Question bank', () => {
     ['US Navy, P-203, projection Lambert', 'P-203'],
     ['FAA, AIM, chap. 1-1', 'chap1_section_1'],
     ['FAA, AIM, chap. 4-5', 'chap4_section_5'],
+    ['Cessna 172RG, manuel de vol, feux', '3-6.html'],
+    ['Cessna 172RG, manuel de vol, atterrissage forcé', '3-4.html'],
+    ['FAA, SAFO 09013', 'SAFO09013'],
+    ['AMC1 NCO.OP.125(b), texte de l’autorité britannique', 'regulatorylibrary.caa.co.uk'],
   ])('links %s to the right document', (reference, document) => {
     expect(officialDocumentFor(reference)).toContain(document)
   })
