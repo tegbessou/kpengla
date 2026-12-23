@@ -8,7 +8,7 @@ export const licencesQuestions = [
       right: '17 ans',
       wrong: ['15 ans', '16 ans', '18 ans'],
       explanation: 'Il faut avoir 17 ans révolus pour obtenir la PPL.',
-      references: ['FCL.200 a)'],
+      references: ['FCL.200'],
     },
     {
       id: 'licences-private-privileges',
@@ -31,7 +31,7 @@ export const licencesQuestions = [
       statement: 'De jour, quelle expérience récente vous faut-il pour emmener des passagers ?',
       right: '3 décollages, approches et atterrissages dans les 90 derniers jours',
       wrong: ['3 décollages, approches et atterrissages dans les 30 derniers jours', '5 heures de vol dans les 90 derniers jours', '12 heures de vol dans les 12 derniers mois'],
-      explanation: 'Ces trois décollages, approches et atterrissages se font sur un aéronef de même type ou de même classe. Le nombre d’heures ne compte pas pour cette règle.',
+      explanation: 'Ces trois décollages, approches et atterrissages se font aux commandes d’un aéronef de même type ou de même classe. Le nombre d’heures ne compte pas pour cette règle.',
       references: ['FCL.060 b) 1)'],
     },
     {
@@ -40,7 +40,7 @@ export const licencesQuestions = [
       right: 'Niveau 4, dit opérationnel',
       wrong: ['Niveau 2', 'Niveau 3', 'Niveau 6, dit expert'],
       explanation: 'Le niveau 4 est le minimum. Il est inscrit sur la licence, avec la langue et la date de validité.',
-      references: ['FCL.055, modifié par le règlement 2019/1747'],
+      references: ['FCL.055'],
     },
     {
       id: 'licences-airworthiness',
@@ -82,7 +82,7 @@ export const licencesQuestions = [
       right: '4 ans',
       wrong: ['2 ans', '6 ans', 'Jamais'],
       explanation: 'Niveau 4 : tous les 4 ans. Niveau 5 : tous les 6 ans. Seul le niveau 6, dit expert, n’est pas réévalué.',
-      references: ['FCL.055, modifié par le règlement 2019/1747'],
+      references: ['FCL.055'],
     },
     {
       id: 'licences-foreign-airworthiness',
@@ -116,7 +116,7 @@ export const licencesQuestions = [
       right: '2 décollages et 2 atterrissages',
       wrong: ['Rien', '4 heures comme commandant de bord', '1 heure de plus avec un instructeur'],
       explanation: 'Il faut 12 heures de vol, dont 6 comme commandant de bord, 12 décollages, 12 atterrissages et au moins 1 heure de remise à niveau avec un instructeur.',
-      references: ['FCL.740.A b) 1) ii), modifié par le règlement 2024/2076'],
+      references: ['FCL.740.A b) 1) ii)'],
     },
     {
       id: 'licences-documents-local-flight',
@@ -132,7 +132,7 @@ export const licencesQuestions = [
       right: 'Non, il vous faut une compétence valide en anglais',
       wrong: ['Oui, le niveau 6 vaut pour toutes les langues', 'Oui, si le vol a lieu de jour en VFR', 'Oui, si vous avez déposé un plan de vol'],
       explanation: 'La compétence doit porter sur l’anglais ou sur la langue utilisée à la radio pendant le vol. Ici, les deux conduisent à l’anglais.',
-      references: ['FCL.055, modifié par le règlement 2019/1747'],
+      references: ['FCL.055'],
     },
   ]),
 ]

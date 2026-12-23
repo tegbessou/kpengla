@@ -1,25 +1,26 @@
+import coverage from '../../docs/couverture-droit-aerien.md?raw'
 import { describe, expect, it } from 'vitest'
 import { annotate } from '../../src/domain/glossary'
-import { THEMES, type Level } from '../../src/domain/question'
+import { THEMES, type Level, type Question } from '../../src/domain/question'
 import { glossary } from '../../src/infrastructure/glossary'
 import { officialDocumentFor } from '../../src/infrastructure/officialDocuments'
 import { questionBank } from '../../src/infrastructure/questionBank'
 
 const LEVELS: Level[] = [1, 2, 3]
-// Leur définition donnerait la réponse : elle figure dans l’explication.
-const EXPLAINED_AFTER_ANSWERING = ['PAN', 'FUEL', 'ROGER', 'RMZ', 'TMZ', 'STOP']
+// Leur définition aiderait à répondre : elle attend l’explication.
+const EXPLAINED_AFTER_ANSWERING = ['PAN', 'FUEL', 'ROGER', 'RMZ', 'TMZ']
+
+function isExplainedAfterAnswering(word: string, question: Question): boolean {
+  return EXPLAINED_AFTER_ANSWERING.includes(word) && question.explanation.includes(word)
+}
 
 describe('Question bank', () => {
-  it('holds thirty-seven questions per level', () => {
-    for (const level of LEVELS) {
-      expect(questionBank.filter((question) => question.level === level)).toHaveLength(37)
-    }
-  })
-
-  it('covers every theme at every level', () => {
+  it('offers at least two questions per theme and level', () => {
     for (const theme of THEMES) {
-      const levels = new Set(questionBank.filter((question) => question.theme === theme).map((question) => question.level))
-      expect(levels.size).toBe(3)
+      for (const level of LEVELS) {
+        const available = questionBank.filter((question) => question.theme === theme && question.level === level)
+        expect(available.length, `${theme}, level ${level}`).toBeGreaterThanOrEqual(2)
+      }
     }
   })
 
@@ -29,6 +30,22 @@ describe('Question bank', () => {
       .filter((reference) => !officialDocumentFor(reference) && !reference.includes('méthode usuelle'))
 
     expect(unlinked).toEqual([])
+  })
+
+  it.each([
+    ['FCL.060 b) 1)', '02011R1178'],
+    ['MED.A.020 b)', '02011R1178'],
+    ['NCO.GEN.135 a) et b)', '02012R0965'],
+    ['Règlement 996/2010, art. 1er', '02010R0996'],
+    ['FRA.5001 a)', 'sera_complet'],
+  ])('links %s to the right document', (reference, document) => {
+    expect(officialDocumentFor(reference)).toContain(document)
+  })
+
+  it('stays in step with the coverage table', () => {
+    const covered = new Set([...coverage.matchAll(/`([a-z0-9-]+)`/g)].map((match) => match[1]))
+
+    expect([...covered].sort()).toEqual(questionBank.map((question) => question.id).sort())
   })
 
   it('gives each question its own id', () => {
@@ -51,7 +68,7 @@ describe('Question bank', () => {
       const unexplained = annotate(text, glossary)
         .filter((part) => !part.meaning)
         .flatMap((part) => part.text.match(/(?<!\p{L})\p{Lu}{2,5}(?!\p{L})/gu) ?? [])
-        .filter((word) => !(word in glossary) && !EXPLAINED_AFTER_ANSWERING.includes(word))
+        .filter((word) => !(word in glossary) && !isExplainedAfterAnswering(word, question))
 
       expect(unexplained).toEqual([])
     },

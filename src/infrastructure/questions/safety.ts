@@ -7,7 +7,7 @@ export const safetyQuestions = [
       statement: 'Un danger grave et imminent vous menace et il vous faut une assistance immédiate. Par quel signal radio commencez-vous votre message ?',
       right: 'MAYDAY',
       wrong: ['PAN PAN', 'MINIMUM FUEL', 'ROGER'],
-      explanation: 'MAYDAY, de préférence répété trois fois, annonce la détresse. PAN PAN annonce une urgence qui ne demande pas d’assistance immédiate.',
+      explanation: 'MAYDAY, de préférence répété trois fois, annonce la détresse. PAN PAN annonce une urgence sans besoin d’assistance immédiate, MINIMUM FUEL qu’un retard entamerait la réserve de carburant, et ROGER veut dire « message reçu ».',
       references: ['SERA.14095 a) et b)'],
     },
     {
@@ -57,7 +57,7 @@ export const safetyQuestions = [
       statement: 'Un passager se sent mal. Sa sécurité vous préoccupe, mais il n’a pas besoin d’une assistance immédiate. Quel signal radio employez-vous ?',
       right: 'PAN PAN',
       wrong: ['MAYDAY', 'MINIMUM FUEL', 'Aucun, ce cas n’en prévoit pas'],
-      explanation: 'L’urgence concerne la sécurité de l’aéronef ou d’une personne à bord, sans besoin d’assistance immédiate : c’est PAN PAN. Si la situation devient grave et imminente, passez à MAYDAY.',
+      explanation: 'L’urgence concerne la sécurité de l’aéronef ou d’une personne à bord, sans besoin d’assistance immédiate : c’est PAN PAN. Si le danger devient grave et imminent, passez à MAYDAY. MINIMUM FUEL ne concerne que le carburant.',
       references: ['SERA.14095 a)'],
     },
     {
@@ -65,7 +65,7 @@ export const safetyQuestions = [
       statement: 'Un avion militaire se place devant vous, un peu plus haut et à gauche, balance les ailes, puis vire lentement à gauche. Que veut-il dire ?',
       right: 'Vous êtes intercepté, suivez-moi',
       wrong: ['Vous pouvez continuer votre route', 'Atterrissez sur l’aérodrome survolé', 'Écartez-vous vers la droite'],
-      explanation: 'Vous répondez en balançant les ailes, puis vous suivez. Vous affichez aussi 7700, sauf instruction contraire, et vous appelez sur 121,5 MHz.',
+      explanation: 'Vous répondez en balançant les ailes et en faisant clignoter vos feux de navigation, puis vous suivez. Vous affichez aussi 7700, sauf instruction contraire, et vous appelez sur 121,5 MHz.',
       references: ['SERA.11015, tableau S11-1', 'SERA.11015 b)'],
     },
     {
@@ -112,7 +112,7 @@ export const safetyQuestions = [
     },
     {
       id: 'safety-intercepted-released',
-      statement: 'Après vous avoir intercepté, l’avion militaire dégage brusquement en montée, par un virage de plus de 90°, sans couper votre trajectoire. Que signifie cette manœuvre ?',
+      statement: 'Après vous avoir intercepté, l’avion militaire dégage brusquement en montée, par un virage de 90° ou plus, sans couper votre trajectoire. Que signifie cette manœuvre ?',
       right: 'Vous pouvez continuer',
       wrong: ['Suivez-moi', 'Atterrissez sur cet aérodrome', 'Vous entrez dans une zone interdite'],
       explanation: 'Ce dégagement brusque met fin à l’interception. Vous répondez en balançant les ailes, pour dire que vous avez compris.',
@@ -123,8 +123,8 @@ export const safetyQuestions = [
       statement: 'Vous annoncez « MINIMUM FUEL » au contrôle. Que lui dites-vous exactement ?',
       right: 'Tout retard supplémentaire risque d’entamer votre réserve finale, sans qu’il y ait encore urgence',
       wrong: ['Vous êtes en détresse et demandez la priorité', 'Votre réserve finale est déjà entamée', 'Vous demandez à être ravitaillé dès l’arrivée'],
-      explanation: 'MINIMUM FUEL avertit qu’un retard créerait une urgence. Si la situation devient une détresse, le message est MAYDAY, de préférence trois fois, suivi de FUEL.',
-      references: ['SERA.11012'],
+      explanation: 'MINIMUM FUEL avertit qu’un retard pourrait créer une urgence. Si la situation devient une détresse, le message est MAYDAY, de préférence trois fois, suivi de FUEL.',
+      references: ['SERA.11012', 'GM1 SERA.11012'],
     },
     {
       id: 'safety-accident-site',

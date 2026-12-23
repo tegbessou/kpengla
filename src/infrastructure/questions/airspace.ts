@@ -23,7 +23,7 @@ export const airspaceQuestions = [
       statement: 'En VFR de jour, en classe G, vous volez à 1 500 ft AMSL au-dessus de la mer. Quelle distance devez-vous garder par rapport aux nuages ?',
       right: 'Rester hors des nuages, avec la surface en vue',
       wrong: ['1 500 m horizontalement et 300 m verticalement', '300 m dans toutes les directions', '1 000 m horizontalement et 150 m verticalement'],
-      explanation: 'En classes F et G, à 3 000 ft AMSL et au-dessous, il suffit de rester hors des nuages avec le sol en vue. La distance chiffrée s’applique plus haut, ou dans les autres classes.',
+      explanation: 'En classes F et G, à 3 000 ft AMSL et au-dessous, ou jusqu’à 1 000 ft au-dessus du relief si c’est plus haut, il suffit de rester hors des nuages avec le sol en vue. La distance chiffrée s’applique plus haut, ou dans les autres classes.',
       references: ['SERA.5001, tableau S5-1'],
     },
     {
@@ -65,7 +65,7 @@ export const airspaceQuestions = [
       statement: 'En avion, de jour, en classe E, vous volez à 2 000 ft AMSL au-dessus d’une plaine au niveau de la mer. Quels sont les minimums VMC ?',
       right: 'Visibilité 5 km, à 1 500 m horizontalement et 300 m verticalement des nuages',
       wrong: ['Visibilité 1 500 m, hors des nuages, sol en vue', 'Visibilité 5 km, hors des nuages, sol en vue', 'Visibilité 8 km, à 1 500 m horizontalement et 300 m verticalement des nuages'],
-      explanation: 'La classe E est un espace contrôlé : l’allègement des basses couches ne vaut que pour les classes F et G. Les 8 km ne s’appliquent qu’à partir de 10 000 ft AMSL.',
+      explanation: 'La classe E est un espace contrôlé : l’allègement des basses couches ne vaut que pour les classes F et G. Les 8 km ne s’appliquent qu’à partir de 10 000 ft AMSL, ou du FL 100 si l’altitude de transition est plus basse.',
       references: ['SERA.5001, tableau S5-1'],
     },
     {
@@ -73,7 +73,7 @@ export const airspaceQuestions = [
       statement: 'En VFR, en classe E, vous volez à 11 500 ft AMSL. Quelle est la visibilité en vol minimale ?',
       right: '8 km',
       wrong: ['5 km', '10 km', '1 500 m'],
-      explanation: 'À 10 000 ft AMSL et au-dessus, la visibilité minimale passe de 5 à 8 km. La distance aux nuages ne change pas.',
+      explanation: 'À 10 000 ft AMSL et au-dessus, la visibilité minimale passe de 5 à 8 km. Si l’altitude de transition est plus basse, la limite est le FL 100. La distance aux nuages ne change pas.',
       references: ['SERA.5001, tableau S5-1'],
     },
     {
