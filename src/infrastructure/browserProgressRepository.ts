@@ -29,7 +29,7 @@ function parseProgress(saved: string): Progress | undefined {
     const candidate = JSON.parse(saved) as Partial<Progress> | null
     const isComplete = candidate?.mastery?.themes && candidate.mastery.reviews && Array.isArray(candidate.logbook)
 
-    return isComplete ? (candidate as Progress) : undefined
+    return isComplete ? { ...newProgress(), ...candidate } : undefined
   } catch {
     return undefined
   }

@@ -1,5 +1,8 @@
 <script lang="ts">
-  import { answerQuestion, beginFlight, type ProgressRepository } from './application/revision'
+  import { answerExam, handInExam, isExamOverdue, startExam } from './application/mockExam'
+  import { answerQuestion, beginFlight, type Progress, type ProgressRepository } from './application/revision'
+  import type { Exam } from './domain/exam'
+  import { examReadiness, isExamOpen } from './domain/examBriefing'
   import type { Flight } from './domain/flight'
   import { nextLeg, type Leg } from './domain/logbook'
   import type { Mastery } from './domain/mastery'
@@ -9,6 +12,8 @@
   import { randomShuffle } from './infrastructure/randomShuffle'
   import Apron from './ui/Apron.svelte'
   import Debriefing from './ui/Debriefing.svelte'
+  import ExamReport from './ui/ExamReport.svelte'
+  import ExamScreen from './ui/ExamScreen.svelte'
   import FlightScreen from './ui/FlightScreen.svelte'
 
   interface Outing {
@@ -23,14 +28,65 @@
   let progress = $state.raw(repository.load())
   let outing = $state.raw<Outing>()
   let debriefing = $state(false)
+  let sittingExam = $state(false)
+  let handedInExam = $state.raw<Exam>()
+  let now = $state.raw(new Date())
 
   const leg = $derived(nextLeg(progress.logbook))
-  const overallWeather = $derived(weatherOver(questionBank, progress.mastery, new Date()))
+  const overallWeather = $derived(weatherOver(questionBank, progress.mastery, now))
+
+  const readiness = $derived(examReadiness(questionBank, progress.mastery, now))
+
+  const examUnderWay = $derived(progress.ongoingExam !== undefined)
+
+  $effect(() => {
+    if (!examUnderWay) return
+
+    const clock = setInterval(() => {
+      now = new Date()
+      if (isExamOverdue(progress, now)) handIn()
+    }, 1000)
+    return () => clearInterval(clock)
+  })
+
+  function record(newProgress: Progress) {
+    now = new Date()
+    progress = newProgress
+    repository.save(progress)
+  }
+
+  function refresh() {
+    now = new Date()
+    progress = repository.load()
+  }
+
+  function goToExam() {
+    now = new Date()
+    if (!progress.ongoingExam && !isExamOpen(readiness)) return
+    if (!progress.ongoingExam) record(startExam(questionBank, progress, now, randomShuffle))
+    sittingExam = true
+    window.scrollTo({ top: 0 })
+  }
+
+  function answerInExam(questionIndex: number, choiceIndex: number) {
+    const on = new Date()
+    if (isExamOverdue(progress, on)) return handIn()
+
+    record(answerExam(progress, questionIndex, choiceIndex, on))
+  }
+
+  function handIn() {
+    const handedIn = handInExam(progress, new Date())
+    record(handedIn.progress)
+    handedInExam = handedIn.exam
+    sittingExam = false
+    window.scrollTo({ top: 0 })
+  }
 
   function weatherOf(theme: Theme) {
     const themeQuestions = questionBank.filter((question) => question.theme === theme)
 
-    return weatherOver(themeQuestions, progress.mastery, new Date())
+    return weatherOver(themeQuestions, progress.mastery, now)
   }
 
   function takeOff() {
@@ -44,8 +100,7 @@
 
     const step = answerQuestion(outing.flight, progress, choiceIndex, new Date())
     outing = { ...outing, flight: step.flight }
-    progress = step.progress
-    repository.save(progress)
+    record(step.progress)
   }
 
   function debrief() {
@@ -56,12 +111,21 @@
   function backToApron() {
     outing = undefined
     debriefing = false
+    sittingExam = false
+    handedInExam = undefined
     window.scrollTo({ top: 0 })
   }
 </script>
 
-{#if !outing}
-  <Apron {progress} {leg} {overallWeather} {weatherOf} ontakeoff={takeOff} />
+<svelte:window onstorage={refresh} />
+<svelte:document onvisibilitychange={refresh} />
+
+{#if handedInExam}
+  <ExamReport exam={handedInExam} onclose={backToApron} />
+{:else if sittingExam && progress.ongoingExam}
+  <ExamScreen exam={progress.ongoingExam} {now} onanswer={answerInExam} onhandin={handIn} onleave={backToApron} />
+{:else if !outing}
+  <Apron {progress} {leg} {overallWeather} {weatherOf} {readiness} ontakeoff={takeOff} onexam={goToExam} />
 {:else if debriefing}
   <Debriefing {...outing} mastery={progress.mastery} weather={overallWeather} onclose={backToApron} />
 {:else}

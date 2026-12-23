@@ -4,8 +4,8 @@
   import type { Leg } from '../domain/logbook'
   import type { Weather } from '../domain/weather'
   import { glossary } from '../infrastructure/glossary'
-  import { officialDocumentFor } from '../infrastructure/officialDocuments'
   import { LEVEL_LABELS, THEME_LABELS } from './labels'
+  import References from './References.svelte'
   import Scene from './Scene.svelte'
   import Vocabulary from './Vocabulary.svelte'
 
@@ -32,10 +32,6 @@
   const choicesText = $derived(question?.choices.map((choice) => choice.text).join(' ; ') ?? '')
   const termsAsked = $derived(termsIn(`${question?.statement} ; ${choicesText}`))
   const termsExplained = $derived(termsIn(`${question?.statement} ; ${choicesText} ; ${question?.explanation}`))
-
-  const sources = $derived(
-    question?.references.map((reference) => ({ reference, document: officialDocumentFor(reference) })) ?? [],
-  )
 
   $effect(() => {
     const heading = correcting ? correctionHeading : questionHeading
@@ -102,12 +98,7 @@
           {given.correct ? 'Exact, vous avancez.' : 'Erreur, vous perdez du carburant.'}
         </h3>
         <p>{question.explanation}</p>
-        <p class="references">
-          Source :
-          {#each sources as { reference, document }, index}
-            {index > 0 ? ' ; ' : ''}{#if document}<a href={document} target="_blank" rel="noreferrer">{reference}</a>{:else}{reference}{/if}
-          {/each}
-        </p>
+        <References references={question.references} />
         <Vocabulary terms={termsExplained} open={question.level === 3} />
         <button class="primary" onclick={carryOn}>
           {flight.status === 'en-route' ? 'Question suivante' : 'Voir le bilan du vol'}
@@ -151,7 +142,5 @@
 
   section { display: grid; gap: var(--space-3); justify-items: start; margin-top: var(--space-4); }
   h3 { font-size: var(--text-lead); line-height: 1.3; }
-  .references { font-size: var(--text-small); color: var(--ink-soft); }
-  a { color: inherit; }
   .leave { margin: var(--space-3) 0 0 calc(-1 * var(--space-3)); }
 </style>
