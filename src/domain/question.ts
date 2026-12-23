@@ -32,6 +32,9 @@ export type Theme =
   | 'stall'
   | 'stability'
   | 'mechanics'
+  | 'charts'
+  | 'dead-reckoning'
+  | 'radionavigation'
   | 'loading'
   | 'performance'
   | 'planning'
@@ -51,7 +54,7 @@ export const THEMES_OF: Readonly<Record<Subject, readonly Theme[]>> = {
   'human-performance': ['physiology', 'senses', 'health', 'decision'],
   meteorology: ['atmosphere', 'wind', 'clouds', 'fronts', 'hazards', 'reports'],
   communications: ['phraseology', 'exchanges', 'distress'],
-  navigation: [],
+  navigation: ['charts', 'dead-reckoning', 'radionavigation'],
   'principles-of-flight': ['lift', 'stall', 'stability', 'mechanics'],
   'operational-procedures': ['fire', 'shear', 'emergency', 'runways'],
   'performance-and-planning': ['loading', 'performance', 'planning'],

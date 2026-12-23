@@ -6,6 +6,7 @@ import { humanPerformanceQuestions } from './questions/humanPerformance'
 import { informationQuestions } from './questions/information'
 import { licencesQuestions } from './questions/licences'
 import { meteorologyQuestions } from './questions/meteorology'
+import { navigationQuestions } from './questions/navigation'
 import { operationalProceduresQuestions } from './questions/operationalProcedures'
 import { performanceAndPlanningQuestions } from './questions/performanceAndPlanning'
 import { principlesOfFlightQuestions } from './questions/principlesOfFlight'
@@ -25,6 +26,7 @@ export const questionBank: readonly Question[] = [
   ...principlesOfFlightQuestions,
   ...aircraftKnowledgeQuestions,
   ...communicationsQuestions,
+  ...navigationQuestions,
   ...operationalProceduresQuestions,
   ...performanceAndPlanningQuestions,
 ]
