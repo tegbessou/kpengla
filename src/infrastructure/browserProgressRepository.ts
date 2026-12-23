@@ -1,5 +1,7 @@
 import { newProgress, type ExamRecord, type Progress, type ProgressRepository } from '../application/revision'
 import type { Exam } from '../domain/exam'
+import type { LogbookEntry } from '../domain/logbook'
+import { SUBJECTS } from '../domain/question'
 
 const PROGRESS_KEY = 'kpengla.progress'
 const UNREADABLE_KEY = 'kpengla.progress.unreadable'
@@ -25,11 +27,12 @@ export function browserProgressRepository(storage: KeyValueStorage): ProgressRep
   }
 }
 
-type SavedExam<T> = Omit<T, 'subject' | 'asked'> & Partial<T>
+type FromFirstVersions<T> = Omit<T, 'subject' | 'asked'> & Partial<T>
 
-interface SavedProgress extends Partial<Omit<Progress, 'exams' | 'ongoingExam'>> {
-  readonly exams?: readonly SavedExam<ExamRecord>[]
-  readonly ongoingExam?: SavedExam<Exam>
+interface SavedProgress extends Partial<Omit<Progress, 'exams' | 'ongoingExam' | 'logbook'>> {
+  readonly logbook?: readonly FromFirstVersions<LogbookEntry>[]
+  readonly exams?: readonly FromFirstVersions<ExamRecord>[]
+  readonly ongoingExam?: FromFirstVersions<Exam>
 }
 
 const FIRST_SUBJECT = { subject: 'air-law', asked: 20 } as const
@@ -39,16 +42,22 @@ function parseProgress(saved: string): Progress | undefined {
     const candidate = JSON.parse(saved) as SavedProgress | null
     if (!candidate?.mastery?.themes || !candidate.mastery.reviews || !Array.isArray(candidate.logbook)) return undefined
 
-    const { exams, ongoingExam, ...rest } = candidate
-    return { ...newProgress(), ...rest, ...examsOf(exams, ongoingExam) }
+    const { logbook, exams, ongoingExam, subject, ...rest } = candidate
+    return {
+      ...newProgress(),
+      ...rest,
+      ...examsOf(exams, ongoingExam),
+      logbook: logbook.map((entry) => ({ subject: FIRST_SUBJECT.subject, ...entry })),
+      subject: subject && SUBJECTS.includes(subject) ? subject : FIRST_SUBJECT.subject,
+    }
   } catch {
     return undefined
   }
 }
 
 function examsOf(
-  exams: readonly SavedExam<ExamRecord>[] = [],
-  ongoingExam?: SavedExam<Exam>,
+  exams: readonly FromFirstVersions<ExamRecord>[] = [],
+  ongoingExam?: FromFirstVersions<Exam>,
 ): Pick<Progress, 'exams' | 'ongoingExam'> {
   const completeExams = exams.map((exam) => ({ ...FIRST_SUBJECT, ...exam }))
   if (!ongoingExam) return { exams: completeExams }

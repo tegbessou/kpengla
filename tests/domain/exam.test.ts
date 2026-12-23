@@ -47,6 +47,13 @@ describe('Mock exam', () => {
     expect(rightAnswersToPass(subject)).toBe(needed)
   })
 
+  it('passes a twelve question exam with nine right answers', () => {
+    let exam = beginExam('human-performance', questionsNumbered(12), START)
+    for (let index = 0; index < 9; index++) exam = choose(exam, index, RIGHT, START)
+
+    expect(resultOf(submit(exam))).toMatchObject({ score: 9, passed: true })
+  })
+
   it('lasts thirty minutes', () => {
     const exam = beginExam('air-law', questionsNumbered(20), START)
 

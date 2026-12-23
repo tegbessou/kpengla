@@ -61,6 +61,7 @@
 <main>
   <fieldset class="subjects" disabled={progress.ongoingExam !== undefined}>
     <legend>Choisissez une matière</legend>
+    {#if progress.ongoingExam}<p class="detail blocked">La matière est bloquée pendant l’examen.</p>{/if}
     {#each subjects as { subject: name, open, weather } (name)}
       <label class={{ chosen: name === subject, closed: !open }}>
         <input type="radio" name="subject" checked={name === subject} disabled={!open} onchange={() => onsubject(name)} />
@@ -139,7 +140,7 @@
               <tr>
                 <td>{flownOn.format(new Date(entry.flownAt))}</td>
                 <td>{entry.from} → {entry.to}</td>
-                <td>{SUBJECT_LABELS[entry.subject ?? 'air-law']}</td>
+                <td>{SUBJECT_LABELS[entry.subject]}</td>
                 <td>{entry.score}/{entry.answered}</td>
                 <td>{entry.status === 'landed' ? 'Arrivé' : 'Dérouté'}</td>
               </tr>
@@ -168,6 +169,8 @@
   label:hover, label.chosen { border-color: var(--ink); }
   label.chosen { box-shadow: inset 0 0 0 1px var(--ink); }
   label.closed { border-style: dashed; border-color: var(--line); background: none; cursor: default; }
+  .subjects:disabled label { border-color: var(--line); cursor: default; }
+  .blocked { grid-column: 1 / -1; }
   label:has(:focus-visible) { outline: 3px solid var(--emphasis); outline-offset: 2px; }
   label input { position: absolute; opacity: 0; }
   label strong, label small { display: block; line-height: 1.3; }

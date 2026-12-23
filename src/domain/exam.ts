@@ -95,7 +95,7 @@ export function resultOf(exam: Exam): ExamResult {
   const byTheme = THEMES_OF[exam.subject]
     .map((theme) => scoreOn(exam, theme))
     .filter((themeScore) => themeScore.asked > 0)
-  const score = byTheme.reduce((total, themeScore) => total + themeScore.right, 0)
+  const score = exam.questions.filter((_, index) => isRight(exam, index)).length
 
   return { score, passed: score >= rightAnswersToPass(exam.subject), byTheme }
 }

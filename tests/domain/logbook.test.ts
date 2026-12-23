@@ -22,6 +22,12 @@ describe('Logbook', () => {
     expect(nextLeg(logbook).from.code).toBe(logbook[0]!.to)
   })
 
+  it('records the subject of the flight', () => {
+    const overWeather = Array<number>(10).fill(0).reduce(answer, takeOff(questionsNumbered(10, { theme: 'clouds' })))
+
+    expect(logFlight([], overWeather, TODAY)[0]!.subject).toBe('meteorology')
+  })
+
   it('tries the same leg again after a diversion', () => {
     const logbook = logFlight([], diverted, TODAY)
 

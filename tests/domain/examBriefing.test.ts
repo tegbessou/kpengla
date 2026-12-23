@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { examReadiness, isExamOpen, prepareExam } from '../../src/domain/examBriefing'
+import { examReadiness, isExamOpen, isSubjectOpen, prepareExam } from '../../src/domain/examBriefing'
 import { newMastery, recordAnswer, type Mastery } from '../../src/domain/mastery'
 import { THEMES_OF, type Level, type Question, type Theme } from '../../src/domain/question'
 import { aQuestion } from './fixtures'
@@ -53,6 +53,16 @@ describe('Exam lock', () => {
 
   it('closes again when reviews fall due', () => {
     expect(isExamOpen(examReadiness(bank, 'air-law', seen(firstOfEachTheme(10)), TOMORROW))).toBe(false)
+  })
+})
+
+describe('Opening a subject', () => {
+  const comms = (count: number) => bank.slice(0, count)
+
+  it('takes a full flight and a full exam', () => {
+    expect(isSubjectOpen(comms(19), 'air-law')).toBe(false)
+    expect(isSubjectOpen(comms(20), 'air-law')).toBe(true)
+    expect(isSubjectOpen(bank, 'navigation')).toBe(false)
   })
 })
 

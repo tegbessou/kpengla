@@ -1,5 +1,6 @@
 import type { Shuffle } from './briefing'
 import { EXAM_FORMATS } from './exam'
+import { QUESTIONS_PER_FLIGHT } from './flight'
 import { lastSeenOn, wasSeen, type Mastery } from './mastery'
 import { questionsOf, THEMES_OF, type Level, type Question, type Subject, type Theme } from './question'
 import { weatherOver, type Weather } from './weather'
@@ -12,6 +13,12 @@ export interface ThemeReadiness {
   readonly theme: Theme
   readonly weather: Weather
   readonly stillToSee: number
+}
+
+export function isSubjectOpen(bank: readonly Question[], subject: Subject): boolean {
+  const available = questionsOf(bank, subject).length
+
+  return available >= QUESTIONS_PER_FLIGHT && available >= EXAM_FORMATS[subject].questions
 }
 
 export function examReadiness(

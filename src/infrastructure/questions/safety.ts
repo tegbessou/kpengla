@@ -153,7 +153,7 @@ export const safetyQuestions = [
       statement: 'En vol, vous entendez le signal d’une balise de détresse sur 121,5 MHz. Que faites-vous ?',
       right: 'Vous relevez votre position à la première réception, la signalez et restez à l’écoute si possible',
       wrong: ['Vous coupez la radio pour ne pas brouiller le signal', 'Vous attendez l’atterrissage pour en parler', 'Vous émettez à votre tour un MAYDAY'],
-      explanation: 'La position de première réception aide à localiser la balise. Ne modifiez pas le réglage du silencieux de la radio, et écoutez jusqu’à la fin du signal.',
+      explanation: 'La position de première réception aide à localiser la balise. Ne modifiez pas le réglage du silencieux de la radio, et écoutez jusqu’à la fin du signal. Un MAYDAY annoncerait votre propre détresse.',
       references: ['OACI, annexe 12, § 5.7.2'],
     },
     {

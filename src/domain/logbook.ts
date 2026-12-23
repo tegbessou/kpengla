@@ -12,7 +12,7 @@ export interface Leg {
 }
 
 export interface LogbookEntry {
-  readonly subject?: Subject
+  readonly subject: Subject
   readonly flownAt: string
   readonly from: string
   readonly to: string

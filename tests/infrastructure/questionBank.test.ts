@@ -1,14 +1,16 @@
 import coverage from '../../docs/couverture-droit-aerien.md?raw'
 import { describe, expect, it } from 'vitest'
 import { annotate } from '../../src/domain/glossary'
-import { questionsOf, SUBJECTS, THEMES_OF, type Level, type Question } from '../../src/domain/question'
+import { isSubjectOpen } from '../../src/domain/examBriefing'
+import { questionsOf, THEMES_OF, type Level, type Question, type Subject } from '../../src/domain/question'
 import { glossary } from '../../src/infrastructure/glossary'
 import { officialDocumentFor } from '../../src/infrastructure/officialDocuments'
 import { questionBank } from '../../src/infrastructure/questionBank'
 
 const LEVELS: Level[] = [1, 2, 3]
+const OPEN_SUBJECTS: Subject[] = ['air-law', 'meteorology']
 // Leur définition aiderait à répondre : elle attend l’explication.
-const EXPLAINED_AFTER_ANSWERING = ['PAN', 'FUEL', 'ROGER', 'RMZ', 'TMZ', 'BKN', 'KT', 'SHRA', 'TEMPO', 'BECMG', 'CAVOK']
+const EXPLAINED_AFTER_ANSWERING = ['PAN', 'FUEL', 'ROGER', 'RMZ', 'TMZ', 'BKN', 'KT', 'SHRA', 'TEMPO', 'BECMG', 'CAVOK', 'MAYDAY', 'MINIMUM', 'PRIORITY', 'SIGMET']
 
 function isExplainedAfterAnswering(word: string, question: Question): boolean {
   return EXPLAINED_AFTER_ANSWERING.includes(word) && question.explanation.includes(word)
@@ -16,15 +18,17 @@ function isExplainedAfterAnswering(word: string, question: Question): boolean {
 
 describe('Question bank', () => {
   it('offers at least two questions per theme and level', () => {
-    const openThemes = SUBJECTS.filter((subject) => questionsOf(questionBank, subject).length > 0).flatMap(
-      (subject) => THEMES_OF[subject],
-    )
+    const openThemes = OPEN_SUBJECTS.flatMap((subject) => THEMES_OF[subject])
     for (const theme of openThemes) {
       for (const level of LEVELS) {
         const available = questionBank.filter((question) => question.theme === theme && question.level === level)
         expect(available.length, `${theme}, level ${level}`).toBeGreaterThanOrEqual(2)
       }
     }
+  })
+
+  it.each(OPEN_SUBJECTS)('has enough questions to open %s', (subject) => {
+    expect(isSubjectOpen(questionBank, subject)).toBe(true)
   })
 
   it('links every regulation it quotes to an official document', () => {
@@ -82,7 +86,7 @@ describe('Question bank', () => {
       const text = [question.statement, question.explanation, ...question.choices.map((choice) => choice.text)].join(' ')
       const unexplained = annotate(text, glossary)
         .filter((part) => !part.meaning)
-        .flatMap((part) => part.text.match(/(?<!\p{L})\p{Lu}{2,5}(?!\p{L})/gu) ?? [])
+        .flatMap((part) => part.text.match(/(?<!\p{L})\p{Lu}{2,}(?!\p{L})/gu) ?? [])
         .filter((word) => !(word in glossary) && !isExplainedAfterAnswering(word, question))
 
       expect(unexplained).toEqual([])

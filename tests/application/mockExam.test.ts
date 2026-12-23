@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { answerExam, handInExam, isExamOverdue, startExam } from '../../src/application/mockExam'
 import { beginFlight, newProgress, type Progress } from '../../src/application/revision'
 import { isDue, levelOf, recordAnswer } from '../../src/domain/mastery'
+import { questionsOf } from '../../src/domain/question'
 import { questionBank } from '../../src/infrastructure/questionBank'
 
 const NOW = new Date('2026-12-21T10:00:00')
@@ -93,5 +94,29 @@ describe('Mock exam session', () => {
     expect(isDue(progress.mastery, missed.id, LATER)).toBe(true)
     expect(levelOf(progress.mastery, missed.theme)).toBe(levelOf(before.mastery, missed.theme))
     expect(progress.logbook).toEqual(before.logbook)
+  })
+
+  it('runs a whole meteorology exam under its own rules', () => {
+    const weatherOnly = questionsOf(questionBank, 'meteorology')
+    const mastery = weatherOnly.reduce((current, q) => recordAnswer(current, q, true, NOW), newProgress().mastery)
+    let progress = startExam(questionBank, 'meteorology', { ...newProgress(), mastery }, NOW, keepOrder)
+    progress.ongoingExam!.questions.forEach((question, index) => {
+      const rightChoice = question.choices.findIndex((choice) => choice.correct)
+      progress = answerExam(progress, index, rightChoice, NOW)
+    })
+
+    const { progress: after, exam } = handInExam(progress, NOW)
+
+    expect(exam.subject).toBe('meteorology')
+    expect(after.exams).toEqual([
+      { subject: 'meteorology', takenAt: NOW.toISOString(), score: 20, asked: 20, passed: true },
+    ])
+  })
+
+  it('keeps meteorology locked when only air law is ready', () => {
+    const airLaw = questionsOf(questionBank, 'air-law')
+    const mastery = airLaw.reduce((current, q) => recordAnswer(current, q, true, NOW), newProgress().mastery)
+
+    expect(() => startExam(questionBank, 'meteorology', { ...newProgress(), mastery }, NOW, keepOrder)).toThrow()
   })
 })

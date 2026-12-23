@@ -2,11 +2,11 @@
   import { answerExam, handInExam, isExamOverdue, startExam } from './application/mockExam'
   import { answerQuestion, beginFlight, type Progress, type ProgressRepository } from './application/revision'
   import type { Exam } from './domain/exam'
-  import { examReadiness, isExamOpen } from './domain/examBriefing'
+  import { examReadiness, isExamOpen, isSubjectOpen } from './domain/examBriefing'
   import type { Flight } from './domain/flight'
   import { nextLeg, type Leg } from './domain/logbook'
   import type { Mastery } from './domain/mastery'
-  import { questionsOf, SUBJECTS, type Subject, type Theme } from './domain/question'
+  import { questionsOf, subjectOf, SUBJECTS, type Subject, type Theme } from './domain/question'
   import { weatherOver } from './domain/weather'
   import { questionBank } from './infrastructure/questionBank'
   import { randomShuffle } from './infrastructure/randomShuffle'
@@ -38,10 +38,11 @@
     SUBJECTS.map((name) => {
       const questions = questionsOf(questionBank, name)
 
-      return { subject: name, open: questions.length > 0, weather: weatherOver(questions, progress.mastery, now) }
+      return { subject: name, open: isSubjectOpen(questionBank, name), weather: weatherOver(questions, progress.mastery, now) }
     }),
   )
-  const subjectWeather = $derived(weatherOver(questionsOf(questionBank, subject), progress.mastery, now))
+  const shownSubject = $derived(outing ? subjectOf(outing.flight.questions[0]!.theme) : subject)
+  const subjectWeather = $derived(weatherOver(questionsOf(questionBank, shownSubject), progress.mastery, now))
   const readiness = $derived(examReadiness(questionBank, subject, progress.mastery, now))
 
   const examUnderWay = $derived(progress.ongoingExam !== undefined)
