@@ -28,8 +28,6 @@ export const informationQuestions = [
       explanation: 'Deux diagonales : atterrissage interdit. Une seule diagonale : précautions spéciales à prendre en approche et à l’atterrissage.',
       references: ['SERA, appendice 1, § 3.2.1', 'SERA, appendice 1, § 3.2.2'],
     },
-  ]),
-  ...questionsOn('information', 2, [
     {
       id: 'information-airac-cycle',
       statement: 'À quel rythme les changements publiés selon le calendrier AIRAC entrent-ils en vigueur ?',
@@ -38,14 +36,8 @@ export const informationQuestions = [
       explanation: 'Le calendrier est international : les modifications importantes prévues à l’avance entrent en vigueur à des dates communes, tous les 28 jours.',
       references: [`${DGAC_GUIDE}, p. 16`],
     },
-    {
-      id: 'information-airspace-section',
-      statement: 'Dans quelle partie de l’AIP cherchez-vous les renseignements sur l’espace aérien et son utilisation ?',
-      right: 'ENR',
-      wrong: ['GEN', 'AD', 'AIC'],
-      explanation: 'ENR traite de l’espace aérien, AD des aérodromes, GEN des données administratives et explicatives. L’AIC est une circulaire, séparée de l’AIP.',
-      references: [`${DGAC_GUIDE}, p. 5 et 7`],
-    },
+  ]),
+  ...questionsOn('information', 2, [
     {
       id: 'information-long-temporary-change',
       statement: 'Une modification temporaire de l’espace aérien exige une carte et un long texte. Sous quelle forme est-elle publiée ?',
@@ -86,7 +78,15 @@ export const informationQuestions = [
       right: 'Une voie de circulation, ou une partie de celle-ci, impropre aux manœuvres',
       wrong: ['Une piste fermée', 'Un point d’attente avant piste', 'Une zone réservée aux planeurs'],
       explanation: 'La couleur indique ce qui est fermé : croix blanches sur une piste, croix jaunes sur une voie de circulation.',
-      references: ['SERA, appendice 1, § 3.2.5'],
+      references: ['SERA, appendice 1, § 3.2.4'],
+    },
+    {
+      id: 'information-airspace-section',
+      statement: 'Dans quelle partie de l’AIP cherchez-vous les renseignements sur l’espace aérien et son utilisation ?',
+      right: 'ENR',
+      wrong: ['GEN', 'AD', 'AIC'],
+      explanation: 'ENR traite de l’espace aérien, AD des aérodromes, GEN des données administratives et explicatives. L’AIC est une circulaire, séparée de l’AIP.',
+      references: [`${DGAC_GUIDE}, p. 5 et 7`],
     },
   ]),
 ]

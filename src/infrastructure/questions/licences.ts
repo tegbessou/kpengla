@@ -8,7 +8,7 @@ export const licencesQuestions = [
       right: '17 ans',
       wrong: ['15 ans', '16 ans', '18 ans'],
       explanation: 'Il faut avoir 17 ans révolus pour obtenir la PPL.',
-      references: ['FCL.200 a)'],
+      references: ['FCL.200'],
     },
     {
       id: 'licences-private-privileges',
@@ -31,7 +31,7 @@ export const licencesQuestions = [
       statement: 'De jour, quelle expérience récente vous faut-il pour emmener des passagers ?',
       right: '3 décollages, approches et atterrissages dans les 90 derniers jours',
       wrong: ['3 décollages, approches et atterrissages dans les 30 derniers jours', '5 heures de vol dans les 90 derniers jours', '12 heures de vol dans les 12 derniers mois'],
-      explanation: 'Ces trois décollages, approches et atterrissages se font sur un aéronef de même type ou de même classe. Le nombre d’heures ne compte pas pour cette règle.',
+      explanation: 'Ces trois décollages, approches et atterrissages se font aux commandes d’un aéronef de même type ou de même classe. Le nombre d’heures ne compte pas pour cette règle.',
       references: ['FCL.060 b) 1)'],
     },
   ]),
@@ -76,7 +76,7 @@ export const licencesQuestions = [
       right: '2 décollages et 2 atterrissages',
       wrong: ['Rien', '4 heures comme commandant de bord', '1 heure de plus avec un instructeur'],
       explanation: 'Il faut 12 heures de vol, dont 6 comme commandant de bord, 12 décollages, 12 atterrissages et au moins 1 heure de remise à niveau avec un instructeur.',
-      references: ['FCL.740.A b) 1) ii), modifié par le règlement 2024/2076'],
+      references: ['FCL.740.A b) 1) ii)'],
     },
     {
       id: 'licences-documents-local-flight',
