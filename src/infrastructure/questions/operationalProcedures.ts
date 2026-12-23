@@ -308,7 +308,7 @@ export const operationalProceduresQuestions = [
       id: 'emergency-battery-too-early',
       statement: 'En panne moteur, à 800 ft, vous coupez tout, batterie comprise. Vos volets sont électriques. Quelle est la conséquence ?',
       right: 'Les volets ne sortent plus',
-      wrong: ['La profondeur ne répond plus', 'Les freins hydrauliques ne répondent plus', 'L’anémomètre tombe à zéro'],
+      wrong: ['La profondeur ne répond plus', 'Les freins hydrauliques ne répondent plus', 'Le compas magnétique ne fonctionne plus'],
       explanation: 'Gardez la batterie tant que les volets ou la radio sont utiles. Coupez-la juste avant le toucher.',
       references: ['FAA, Airplane Flying Handbook, chap. 18'],
     },
