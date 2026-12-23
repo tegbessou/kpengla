@@ -25,6 +25,12 @@ const DOCUMENTS: readonly { readonly citedAs: RegExp; readonly url: string }[] =
   { citedAs: /^FAA, Airplane Flying Handbook, chap\. 5$/, url: `${AIRPLANE_FLYING_HANDBOOK}06_afh_ch5.pdf` },
   { citedAs: /^FAA, Airplane Flying Handbook, chap\. 9$/, url: `${AIRPLANE_FLYING_HANDBOOK}10_afh_ch9.pdf` },
   { citedAs: /^Définition de l’OACI, reprise par SKYbrary/, url: 'https://skybrary.aero/articles/runway-incursion' },
+  { citedAs: /^Cessna 172RG/, url: 'https://edwilliams.org/172RG_POH/3-6.html' },
+  { citedAs: /^EASA, SIB 2025-03/, url: 'https://ad.easa.europa.eu/blob/EASA_SIB_2025_03.pdf/SIB_2025-03_1' },
+  {
+    citedAs: /^AMC1 NCO\.OP\.125/,
+    url: 'https://regulatorylibrary.caa.co.uk/965-2012/Content/Document%20Structure/07%20NCO/3%20AMC/AMC1%20NCO%20OP%20125%20b%20Fuel%20energy.htm',
+  },
   { citedAs: /^INRS/, url: 'https://www.inrs.fr/media.html?refINRS=ED%206054' },
   {
     citedAs: /^SPHAIR/,
