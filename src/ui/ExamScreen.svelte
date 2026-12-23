@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { EXAM_MINUTES, remainingSeconds, type Exam } from '../domain/exam'
+  import { EXAM_FORMATS, remainingSeconds, type Exam } from '../domain/exam'
+  import { SUBJECT_LABELS } from './labels'
 
   interface Props {
     exam: Exam
@@ -41,8 +42,8 @@
 </script>
 
 <header>
-  <p><strong>Test en vol</strong> Droit aérien</p>
-  <p class={['clock', { short: secondsLeft < 300 }]} role="timer" aria-label="Temps restant sur {EXAM_MINUTES} minutes">
+  <p><strong>Test en vol</strong> {SUBJECT_LABELS[exam.subject]}</p>
+  <p class={['clock', { short: secondsLeft < 300 }]} role="timer" aria-label="Temps restant sur {EXAM_FORMATS[exam.subject].minutes} minutes">
     {clock}
   </p>
 </header>

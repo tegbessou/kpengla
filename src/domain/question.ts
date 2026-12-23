@@ -1,8 +1,43 @@
 export type Level = 1 | 2 | 3
 
-export type Theme = 'traffic' | 'airspace' | 'procedures' | 'licences' | 'information' | 'safety'
+export type Subject =
+  | 'air-law'
+  | 'human-performance'
+  | 'meteorology'
+  | 'communications'
+  | 'navigation'
+  | 'principles-of-flight'
+  | 'operational-procedures'
+  | 'performance-and-planning'
+  | 'aircraft-knowledge'
 
-export const THEMES: readonly Theme[] = ['traffic', 'airspace', 'procedures', 'licences', 'information', 'safety']
+export type Theme =
+  | 'traffic'
+  | 'airspace'
+  | 'procedures'
+  | 'licences'
+  | 'information'
+  | 'safety'
+  | 'atmosphere'
+  | 'wind'
+  | 'clouds'
+  | 'fronts'
+  | 'hazards'
+  | 'reports'
+
+export const THEMES_OF: Readonly<Record<Subject, readonly Theme[]>> = {
+  'air-law': ['traffic', 'airspace', 'procedures', 'licences', 'information', 'safety'],
+  'human-performance': [],
+  meteorology: ['atmosphere', 'wind', 'clouds', 'fronts', 'hazards', 'reports'],
+  communications: [],
+  navigation: [],
+  'principles-of-flight': [],
+  'operational-procedures': [],
+  'performance-and-planning': [],
+  'aircraft-knowledge': [],
+}
+
+export const SUBJECTS = Object.keys(THEMES_OF) as readonly Subject[]
 
 export interface Choice {
   readonly text: string
@@ -17,4 +52,12 @@ export interface Question {
   readonly choices: readonly Choice[]
   readonly explanation: string
   readonly references: readonly string[]
+}
+
+export function questionsOf(bank: readonly Question[], subject: Subject): Question[] {
+  return bank.filter((question) => THEMES_OF[subject].includes(question.theme))
+}
+
+export function subjectOf(theme: Theme): Subject {
+  return SUBJECTS.find((subject) => THEMES_OF[subject].includes(theme))!
 }

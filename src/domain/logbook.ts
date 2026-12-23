@@ -1,4 +1,5 @@
 import { score, type Flight } from './flight'
+import { subjectOf, type Subject } from './question'
 
 export interface Airfield {
   readonly code: string
@@ -11,6 +12,7 @@ export interface Leg {
 }
 
 export interface LogbookEntry {
+  readonly subject: Subject
   readonly flownAt: string
   readonly from: string
   readonly to: string
@@ -39,6 +41,7 @@ export function logFlight(logbook: readonly LogbookEntry[], flight: Flight, on: 
 
   const leg = nextLeg(logbook)
   const entry: LogbookEntry = {
+    subject: subjectOf(flight.questions[0]!.theme),
     flownAt: on.toISOString(),
     from: leg.from.code,
     to: leg.to.code,

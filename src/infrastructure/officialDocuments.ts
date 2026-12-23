@@ -17,6 +17,12 @@ const DOCUMENTS: readonly { readonly citedAs: RegExp; readonly url: string }[] =
   { citedAs: /^Règlement 2015\/1018/, url: `${EUR_LEX}02015R1018-20260817` },
   { citedAs: /^Règlement 300\/2008/, url: `${EUR_LEX}02008R0300-20260802` },
   { citedAs: /^Règlement 2017\/373/, url: `${EUR_LEX}02017R0373-20261004` },
+  { citedAs: /^Météo-France, Guide aviation/, url: 'https://aviation.meteo.fr/documentation/guide_aviation.pdf' },
+  { citedAs: /^FAA, Aviation Weather/, url: 'https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf' },
+  {
+    citedAs: /^FAA, Pilot/,
+    url: 'https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/faa-h-8083-25c.pdf',
+  },
   {
     citedAs: /^OACI, annexe 12/,
     url: 'https://ffac.ch/wp-content/uploads/2019/12/ICAO-Annex-12-Search-and-Rescue-9th-ed.-amd.-19-2024.pdf',

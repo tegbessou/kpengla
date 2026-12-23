@@ -2,7 +2,7 @@
   import { mistakes, score, type Flight } from '../domain/flight'
   import type { Leg } from '../domain/logbook'
   import { levelOf, type Mastery } from '../domain/mastery'
-  import { THEMES } from '../domain/question'
+  import { subjectOf, THEMES_OF } from '../domain/question'
   import type { Weather } from '../domain/weather'
   import { LEVEL_LABELS, THEME_LABELS } from './labels'
   import Scene from './Scene.svelte'
@@ -21,9 +21,9 @@
   const landed = $derived(flight.status === 'landed')
   const missed = $derived(mistakes(flight))
   const levelChanges = $derived(
-    THEMES.map((theme) => ({ theme, before: levelOf(masteryAtTakeOff, theme), after: levelOf(mastery, theme) })).filter(
-      (change) => change.before !== change.after,
-    ),
+    THEMES_OF[subjectOf(flight.questions[0]!.theme)]
+      .map((theme) => ({ theme, before: levelOf(masteryAtTakeOff, theme), after: levelOf(mastery, theme) }))
+      .filter((change) => change.before !== change.after),
   )
 </script>
 
