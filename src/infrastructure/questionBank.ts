@@ -1,5 +1,6 @@
 import type { Question } from '../domain/question'
 import { airspaceQuestions } from './questions/airspace'
+import { communicationsQuestions } from './questions/communications'
 import { humanPerformanceQuestions } from './questions/humanPerformance'
 import { informationQuestions } from './questions/information'
 import { licencesQuestions } from './questions/licences'
@@ -17,4 +18,5 @@ export const questionBank: readonly Question[] = [
   ...safetyQuestions,
   ...meteorologyQuestions,
   ...humanPerformanceQuestions,
+  ...communicationsQuestions,
 ]
