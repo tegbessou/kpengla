@@ -174,10 +174,10 @@ export const performanceAndPlanningQuestions = [
   ...questionsOn('performance', 3, [
     {
       id: 'performance-two-factors',
-      statement: 'Distance de décollage de base : 400 m. Le manuel de vol demande de la multiplier par 1,20 sur herbe et par 1,10 pour ce vent arrière. Quelle distance retenir ?',
+      statement: 'Distance de décollage de base : 400 m. Le manuel de vol demande d’ajouter 20 % pour l’herbe, puis 10 % pour ce vent arrière. Quelle distance retenir ?',
       right: '528 m',
       wrong: ['520 m', '440 m', '480 m'],
-      explanation: '400 × 1,20 = 480 m, puis 480 × 1,10 = 528 m. Additionner les pourcentages donnerait 520 m : les majorations se multiplient. Mieux : prenez la piste face au vent.',
+      explanation: '400 × 1,20 = 480 m, puis 480 × 1,10 = 528 m. Ajouter 30 % d’un coup donnerait 520 m, à tort : la seconde majoration porte sur le résultat de la première. Mieux : prenez la piste face au vent.',
       references: ['FAA, Pilot’s Handbook, chap. 11'],
     },
     {
