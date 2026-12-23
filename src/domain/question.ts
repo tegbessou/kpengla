@@ -28,6 +28,10 @@ export type Theme =
   | 'senses'
   | 'health'
   | 'decision'
+  | 'lift'
+  | 'stall'
+  | 'stability'
+  | 'mechanics'
 
 export const THEMES_OF: Readonly<Record<Subject, readonly Theme[]>> = {
   'air-law': ['traffic', 'airspace', 'procedures', 'licences', 'information', 'safety'],
@@ -35,7 +39,7 @@ export const THEMES_OF: Readonly<Record<Subject, readonly Theme[]>> = {
   meteorology: ['atmosphere', 'wind', 'clouds', 'fronts', 'hazards', 'reports'],
   communications: [],
   navigation: [],
-  'principles-of-flight': [],
+  'principles-of-flight': ['lift', 'stall', 'stability', 'mechanics'],
   'operational-procedures': [],
   'performance-and-planning': [],
   'aircraft-knowledge': [],

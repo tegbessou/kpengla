@@ -20,6 +20,10 @@ const DOCUMENTS: readonly { readonly citedAs: RegExp; readonly url: string }[] =
   { citedAs: /^Météo-France, Guide aviation/, url: 'https://aviation.meteo.fr/documentation/guide_aviation.pdf' },
   { citedAs: /^FAA, Aviation Weather/, url: 'https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf' },
   {
+    citedAs: /^FAA, Airplane Flying/,
+    url: 'https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/00_afh_full.pdf',
+  },
+  {
     citedAs: /^FAA, Pilot/,
     url: 'https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/faa-h-8083-25c.pdf',
   },

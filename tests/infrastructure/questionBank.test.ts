@@ -8,9 +8,9 @@ import { officialDocumentFor } from '../../src/infrastructure/officialDocuments'
 import { questionBank } from '../../src/infrastructure/questionBank'
 
 const LEVELS: Level[] = [1, 2, 3]
-const OPEN_SUBJECTS: Subject[] = ['air-law', 'meteorology', 'human-performance']
+const OPEN_SUBJECTS: Subject[] = ['air-law', 'meteorology', 'human-performance', 'principles-of-flight']
 // Leur définition aiderait à répondre : elle attend l’explication.
-const EXPLAINED_AFTER_ANSWERING = ['PAN', 'FUEL', 'ROGER', 'RMZ', 'TMZ', 'BKN', 'KT', 'SHRA', 'TEMPO', 'BECMG', 'CAVOK', 'MAYDAY', 'MINIMUM', 'PRIORITY', 'SIGMET']
+const EXPLAINED_AFTER_ANSWERING = ['PAN', 'FUEL', 'ROGER', 'RMZ', 'TMZ', 'BKN', 'KT', 'SHRA', 'TEMPO', 'BECMG', 'CAVOK', 'MAYDAY', 'MINIMUM', 'PRIORITY', 'SIGMET', 'VNE']
 
 function isExplainedAfterAnswering(word: string, question: Question): boolean {
   return EXPLAINED_AFTER_ANSWERING.includes(word) && question.explanation.includes(word)

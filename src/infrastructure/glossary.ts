@@ -34,6 +34,8 @@ export const glossary: Glossary = {
   TODA: 'distance utilisable au décollage',
   TORA: 'distance de roulement utilisable au décollage',
   UTC: 'temps universel coordonné',
+  VA: 'vitesse de manœuvre',
+  VFE: 'vitesse maximale volets sortis',
   VFR: 'règles de vol à vue',
   VMC: 'conditions météorologiques de vol à vue',
   ft: 'pieds',

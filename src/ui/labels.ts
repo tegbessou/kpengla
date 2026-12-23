@@ -30,6 +30,10 @@ export const THEME_LABELS: Record<Theme, string> = {
   senses: 'Vision, équilibre et illusions',
   health: 'Santé et fatigue',
   decision: 'Attitudes et décision',
+  lift: 'Portance et traînée',
+  stall: 'Décrochage et vrille',
+  stability: 'Stabilité et commandes',
+  mechanics: 'Mécanique du vol et hélice',
 }
 
 export const LEVEL_LABELS: Record<Level, string> = {
