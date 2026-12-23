@@ -8,7 +8,7 @@ import { questionBank } from '../../src/infrastructure/questionBank'
 
 const LEVELS: Level[] = [1, 2, 3]
 // Leur définition aiderait à répondre : elle attend l’explication.
-const EXPLAINED_AFTER_ANSWERING = ['PAN', 'FUEL', 'ROGER', 'RMZ', 'TMZ']
+const EXPLAINED_AFTER_ANSWERING = ['PAN', 'FUEL', 'ROGER', 'RMZ', 'TMZ', 'BKN', 'KT', 'SHRA', 'TEMPO', 'BECMG', 'CAVOK']
 
 function isExplainedAfterAnswering(word: string, question: Question): boolean {
   return EXPLAINED_AFTER_ANSWERING.includes(word) && question.explanation.includes(word)
