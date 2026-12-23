@@ -32,6 +32,9 @@ export type Theme =
   | 'stall'
   | 'stability'
   | 'mechanics'
+  | 'loading'
+  | 'performance'
+  | 'planning'
   | 'airframe'
   | 'engine'
   | 'instruments'
@@ -51,7 +54,7 @@ export const THEMES_OF: Readonly<Record<Subject, readonly Theme[]>> = {
   navigation: [],
   'principles-of-flight': ['lift', 'stall', 'stability', 'mechanics'],
   'operational-procedures': ['fire', 'shear', 'emergency', 'runways'],
-  'performance-and-planning': [],
+  'performance-and-planning': ['loading', 'performance', 'planning'],
   'aircraft-knowledge': ['airframe', 'engine', 'instruments'],
 }
 
