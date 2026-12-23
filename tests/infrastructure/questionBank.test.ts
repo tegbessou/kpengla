@@ -65,6 +65,10 @@ describe('Question bank', () => {
     ['FAA, Airplane Flying Handbook, chap. 5', 'afh_ch5'],
     ['OACI, annexe 12, § 5.6.2', 'Annex-12'],
     ['OACI, annexe 14, § 5.3.9.7', 'an14'],
+    ['Cessna 172RG, manuel de vol, feux', '3-6.html'],
+    ['Cessna 172RG, manuel de vol, atterrissage forcé', '3-4.html'],
+    ['FAA, SAFO 09013', 'SAFO09013'],
+    ['AMC1 NCO.OP.125(b), texte de l’autorité britannique', 'regulatorylibrary.caa.co.uk'],
   ])('links %s to the right document', (reference, document) => {
     expect(officialDocumentFor(reference)).toContain(document)
   })
