@@ -65,6 +65,10 @@ describe('Question bank', () => {
     ['FAA, Airplane Flying Handbook, chap. 5', 'afh_ch5'],
     ['OACI, annexe 12, § 5.6.2', 'Annex-12'],
     ['OACI, annexe 14, § 5.3.9.7', 'an14'],
+    ['USGS, Map Projections', 'usgs.gov'],
+    ['US Navy, P-203, projection Lambert', 'P-203'],
+    ['FAA, AIM, chap. 1-1', 'chap1_section_1'],
+    ['FAA, AIM, chap. 4-5', 'chap4_section_5'],
   ])('links %s to the right document', (reference, document) => {
     expect(officialDocumentFor(reference)).toContain(document)
   })
