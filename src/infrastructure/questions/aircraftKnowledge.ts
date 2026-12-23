@@ -287,9 +287,9 @@ export const aircraftKnowledgeQuestions = [
     {
       id: 'engine-ignition-off-engine-runs',
       statement: 'Au parking, vous coupez le contact au ralenti : le moteur continue de tourner. Que faire ?',
-      right: 'L’arrêter avec la commande de mélange, puis signaler la panne et interdire de toucher à l’hélice',
+      right: 'L’arrêter au mélange, puis interdire de toucher à l’hélice',
       wrong: ['Attendre qu’il s’arrête et repartir normalement', 'Couper la batterie, ce qui arrête les magnétos', 'Remettre le contact, tout est normal'],
-      explanation: 'Une magnéto n’est plus reliée à la masse : l’hélice peut repartir si quelqu’un la tourne. Un mécanicien doit réparer avant tout vol.',
+      explanation: 'Une magnéto n’est plus reliée à la masse : l’hélice peut repartir si quelqu’un la tourne. Signalez la panne : un mécanicien doit réparer avant tout vol. Suivez le manuel de vol.',
       references: ['FAA, Pilot’s Handbook, chap. 7'],
     },
   ]),
