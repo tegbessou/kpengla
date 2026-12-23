@@ -1,0 +1,90 @@
+import { questionsOn } from './questionsOn'
+
+export const licencesQuestions = [
+  ...questionsOn('licences', 1, [
+    {
+      id: 'licences-minimum-age',
+      statement: 'Quel est l’âge minimum pour obtenir une PPL avion ?',
+      right: '17 ans',
+      wrong: ['15 ans', '16 ans', '18 ans'],
+      explanation: 'Il faut avoir 17 ans révolus pour obtenir la PPL.',
+      references: ['FCL.200'],
+    },
+    {
+      id: 'licences-private-privileges',
+      statement: 'Sans qualification d’instructeur ni d’examinateur, que permet la PPL avion ?',
+      right: 'Voler comme commandant de bord sans rémunération, en exploitation non commerciale',
+      wrong: ['Voler contre rémunération, si le vol est local', 'Voler contre rémunération, sans passagers', 'Voler sans rémunération, y compris pour une compagnie aérienne'],
+      explanation: 'Le titulaire agit sans rémunération et en exploitation non commerciale. Seuls les instructeurs et examinateurs peuvent être payés pour leur activité de formation ou d’examen.',
+      references: ['FCL.205.A'],
+    },
+    {
+      id: 'licences-documents-on-the-pilot',
+      statement: 'Quels documents personnels devez-vous toujours porter sur vous quand vous pilotez ?',
+      right: 'Licence, certificat médical valide et pièce d’identité avec photo',
+      wrong: ['Licence et carnet de vol', 'Licence seulement', 'Certificat médical et résultat de l’examen théorique'],
+      explanation: 'La licence, le certificat médical et une pièce d’identité avec photo vous accompagnent. Le carnet de vol, lui, doit pouvoir être présenté sans délai si une autorité le demande.',
+      references: ['FCL.045 a) et b)', 'FCL.045 c)'],
+    },
+    {
+      id: 'licences-recent-experience',
+      statement: 'De jour, quelle expérience récente vous faut-il pour emmener des passagers ?',
+      right: '3 décollages, approches et atterrissages dans les 90 derniers jours',
+      wrong: ['3 décollages, approches et atterrissages dans les 30 derniers jours', '5 heures de vol dans les 90 derniers jours', '12 heures de vol dans les 12 derniers mois'],
+      explanation: 'Ces trois décollages, approches et atterrissages se font aux commandes d’un aéronef de même type ou de même classe. Le nombre d’heures ne compte pas pour cette règle.',
+      references: ['FCL.060 b) 1)'],
+    },
+  ]),
+  ...questionsOn('licences', 2, [
+    {
+      id: 'licences-one-landing-missing',
+      statement: 'Dans les 90 derniers jours, vous avez volé 10 heures sur votre avion habituel, avec seulement 2 décollages et 2 atterrissages. Un ami veut vous accompagner. Que faites-vous ?',
+      right: 'Vous effectuez d’abord un tour de piste complet sans passager',
+      wrong: ['Vous l’emmenez, car 10 heures suffisent', 'Vous l’emmenez, si le vol reste local', 'Vous devez repasser un examen avec un examinateur'],
+      explanation: 'Il vous manque un décollage, une approche et un atterrissage. Un tour de piste sans passager suffit à remplir la condition des trois en 90 jours.',
+      references: ['FCL.060 b) 1)'],
+    },
+    {
+      id: 'licences-first-glasses',
+      statement: 'Votre certificat médical est valide, mais on vous prescrit des lunettes pour la première fois. Que devez-vous faire ?',
+      right: 'Demander un avis aéromédical avant de reprendre les commandes',
+      wrong: ['Rien, tant que le certificat est valide', 'Le signaler au prochain renouvellement', 'Voler seulement avec un autre pilote à bord'],
+      explanation: 'Un premier besoin de verres correcteurs impose un avis aéromédical sans délai. C’est aussi le cas après une opération, une hospitalisation ou le début d’un traitement régulier.',
+      references: ['MED.A.020 b)'],
+    },
+    {
+      id: 'licences-medical-at-45',
+      statement: 'Vous avez 45 ans. Combien de temps votre nouveau certificat médical de classe 2 est-il valable ?',
+      right: '24 mois',
+      wrong: ['12 mois', '36 mois', '60 mois'],
+      explanation: 'Classe 2 : 60 mois avant 40 ans, 24 mois de 40 à 50 ans, 12 mois après 50 ans.',
+      references: ['MED.A.045 a) 3)'],
+    },
+  ]),
+  ...questionsOn('licences', 3, [
+    {
+      id: 'licences-medical-before-40',
+      statement: 'Vous obtenez un certificat médical de classe 2 le jour de vos 39 ans. Jusqu’à quel âge est-il valable au plus ?',
+      right: '42 ans',
+      wrong: ['40 ans', '41 ans', '44 ans'],
+      explanation: 'La durée est de 60 mois avant 40 ans, ce qui mènerait à 44 ans. Mais un certificat délivré avant 40 ans cesse d’être valable à 42 ans.',
+      references: ['MED.A.045 a) 3) i)'],
+    },
+    {
+      id: 'licences-sep-revalidation',
+      statement: 'Votre qualification SEP expire bientôt. Dans les 12 mois qui précèdent, vous avez fait 14 heures de vol, dont 8 comme commandant de bord et 1 heure de remise à niveau avec un instructeur, avec 10 décollages et 10 atterrissages. Que manque-t-il pour la proroger par l’expérience ?',
+      right: '2 décollages et 2 atterrissages',
+      wrong: ['Rien', '4 heures comme commandant de bord', '1 heure de plus avec un instructeur'],
+      explanation: 'Il faut 12 heures de vol, dont 6 comme commandant de bord, 12 décollages, 12 atterrissages et au moins 1 heure de remise à niveau avec un instructeur.',
+      references: ['FCL.740.A b) 1) ii)'],
+    },
+    {
+      id: 'licences-documents-local-flight',
+      statement: 'Vous décollez et atterrissez sur le même aérodrome. Lequel de ces documents doit malgré tout se trouver à bord ?',
+      right: 'Le manuel de vol',
+      wrong: ['Le certificat d’immatriculation', 'Le certificat de navigabilité', 'Le certificat d’assurance'],
+      explanation: 'Pour un tel vol, les certificats, la licence radio, l’assurance et le carnet de route peuvent rester dans les bureaux de l’aérodrome. Le manuel de vol n’est pas dans cette liste.',
+      references: ['NCO.GEN.135 a) et b)'],
+    },
+  ]),
+]

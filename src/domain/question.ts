@@ -1,8 +1,8 @@
 export type Level = 1 | 2 | 3
 
-export type Theme = 'traffic' | 'airspace' | 'procedures'
+export type Theme = 'traffic' | 'airspace' | 'procedures' | 'licences' | 'information' | 'safety'
 
-export const THEMES: readonly Theme[] = ['traffic', 'airspace', 'procedures']
+export const THEMES: readonly Theme[] = ['traffic', 'airspace', 'procedures', 'licences', 'information', 'safety']
 
 export interface Choice {
   readonly text: string

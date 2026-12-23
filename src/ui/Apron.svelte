@@ -11,17 +11,15 @@
     progress: Progress
     leg: Leg
     overallWeather: Weather
-    weatherByTheme: Record<Theme, Weather>
+    weatherOf: (theme: Theme) => Weather
     ontakeoff: () => void
   }
 
-  let { progress, leg, overallWeather, weatherByTheme, ontakeoff }: Props = $props()
+  let { progress, leg, overallWeather, weatherOf, ontakeoff }: Props = $props()
 
-  const levels = $derived({
-    traffic: levelOf(progress.mastery, 'traffic'),
-    airspace: levelOf(progress.mastery, 'airspace'),
-    procedures: levelOf(progress.mastery, 'procedures'),
-  })
+  const briefings = $derived(
+    THEMES.map((theme) => ({ theme, weather: weatherOf(theme), level: levelOf(progress.mastery, theme) })),
+  )
   const latestFirst = $derived([...progress.logbook].reverse())
   const flownOn = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short' })
 </script>
@@ -41,13 +39,13 @@
   <section>
     <h2>Météo du droit aérien</h2>
     <ul>
-      {#each THEMES as theme (theme)}
+      {#each briefings as { theme, weather, level } (theme)}
         <li>
-          <span class="sky {weatherByTheme[theme]}" aria-hidden="true"></span>
+          <span class="sky {weather}" aria-hidden="true"></span>
           <div>
             <p><strong>{THEME_LABELS[theme]}</strong></p>
-            <p class="detail">{WEATHER_LABELS[weatherByTheme[theme]]}</p>
-            <p class="detail">Niveau {levels[theme]} sur 3 : {LEVEL_LABELS[levels[theme]].toLowerCase()}</p>
+            <p class="detail">{WEATHER_LABELS[weather]}</p>
+            <p class="detail">Niveau {level} sur 3 : {LEVEL_LABELS[level].toLowerCase()}</p>
           </div>
         </li>
       {/each}
