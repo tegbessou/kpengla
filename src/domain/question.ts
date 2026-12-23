@@ -32,6 +32,9 @@ export type Theme =
   | 'stall'
   | 'stability'
   | 'mechanics'
+  | 'airframe'
+  | 'engine'
+  | 'instruments'
   | 'fire'
   | 'shear'
   | 'emergency'
@@ -49,7 +52,7 @@ export const THEMES_OF: Readonly<Record<Subject, readonly Theme[]>> = {
   'principles-of-flight': ['lift', 'stall', 'stability', 'mechanics'],
   'operational-procedures': ['fire', 'shear', 'emergency', 'runways'],
   'performance-and-planning': [],
-  'aircraft-knowledge': [],
+  'aircraft-knowledge': ['airframe', 'engine', 'instruments'],
 }
 
 export const SUBJECTS = Object.keys(THEMES_OF) as readonly Subject[]
