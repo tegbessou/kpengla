@@ -2,14 +2,17 @@ import { describe, expect, it } from 'vitest'
 import { annotate } from '../../src/domain/glossary'
 import { THEMES, type Level } from '../../src/domain/question'
 import { glossary } from '../../src/infrastructure/glossary'
+import { officialDocumentFor } from '../../src/infrastructure/officialDocuments'
 import { questionBank } from '../../src/infrastructure/questionBank'
 
 const LEVELS: Level[] = [1, 2, 3]
+// Leur définition donnerait la réponse : elle figure dans l’explication.
+const EXPLAINED_AFTER_ANSWERING = ['PAN', 'FUEL', 'ROGER']
 
 describe('Question bank', () => {
-  it('holds ten questions per level', () => {
+  it('holds twenty questions per level', () => {
     for (const level of LEVELS) {
-      expect(questionBank.filter((question) => question.level === level)).toHaveLength(10)
+      expect(questionBank.filter((question) => question.level === level)).toHaveLength(20)
     }
   })
 
@@ -18,6 +21,14 @@ describe('Question bank', () => {
       const levels = new Set(questionBank.filter((question) => question.theme === theme).map((question) => question.level))
       expect(levels.size).toBe(3)
     }
+  })
+
+  it('links every regulation it quotes to an official document', () => {
+    const unlinked = questionBank
+      .flatMap((question) => question.references)
+      .filter((reference) => !officialDocumentFor(reference) && !reference.includes('méthode usuelle'))
+
+    expect(unlinked).toEqual([])
   })
 
   it('gives each question its own id', () => {
@@ -40,7 +51,7 @@ describe('Question bank', () => {
       const unexplained = annotate(text, glossary)
         .filter((part) => !part.meaning)
         .flatMap((part) => part.text.match(/(?<!\p{L})\p{Lu}{2,5}(?!\p{L})/gu) ?? [])
-        .filter((word) => !(word in glossary))
+        .filter((word) => !(word in glossary) && !EXPLAINED_AFTER_ANSWERING.includes(word))
 
       expect(unexplained).toEqual([])
     },

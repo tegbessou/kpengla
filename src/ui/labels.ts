@@ -5,6 +5,9 @@ export const THEME_LABELS: Record<Theme, string> = {
   traffic: 'Priorités et signaux',
   airspace: 'Espaces aériens et VMC',
   procedures: 'Hauteurs, plans de vol et transpondeur',
+  licences: 'Licences, médical et documents',
+  information: 'Aérodromes et information aéronautique',
+  safety: 'Détresse, interception et cadre international',
 }
 
 export const LEVEL_LABELS: Record<Level, string> = {

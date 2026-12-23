@@ -26,11 +26,6 @@
 
   const leg = $derived(nextLeg(progress.logbook))
   const overallWeather = $derived(weatherOver(questionBank, progress.mastery, new Date()))
-  const weatherByTheme = $derived({
-    traffic: weatherOf('traffic'),
-    airspace: weatherOf('airspace'),
-    procedures: weatherOf('procedures'),
-  })
 
   function weatherOf(theme: Theme) {
     const themeQuestions = questionBank.filter((question) => question.theme === theme)
@@ -66,7 +61,7 @@
 </script>
 
 {#if !outing}
-  <Apron {progress} {leg} {overallWeather} {weatherByTheme} ontakeoff={takeOff} />
+  <Apron {progress} {leg} {overallWeather} {weatherOf} ontakeoff={takeOff} />
 {:else if debriefing}
   <Debriefing {...outing} mastery={progress.mastery} weather={overallWeather} onclose={backToApron} />
 {:else}

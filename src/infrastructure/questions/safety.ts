@@ -1,0 +1,90 @@
+import { questionsOn } from './questionsOn'
+
+export const safetyQuestions = [
+  ...questionsOn('safety', 1, [
+    {
+      id: 'safety-distress-signal',
+      statement: 'Un danger grave et imminent vous menace et il vous faut une assistance immédiate. Par quel signal radio commencez-vous votre message ?',
+      right: 'MAYDAY',
+      wrong: ['PAN PAN', 'MINIMUM FUEL', 'ROGER'],
+      explanation: 'MAYDAY, de préférence répété trois fois, annonce la détresse. PAN PAN annonce une urgence qui ne demande pas d’assistance immédiate.',
+      references: ['SERA.14095 a) et b)'],
+    },
+    {
+      id: 'safety-emergency-frequency',
+      statement: 'Quelle est la fréquence radio d’urgence de l’aviation civile ?',
+      right: '121,5 MHz',
+      wrong: ['118,5 MHz', '123,5 MHz', '112,5 MHz'],
+      explanation: '121,5 MHz est la fréquence d’urgence. En pratique, si vous êtes déjà en contact avec un organisme, votre appel commence en principe sur la fréquence utilisée.',
+      references: ['SERA.11015 b) 3)', 'SERA.14095'],
+    },
+    {
+      id: 'safety-investigation-purpose',
+      statement: 'Quel est l’objectif d’une enquête de sécurité après un accident d’avion ?',
+      right: 'Prévenir de futurs accidents et incidents',
+      wrong: ['Désigner les responsables', 'Fixer le montant des indemnités', 'Décider du retrait de la licence du pilote'],
+      explanation: 'L’enquête de sécurité a pour unique objectif la prévention. Elle ne détermine ni fautes ni responsabilités.',
+      references: ['Règlement 996/2010, art. 1er'],
+    },
+  ]),
+  ...questionsOn('safety', 2, [
+    {
+      id: 'safety-urgency-signal',
+      statement: 'Un passager se sent mal. Sa sécurité vous préoccupe, mais il n’a pas besoin d’une assistance immédiate. Quel signal radio employez-vous ?',
+      right: 'PAN PAN',
+      wrong: ['MAYDAY', 'MINIMUM FUEL', 'Aucun, ce cas n’en prévoit pas'],
+      explanation: 'L’urgence concerne la sécurité de l’aéronef ou d’une personne à bord, sans besoin d’assistance immédiate : c’est PAN PAN. Si la situation devient grave et imminente, passez à MAYDAY.',
+      references: ['SERA.14095 a)'],
+    },
+    {
+      id: 'safety-intercepted-follow-me',
+      statement: 'Un avion militaire se place devant vous, un peu plus haut et à gauche, balance les ailes, puis vire lentement à gauche. Que veut-il dire ?',
+      right: 'Vous êtes intercepté, suivez-moi',
+      wrong: ['Vous pouvez continuer votre route', 'Atterrissez sur l’aérodrome survolé', 'Écartez-vous vers la droite'],
+      explanation: 'Vous répondez en balançant les ailes, puis vous suivez. Vous affichez aussi 7700, sauf instruction contraire, et vous appelez sur 121,5 MHz.',
+      references: ['SERA.11015, tableau S11-1', 'SERA.11015 b)'],
+    },
+    {
+      id: 'safety-aircraft-nationality',
+      statement: 'Un avion est immatriculé en France, appartient à un Belge et stationne en Suisse. Quelle est sa nationalité ?',
+      right: 'Française',
+      wrong: ['Belge', 'Suisse', 'Belge et française'],
+      explanation: 'Un aéronef a la nationalité de l’État où il est immatriculé, et il ne peut être valablement immatriculé dans plusieurs États à la fois.',
+      references: ['Convention de Chicago, art. 17 et 18'],
+    },
+  ]),
+  ...questionsOn('safety', 3, [
+    {
+      id: 'safety-conflicting-instructions',
+      statement: 'Vous êtes intercepté. Le contrôleur vous donne par radio une instruction contraire aux signaux visuels de l’intercepteur. Que faites-vous ?',
+      right: 'Vous demandez des éclaircissements en continuant d’obéir à l’intercepteur',
+      wrong: ['Vous obéissez au contrôleur, qui a autorité sur votre vol', 'Vous conservez cap et altitude jusqu’à ce qu’ils soient d’accord', 'Vous affichez 7600 et poursuivez votre route'],
+      explanation: 'Les instructions visuelles de l’intercepteur priment, quelle que soit la source de l’instruction radio contraire. Vous demandez aussitôt des éclaircissements, sans cesser d’obéir.',
+      references: ['SERA.11015 c)'],
+    },
+    {
+      id: 'safety-intercepted-released',
+      statement: 'Après vous avoir intercepté, l’avion militaire dégage brusquement en montée, par un virage de plus de 90°, sans couper votre trajectoire. Que signifie cette manœuvre ?',
+      right: 'Vous pouvez continuer',
+      wrong: ['Suivez-moi', 'Atterrissez sur cet aérodrome', 'Vous entrez dans une zone interdite'],
+      explanation: 'Ce dégagement brusque met fin à l’interception. Vous répondez en balançant les ailes, pour dire que vous avez compris.',
+      references: ['SERA.11015, tableau S11-1'],
+    },
+    {
+      id: 'safety-minimum-fuel',
+      statement: 'Vous annoncez « MINIMUM FUEL » au contrôle. Que lui dites-vous exactement ?',
+      right: 'Tout retard supplémentaire risque d’entamer votre réserve finale, sans qu’il y ait encore urgence',
+      wrong: ['Vous êtes en détresse et demandez la priorité', 'Votre réserve finale est déjà entamée', 'Vous demandez à être ravitaillé dès l’arrivée'],
+      explanation: 'MINIMUM FUEL avertit qu’un retard créerait une urgence. Si la situation devient une détresse, le message est MAYDAY, de préférence trois fois, suivi de FUEL.',
+      references: ['SERA.11012'],
+    },
+    {
+      id: 'safety-accident-site',
+      statement: 'Après un accident, les enquêteurs ne sont pas encore arrivés et personne ne vous a donné d’autorisation. Dans quel cas pouvez-vous déplacer l’épave ?',
+      right: 'Pour porter secours à des blessés',
+      wrong: ['Pour que l’aéro-club reprenne ses vols', 'Pour mettre l’épave à l’abri de la pluie', 'Pour récupérer vos affaires personnelles'],
+      explanation: 'Le site reste en l’état jusqu’à l’arrivée des enquêteurs. On n’y touche que pour des raisons de sécurité, pour secourir des blessés, ou avec l’autorisation des responsables du site.',
+      references: ['Règlement 996/2010, art. 13'],
+    },
+  ]),
+]

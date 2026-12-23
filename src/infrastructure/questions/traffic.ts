@@ -1,0 +1,90 @@
+import { questionsOn } from './questionsOn'
+
+export const trafficQuestions = [
+  ...questionsOn('traffic', 1, [
+    {
+      id: 'traffic-head-on',
+      statement: 'Deux avions se rapprochent de face et risquent l’abordage. Que fait chaque pilote ?',
+      right: 'Il oblique vers sa droite',
+      wrong: ['Il oblique vers sa gauche', 'Il monte de 500 ft', 'Il conserve son cap si l’autre est plus petit'],
+      explanation: 'De face ou presque, personne n’a la priorité : les deux aéronefs obliquent vers leur droite.',
+      references: ['SERA.3210 c) 1)'],
+    },
+    {
+      id: 'traffic-glider-converging',
+      statement: 'Un avion à moteur et un planeur suivent des routes convergentes, à peu près au même niveau. Qui cède le passage ?',
+      right: 'L’avion, dans tous les cas',
+      wrong: ['Le planeur, dans tous les cas', 'Celui qui voit l’autre à sa droite', 'Le plus rapide des deux'],
+      explanation: 'Les aérodynes à moteur cèdent le passage aux dirigeables, aux planeurs et aux ballons. Cette règle passe avant celle de la droite.',
+      references: ['SERA.3210 c) 2) i)'],
+    },
+    {
+      id: 'traffic-steady-red-in-flight',
+      statement: 'En vol dans le circuit, sans radio, vous recevez de la tour un feu rouge continu. Que signifie-t-il ?',
+      right: 'Cédez le passage à un autre aéronef et restez dans le circuit',
+      wrong: ['Aérodrome dangereux, n’atterrissez pas', 'Atterrissez immédiatement', 'Revenez pour atterrir'],
+      explanation: 'Rouge continu : vous attendez dans le circuit. La série d’éclats rouges, elle, signale un aérodrome dangereux où il ne faut pas atterrir.',
+      references: ['SERA, appendice 1, § 3.1.1'],
+    },
+    {
+      id: 'traffic-circuit-turns',
+      statement: 'Sans indication contraire, dans quel sens un avion effectue-t-il ses virages en approche et après le décollage ?',
+      right: 'À gauche',
+      wrong: ['À droite', 'Du côté opposé au vent', 'Au choix du pilote'],
+      explanation: 'Les virages se font à gauche, sauf instruction ou indication contraire. Un circuit à droite est donc une exception qui doit être indiquée.',
+      references: ['SERA.3225 c)'],
+    },
+  ]),
+  ...questionsOn('traffic', 2, [
+    {
+      id: 'traffic-aeroplane-on-right',
+      statement: 'En avion, vous voyez un autre avion à votre droite, au même niveau, sur une route convergente. Que faites-vous ?',
+      right: 'Vous vous écartez, en évitant de passer devant lui',
+      wrong: ['Vous conservez cap et vitesse', 'Vous accélérez pour passer devant lui', 'Vous attendez qu’il s’écarte'],
+      explanation: 'Celui qui voit l’autre à sa droite s’écarte. Il évite de passer devant, au-dessus ou au-dessous, sauf à bonne distance et en tenant compte de la turbulence de sillage.',
+      references: ['SERA.3210 c)', 'SERA.3210 c) 2)'],
+    },
+    {
+      id: 'traffic-two-landing',
+      statement: 'Deux avions s’approchent d’un aérodrome pour atterrir. Aucun n’est encore en approche finale. Qui cède le passage ?',
+      right: 'Celui qui est le plus haut',
+      wrong: ['Celui qui est le plus bas', 'Le plus rapide', 'Celui qui voit l’autre à sa gauche'],
+      explanation: 'Le plus haut cède le passage au plus bas. Le plus bas ne peut pas en profiter pour se placer devant un avion déjà en finale.',
+      references: ['SERA.3210 c) 4) i)'],
+    },
+    {
+      id: 'traffic-overtaking',
+      statement: 'En vol, vous rattrapez un avion plus lent qui suit la même route. Comment le dépassez-vous ?',
+      right: 'En obliquant vers la droite, car il a la priorité',
+      wrong: ['En obliquant vers la gauche, comme sur la route', 'Par-dessus, car vous avez la priorité', 'Du côté de votre choix, s’il vous a vu'],
+      explanation: 'L’aéronef dépassé a la priorité. Celui qui dépasse s’écarte vers la droite, en montée, en descente comme en palier, jusqu’à l’avoir entièrement distancé.',
+      references: ['SERA.3210 c) 3)'],
+    },
+  ]),
+  ...questionsOn('traffic', 3, [
+    {
+      id: 'traffic-towing-on-left',
+      statement: 'En avion, vous voyez à votre gauche, au même niveau, un avion qui remorque un planeur sur une route convergente. Qui cède le passage ?',
+      right: 'Vous, car il remorque un autre aéronef',
+      wrong: ['Lui, car il vous voit à sa droite', 'Lui, car il est moins manœuvrant', 'Personne, chacun oblique vers sa droite'],
+      explanation: 'Un aéronef à moteur cède le passage à ceux qu’il voit remorquer un aéronef ou un objet. Cette exception l’emporte sur la règle de la droite.',
+      references: ['SERA.3210 c) 2) iv)'],
+    },
+    {
+      id: 'traffic-seventy-degrees',
+      statement: 'Vous approchez d’un avion par l’arrière, sur une trajectoire à 50° de son plan de symétrie. Il est à votre gauche. Qui a la priorité ?',
+      right: 'Lui, car vous êtes en train de le dépasser',
+      wrong: ['Vous, car il vous a à sa droite', 'Vous, car vous êtes le plus rapide', 'Aucun des deux, vous obliquez tous deux à droite'],
+      explanation: 'En dessous de 70° avec le plan de symétrie de l’autre, ce n’est pas une convergence mais un dépassement. L’aéronef dépassé a la priorité.',
+      references: ['SERA.3210 c) 3)'],
+    },
+    {
+      id: 'traffic-green-flashes',
+      statement: 'En panne radio dans le circuit, vous recevez de la tour une série d’éclats verts. Que pouvez-vous en déduire ?',
+      right: 'Vous devez revenir pour atterrir, mais l’autorisation d’atterrir viendra plus tard',
+      wrong: ['Vous êtes autorisé à atterrir', 'Vous devez atterrir ici et gagner l’aire de trafic', 'Vous devez rester dans le circuit et céder le passage'],
+      explanation: 'Éclats verts en vol : revenez pour atterrir. Seul le feu vert continu autorise l’atterrissage. Les éclats blancs demandent d’atterrir et de gagner l’aire de trafic.',
+      references: ['SERA, appendice 1, § 3.1.1'],
+    },
+  ]),
+]

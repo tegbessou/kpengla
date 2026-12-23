@@ -1,0 +1,90 @@
+import { questionsOn } from './questionsOn'
+
+export const airspaceQuestions = [
+  ...questionsOn('airspace', 1, [
+    {
+      id: 'airspace-class-without-vfr',
+      statement: 'Dans quelle classe d’espace aérien les vols VFR ne sont-ils pas admis ?',
+      right: 'Classe A',
+      wrong: ['Classe C', 'Classe D', 'Classe E'],
+      explanation: 'En classe A, seuls les vols IFR sont admis. Les minimums VMC qui y figurent sont donnés à titre indicatif.',
+      references: ['SERA.6001 a) 1)', 'SERA.5001, tableau S5-1'],
+    },
+    {
+      id: 'airspace-entering-class-d',
+      statement: 'En VFR, que vous faut-il pour entrer dans un espace de classe D ?',
+      right: 'Un contact radio et une clairance ATC',
+      wrong: ['Un contact radio seulement', 'Un plan de vol IFR', 'Rien, si la visibilité dépasse 5 km'],
+      explanation: 'En classe D, tous les vols sont soumis à une clairance et gardent une communication radio permanente. Un simple contact ne vaut pas autorisation d’entrer.',
+      references: ['SERA.6001 a) 4)'],
+    },
+    {
+      id: 'airspace-low-class-g-clouds',
+      statement: 'En VFR de jour, en classe G, vous volez à 1 500 ft AMSL au-dessus de la mer. Quelle distance devez-vous garder par rapport aux nuages ?',
+      right: 'Rester hors des nuages, avec la surface en vue',
+      wrong: ['1 500 m horizontalement et 300 m verticalement', '300 m dans toutes les directions', '1 000 m horizontalement et 150 m verticalement'],
+      explanation: 'En classes F et G, à 3 000 ft AMSL et au-dessous, il suffit de rester hors des nuages avec le sol en vue. La distance chiffrée s’applique plus haut, ou dans les autres classes.',
+      references: ['SERA.5001, tableau S5-1'],
+    },
+  ]),
+  ...questionsOn('airspace', 2, [
+    {
+      id: 'airspace-low-class-g-visibility',
+      statement: 'En avion, de jour, en classe G, vous volez à 2 000 ft AMSL au-dessus d’une plaine au niveau de la mer, à 110 kt IAS. Quels sont les minimums VMC en France ?',
+      right: 'Visibilité 1 500 m, hors des nuages, sol en vue',
+      wrong: ['Visibilité 5 km, à 1 500 m et 300 m des nuages', 'Visibilité 800 m, hors des nuages, sol en vue', 'Visibilité 1 500 m, à 1 500 m et 300 m des nuages'],
+      explanation: 'La règle européenne demande 5 km, mais la France permet 1 500 m dans cette tranche si la vitesse indiquée ne dépasse pas 140 kt. La valeur de 800 m est réservée aux hélicoptères.',
+      references: ['SERA.5001, tableau S5-1', 'FRA.5001 a)'],
+    },
+    {
+      id: 'airspace-low-class-e',
+      statement: 'En avion, de jour, en classe E, vous volez à 2 000 ft AMSL au-dessus d’une plaine au niveau de la mer. Quels sont les minimums VMC ?',
+      right: 'Visibilité 5 km, à 1 500 m horizontalement et 300 m verticalement des nuages',
+      wrong: ['Visibilité 1 500 m, hors des nuages, sol en vue', 'Visibilité 5 km, hors des nuages, sol en vue', 'Visibilité 8 km, à 1 500 m horizontalement et 300 m verticalement des nuages'],
+      explanation: 'La classe E est un espace contrôlé : l’allègement des basses couches ne vaut que pour les classes F et G. Les 8 km ne s’appliquent qu’à partir de 10 000 ft AMSL.',
+      references: ['SERA.5001, tableau S5-1'],
+    },
+    {
+      id: 'airspace-above-ten-thousand',
+      statement: 'En VFR, en classe E, vous volez à 11 500 ft AMSL. Quelle est la visibilité en vol minimale ?',
+      right: '8 km',
+      wrong: ['5 km', '10 km', '1 500 m'],
+      explanation: 'À 10 000 ft AMSL et au-dessus, la visibilité minimale passe de 5 à 8 km. La distance aux nuages ne change pas.',
+      references: ['SERA.5001, tableau S5-1'],
+    },
+    {
+      id: 'airspace-class-d-separation',
+      statement: 'En VFR en classe D, de quels vols le contrôle vous sépare-t-il ?',
+      right: 'D’aucun : il vous informe du trafic',
+      wrong: ['Des vols IFR seulement', 'Des vols VFR seulement', 'De tous les vols'],
+      explanation: 'En classe D, seuls les vols IFR sont séparés entre eux. Un vol VFR reçoit l’information sur le trafic, et une suggestion d’évitement s’il la demande.',
+      references: ['SERA.6001 a) 4)', 'SERA, appendice 4'],
+    },
+  ]),
+  ...questionsOn('airspace', 3, [
+    {
+      id: 'airspace-class-c-separation',
+      statement: 'En VFR en classe C, quel service recevez-vous vis-à-vis des autres vols ?',
+      right: 'Séparation avec les IFR, information de trafic sur les VFR',
+      wrong: ['Séparation avec tous les vols', 'Information de trafic sur tous les vols, sans séparation', 'Séparation avec les VFR, information de trafic sur les IFR'],
+      explanation: 'La classe C sépare les VFR des IFR, mais pas les VFR entre eux. La séparation de tous les vols correspond à la classe B, l’information seule à la classe D.',
+      references: ['SERA.6001 a) 3)', 'SERA, appendice 4'],
+    },
+    {
+      id: 'airspace-special-vfr',
+      statement: 'De jour, en avion à 100 kt IAS, vous voulez atterrir dans une CTR de classe D. Visibilité au sol 3 km, plafond 1 200 ft. Est-ce possible ?',
+      right: 'Oui, avec une clairance VFR spécial',
+      wrong: ['Oui, en VFR normal avec un contact radio', 'Non, le plafond est inférieur à 1 500 ft', 'Non, le VFR spécial exige 5 km de visibilité'],
+      explanation: 'Sous 1 500 ft de plafond ou 5 km de visibilité, il faut une clairance. Le VFR spécial descend jusqu’à 600 ft de plafond et 1 500 m de visibilité, de jour, à 140 kt IAS au plus.',
+      references: ['SERA.5005 b)', 'SERA.5010'],
+    },
+    {
+      id: 'airspace-class-g-over-high-ground',
+      statement: 'En avion, de jour, en classe G, à 100 kt IAS, vous volez à 4 800 ft AMSL au-dessus d’un plateau situé à 4 000 ft AMSL. Quels sont les minimums VMC en France ?',
+      right: 'Visibilité 1 500 m, hors des nuages, sol en vue',
+      wrong: ['Visibilité 5 km, à 1 500 m et 300 m des nuages', 'Visibilité 8 km, à 1 500 m et 300 m des nuages', 'Visibilité 5 km, hors des nuages, sol en vue'],
+      explanation: 'La limite est la plus haute des deux : 3 000 ft AMSL, ou 1 000 ft au-dessus du relief. Ici elle est à 5 000 ft AMSL, donc vous êtes encore dans la tranche basse.',
+      references: ['SERA.5001, tableau S5-1', 'FRA.5001 a)'],
+    },
+  ]),
+]
