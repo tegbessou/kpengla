@@ -150,7 +150,7 @@ export const aircraftKnowledgeQuestions = [
       id: 'engine-mixture-in-climb',
       statement: 'Votre carburateur n’a pas de correction automatique. Vous montez de 2 000 à 8 000 ft sans toucher à la commande de mélange. Que devient le mélange ?',
       right: 'Il s’enrichit, car l’air est moins dense',
-      wrong: ['Il s’appauvrit, car l’air est moins dense', 'Il s’appauvrit, car l’essence est moins dense', 'Il ne change pas, le carburateur compense tout'],
+      wrong: ['Il s’appauvrit, car l’air est moins dense', 'Il s’appauvrit, car l’essence est moins dense', 'Il ne change pas, car la commande n’a pas bougé'],
       explanation: 'L’air perd en densité, pas l’essence : la part d’essence augmente. Un mélange trop riche encrasse les bougies. Appauvrissez selon le manuel de vol, et enrichissez en descente.',
       references: ['FAA, Pilot’s Handbook, chap. 7'],
     },
