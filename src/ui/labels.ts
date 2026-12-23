@@ -30,6 +30,9 @@ export const THEME_LABELS: Record<Theme, string> = {
   senses: 'Vision, équilibre et illusions',
   health: 'Santé et fatigue',
   decision: 'Attitudes et décision',
+  phraseology: 'Alphabet, nombres et expressions',
+  exchanges: 'Appels et échanges',
+  distress: 'Détresse et panne radio',
 }
 
 export const LEVEL_LABELS: Record<Level, string> = {
