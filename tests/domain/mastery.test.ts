@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isDue, levelOf, newMastery, recordAnswer, type Mastery } from '../../src/domain/mastery'
+import { isDue, levelOf, newMastery, recordAnswer, reviewAnswer, type Mastery } from '../../src/domain/mastery'
 import { aQuestion } from './fixtures'
 
 const MONDAY = new Date('2026-12-21T10:00:00')
@@ -90,5 +90,19 @@ describe('Question review', () => {
 
     expect(isDue(forgotten, question.id, daysLater(1))).toBe(true)
     expect(isDue(recovered, question.id, daysLater(2))).toBe(true)
+  })
+})
+
+describe('Review outside a flight', () => {
+  const question = aQuestion()
+
+  it('brings a missed question back without touching the theme level', () => {
+    const learnt = masteryAfter(Array(5).fill(true))
+    const reviewed = Array(5)
+      .fill(false)
+      .reduce((mastery: Mastery, correct: boolean) => reviewAnswer(mastery, question, correct, MONDAY), learnt)
+
+    expect(isDue(reviewed, question.id, MONDAY)).toBe(true)
+    expect(levelOf(reviewed, 'traffic')).toBe(2)
   })
 })

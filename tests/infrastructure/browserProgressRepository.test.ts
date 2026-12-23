@@ -25,6 +25,13 @@ describe('Browser progress repository', () => {
     expect(repository.load()).toEqual(progress)
   })
 
+  it('reads progress saved before mock exams existed', () => {
+    const { mastery, logbook } = newProgress()
+    const storage = inMemoryStorage({ 'kpengla.progress': JSON.stringify({ mastery, logbook }) })
+
+    expect(browserProgressRepository(storage).load()).toEqual(newProgress())
+  })
+
   it.each(['{broken', '{"version":1}', 'null'])('sets unreadable progress aside instead of losing it: %s', (unreadable) => {
     const storage = inMemoryStorage({ 'kpengla.progress': unreadable })
 

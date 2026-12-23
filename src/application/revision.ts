@@ -2,11 +2,20 @@ import { prepareQuestions, type Shuffle } from '../domain/briefing'
 import { answer, currentQuestion, takeOff, type Flight } from '../domain/flight'
 import { logFlight, type LogbookEntry } from '../domain/logbook'
 import { newMastery, recordAnswer, type Mastery } from '../domain/mastery'
+import type { Exam } from '../domain/exam'
 import type { Question } from '../domain/question'
 
 export interface Progress {
   readonly mastery: Mastery
   readonly logbook: readonly LogbookEntry[]
+  readonly exams: readonly ExamRecord[]
+  readonly ongoingExam?: Exam
+}
+
+export interface ExamRecord {
+  readonly takenAt: string
+  readonly score: number
+  readonly passed: boolean
 }
 
 export interface ProgressRepository {
@@ -15,7 +24,7 @@ export interface ProgressRepository {
 }
 
 export function newProgress(): Progress {
-  return { mastery: newMastery(), logbook: [] }
+  return { mastery: newMastery(), logbook: [], exams: [] }
 }
 
 export function beginFlight(bank: readonly Question[], progress: Progress, on: Date, shuffle: Shuffle): Flight {
@@ -37,5 +46,5 @@ export function answerQuestion(
   const logbook =
     flightAfter.status === 'en-route' ? progress.logbook : logFlight(progress.logbook, flightAfter, on)
 
-  return { flight: flightAfter, progress: { mastery, logbook } }
+  return { flight: flightAfter, progress: { ...progress, mastery, logbook } }
 }
