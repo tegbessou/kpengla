@@ -8,7 +8,7 @@ import { officialDocumentFor } from '../../src/infrastructure/officialDocuments'
 import { questionBank } from '../../src/infrastructure/questionBank'
 
 const LEVELS: Level[] = [1, 2, 3]
-const AIRCRAFT_REGISTRATION = /F-[A-Z]{2,4}/g
+const AIRCRAFT_REGISTRATION = /(?<!\p{L})F-(?:[A-Z]{4}|[A-Z]{2})(?!\p{L})/gu
 const OPEN_SUBJECTS: Subject[] = ['air-law', 'meteorology', 'human-performance', 'communications']
 // Leur définition aiderait à répondre : elle attend l’explication.
 const EXPLAINED_AFTER_ANSWERING = ['PAN', 'FUEL', 'ROGER', 'RMZ', 'TMZ', 'BKN', 'KT', 'SHRA', 'TEMPO', 'BECMG', 'CAVOK', 'MAYDAY', 'MINIMUM', 'PRIORITY', 'SIGMET']
