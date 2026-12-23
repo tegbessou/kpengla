@@ -26,6 +26,10 @@ export const THEME_LABELS: Record<Theme, string> = {
   fronts: 'Masses d’air, fronts et pression',
   hazards: 'Dangers pour le vol',
   reports: 'Messages et cartes',
+  physiology: 'Oxygène, respiration et pression',
+  senses: 'Vision, équilibre et illusions',
+  health: 'Santé et fatigue',
+  decision: 'Attitudes et décision',
 }
 
 export const LEVEL_LABELS: Record<Level, string> = {
