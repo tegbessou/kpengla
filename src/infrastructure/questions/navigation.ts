@@ -146,7 +146,7 @@ export const navigationQuestions = [
       id: 'charts-west-variation',
       statement: 'Route vraie : 358°. Déclinaison : 4° Ouest. Quelle est la route magnétique ?',
       right: '002°',
-      wrong: ['354°', '358°', '362°'],
+      wrong: ['354°', '358°', '006°'],
       explanation: 'Avec une déclinaison Ouest, le nord magnétique est à gauche du nord vrai : on ajoute. 358 + 4 = 362, et l’on retranche 360 : 002°. Une route ne dépasse jamais 360°.',
       references: ['FAA, Pilot’s Handbook, chap. 16'],
     },
@@ -280,7 +280,7 @@ export const navigationQuestions = [
       right: '6°',
       wrong: ['3°', '10°', '1°'],
       explanation: 'Règle du « un pour soixante » : 1 NM d’écart à 60 NM vaut environ 1°. Ici, 3 × 60 / 30 = 6°.',
-      references: ['FAA, Pilot’s Handbook, chap. 16', 'Triangle des vitesses : méthode usuelle de navigation'],
+      references: ['FAA, Pilot’s Handbook, chap. 16', 'Règle du un pour soixante : méthode usuelle de navigation'],
     },
   ]),
   ...questionsOn('dead-reckoning', 3, [
@@ -290,7 +290,7 @@ export const navigationQuestions = [
       right: '12°',
       wrong: ['6°', '3°', '18°'],
       explanation: 'Il faut 6° pour redevenir parallèle à la route, plus 6° pour rejoindre l’arrivée, à 30 NM. Ne corriger que de 6° vous ferait passer 3 NM à côté.',
-      references: ['FAA, Pilot’s Handbook, chap. 16', 'Triangle des vitesses : méthode usuelle de navigation'],
+      references: ['FAA, Pilot’s Handbook, chap. 16', 'Règle du un pour soixante : méthode usuelle de navigation'],
     },
     {
       id: 'dead-reckoning-return-trip',
@@ -298,7 +298,7 @@ export const navigationQuestions = [
       right: 'plus longtemps',
       wrong: ['aussi longtemps, les effets s’annulent', 'moins longtemps, grâce au vent arrière', 'deux fois plus longtemps'],
       explanation: 'Sans vent : 72 min. Avec vent : 45 min à 80 kt, puis 30 min à 120 kt, soit 75 min. On subit le vent de face plus longtemps qu’on ne profite du vent arrière.',
-      references: ['FAA, Pilot’s Handbook, chap. 16', 'Triangle des vitesses : méthode usuelle de navigation'],
+      references: ['FAA, Pilot’s Handbook, chap. 16', 'Temps égal à distance sur vitesse : méthode usuelle de calcul'],
     },
     {
       id: 'dead-reckoning-missing-landmark',
