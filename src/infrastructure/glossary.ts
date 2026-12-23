@@ -11,6 +11,7 @@ export const glossary: Glossary = {
   ATS: 'services de la circulation aérienne',
   CTR: 'zone de contrôle autour d’un aérodrome, depuis la surface',
   ENR: 'en route',
+  FAA: 'autorité américaine de l’aviation',
   FL: 'niveau de vol, en centaines de pieds, altimètre calé sur 1013,2 hPa',
   GEN: 'généralités',
   GPS: 'système de positionnement par satellites',
