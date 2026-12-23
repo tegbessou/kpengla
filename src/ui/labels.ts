@@ -34,6 +34,9 @@ export const THEME_LABELS: Record<Theme, string> = {
   stall: 'Décrochage et vrille',
   stability: 'Stabilité et commandes',
   mechanics: 'Mécanique du vol et hélice',
+  phraseology: 'Alphabet, nombres et expressions',
+  exchanges: 'Appels et échanges',
+  distress: 'Détresse et panne radio',
 }
 
 export const LEVEL_LABELS: Record<Level, string> = {

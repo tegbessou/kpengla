@@ -32,12 +32,15 @@ export type Theme =
   | 'stall'
   | 'stability'
   | 'mechanics'
+  | 'phraseology'
+  | 'exchanges'
+  | 'distress'
 
 export const THEMES_OF: Readonly<Record<Subject, readonly Theme[]>> = {
   'air-law': ['traffic', 'airspace', 'procedures', 'licences', 'information', 'safety'],
   'human-performance': ['physiology', 'senses', 'health', 'decision'],
   meteorology: ['atmosphere', 'wind', 'clouds', 'fronts', 'hazards', 'reports'],
-  communications: [],
+  communications: ['phraseology', 'exchanges', 'distress'],
   navigation: [],
   'principles-of-flight': ['lift', 'stall', 'stability', 'mechanics'],
   'operational-procedures': [],

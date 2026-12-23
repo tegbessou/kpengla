@@ -37,6 +37,7 @@ export const glossary: Glossary = {
   VA: 'vitesse de manœuvre',
   VFE: 'vitesse maximale volets sortis',
   VFR: 'règles de vol à vue',
+  VHF: 'très haute fréquence, la bande radio de l’aviation',
   VMC: 'conditions météorologiques de vol à vue',
   ft: 'pieds',
   hPa: 'hectopascals',
