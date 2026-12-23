@@ -42,6 +42,14 @@ export const safetyQuestions = [
       explanation: 'V : besoin d’assistance. X : besoin d’assistance médicale. N : non. Y : oui. Une flèche montre la direction prise.',
       references: ['OACI, annexe 12, appendice, § 2.1'],
     },
+    {
+      id: 'safety-occurrence-report-delay',
+      statement: 'Pilote commandant de bord, vous avez connaissance d’un événement de sécurité à notification obligatoire. De quel délai disposez-vous pour le notifier ?',
+      right: '72 heures',
+      wrong: ['24 heures', '7 jours', '30 jours'],
+      explanation: 'Le délai est de 72 heures, sauf circonstances exceptionnelles. Un accident ou un incident grave, lui, se signale sans délai à l’autorité d’enquête.',
+      references: ['Règlement 376/2014, art. 4', 'Règlement 996/2010, art. 9'],
+    },
   ]),
   ...questionsOn('safety', 2, [
     {
@@ -83,6 +91,14 @@ export const safetyQuestions = [
       wrong: ['La phase d’alerte', 'La phase de détresse', 'Aucune avant 60 minutes'],
       explanation: 'Les phases se suivent : incertitude, puis alerte si les recherches d’information échouent, puis détresse. D’où l’importance de clore votre plan de vol.',
       references: ['Règlement 2020/469, ATS.TR.405 a)'],
+    },
+    {
+      id: 'safety-hearing-a-distress-call',
+      statement: 'En vol, vous entendez un message de détresse auquel personne ne répond. Que faites-vous en premier ?',
+      right: 'Vous en accusez réception et notez la position donnée',
+      wrong: ['Vous restez silencieux pour ne pas gêner', 'Vous changez de fréquence', 'Vous vous posez pour téléphoner aux secours'],
+      explanation: 'Vous accusez réception, notez la position, puis transmettez tout au centre de sauvetage ou au contrôle. Vous pouvez ensuite vous diriger vers le lieu en attendant des instructions.',
+      references: ['OACI, annexe 12, § 5.7'],
     },
   ]),
   ...questionsOn('safety', 3, [
@@ -133,6 +149,30 @@ export const safetyQuestions = [
       wrong: ['Vous reprenez votre route, puisque la position est transmise', 'Vous vous posez à côté dans tous les cas', 'Vous quittez la zone pour laisser la place aux secours'],
       explanation: 'Vous restez en vue jusqu’à être contraint de partir ou informé que votre présence n’est plus nécessaire. Vous suivez aussi les instructions du centre de sauvetage ou du contrôle.',
       references: ['OACI, annexe 12, § 5.6.2'],
+    },
+    {
+      id: 'safety-reporting-clouds',
+      statement: 'Pilote VFR sans qualification IFR, vous êtes entré par erreur dans les nuages, au point de mettre votre vol en danger. Vous en êtes ressorti sans dommage. Devez-vous le notifier ?',
+      right: 'Oui, dans les 72 heures',
+      wrong: ['Non, puisqu’il n’y a eu aucun dommage', 'Non, seuls les accidents se notifient', 'Seulement si le contrôle vous l’a demandé'],
+      explanation: 'Un vol involontaire dans les nuages, par un pilote non qualifié, figure dans la liste des événements à notifier s’il a mis ou aurait pu mettre quelqu’un en danger.',
+      references: ['Règlement 2015/1018, annexe V, § 1.1', 'Règlement 376/2014, art. 4'],
+    },
+    {
+      id: 'safety-overflying-another-state',
+      statement: 'Selon la convention de Chicago, un avion privé peut-il survoler un autre État contractant sans autorisation préalable, pour un vol non régulier ?',
+      right: 'Oui, mais cet État peut exiger qu’il atterrisse',
+      wrong: ['Non, une autorisation est toujours nécessaire', 'Oui, et cet État ne peut rien exiger', 'Oui, mais seulement s’il ne se pose pas'],
+      explanation: 'Le vol non régulier a le droit de survol et d’escale non commerciale, dans le respect de la convention. Chaque État garde sa souveraineté et peut exiger un atterrissage.',
+      references: ['Convention de Chicago, art. 1er et 5'],
+    },
+    {
+      id: 'safety-national-differences',
+      statement: 'Un État ne peut pas appliquer une norme de l’OACI. Que prévoit la convention de Chicago ?',
+      right: 'Il notifie à l’OACI la différence avec sa propre pratique',
+      wrong: ['Il est exclu de l’OACI', 'Il doit appliquer la norme sans exception', 'Il n’a aucune démarche à faire'],
+      explanation: 'Un État peut s’écarter d’une norme, à condition de notifier la différence à l’OACI. Il faut donc vérifier les règles locales avant un vol à l’étranger.',
+      references: ['Convention de Chicago, art. 38'],
     },
   ]),
 ]

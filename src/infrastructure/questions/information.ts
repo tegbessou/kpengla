@@ -44,6 +44,22 @@ export const informationQuestions = [
       explanation: 'Bleu pour le bord des voies de circulation, blanc pour le bord de piste. Cette différence évite de confondre une voie avec une piste.',
       references: ['OACI, annexe 14, § 5.3.18.7'],
     },
+    {
+      id: 'information-temporary-runway-closure',
+      statement: 'Une piste sera fermée deux jours pour travaux, sans carte ni long texte à diffuser. Où trouverez-vous l’information ?',
+      right: 'Dans un NOTAM',
+      wrong: ['Dans la partie GEN de l’AIP', 'Dans le manuel de vol', 'Dans une AIC'],
+      explanation: 'Le NOTAM signale l’établissement, l’état ou la modification d’une installation, d’un service ou d’un danger, quand il faut le savoir à temps.',
+      references: ['SERA, article 2, définition 97 bis', 'DGAC, services d’information aéronautique, p. 25'],
+    },
+    {
+      id: 'information-obstacle-light-colour',
+      statement: 'La nuit, de quelle couleur sont les feux fixes à faible intensité qui signalent un obstacle ?',
+      right: 'Rouges',
+      wrong: ['Blancs', 'Verts', 'Bleus'],
+      explanation: 'Les obstacles fixes signalés par des feux à faible intensité portent des feux rouges fixes. D’autres types de feux, plus puissants, peuvent être blancs à éclats.',
+      references: ['OACI, annexe 14, tableau 6-1'],
+    },
   ]),
   ...questionsOn('information', 2, [
     {
@@ -94,6 +110,14 @@ export const informationQuestions = [
       explanation: 'Les feux de seuil sont verts, vus depuis l’approche. Les feux d’extrémité de piste sont rouges, vus depuis la piste.',
       references: ['OACI, annexe 14, § 5.3.10.9', 'OACI, annexe 14, § 5.3.11.4'],
     },
+    {
+      id: 'information-atis-first-contact',
+      statement: 'Vous avez écouté l’ATIS avant d’appeler la tour. Que faites-vous à votre premier contact ?',
+      right: 'Vous indiquez avoir reçu cette information',
+      wrong: ['Vous répétez tout son contenu', 'Vous demandez à nouveau la piste et le vent', 'Vous ne mentionnez pas l’ATIS'],
+      explanation: 'Accuser réception de l’ATIS évite de tout redire. Le contrôle vous donne quand même le calage altimétrique à jour.',
+      references: ['SERA.9010 a) 2)'],
+    },
   ]),
   ...questionsOn('information', 3, [
     {
@@ -135,6 +159,14 @@ export const informationQuestions = [
       wrong: ['La voie B est à la prochaine intersection', 'Vous devez attendre avant d’entrer sur la voie B', 'La voie B est fermée'],
       explanation: 'Jaune sur noir : panneau d’emplacement, il dit où vous êtes. Noir sur jaune : il indique une direction ou une destination.',
       references: ['OACI, annexe 14, § 5.4.3.25', 'OACI, annexe 14, § 5.4.3.26'],
+    },
+    {
+      id: 'information-unmarked-cable',
+      statement: 'Au-dessus d’une vallée, vous ne voyez aucune balise de couleur entre deux pylônes. Pouvez-vous en conclure qu’il n’y a pas de câble ?',
+      right: 'Non, un câble peut ne porter aucune balise',
+      wrong: ['Oui, tout câble doit porter des balises', 'Oui, si les pylônes ne sont pas peints', 'Oui, de jour seulement'],
+      explanation: 'Le balisage des câbles est une recommandation, limitée à ceux dont il faut signaler la présence. L’absence de balise ne prouve donc rien.',
+      references: ['OACI, annexe 14, § 6.2.5.1'],
     },
   ]),
 ]

@@ -42,6 +42,14 @@ export const licencesQuestions = [
       explanation: 'Le niveau 4 est le minimum. Il est inscrit sur la licence, avec la langue et la date de validité.',
       references: ['FCL.055, modifié par le règlement 2019/1747'],
     },
+    {
+      id: 'licences-airworthiness',
+      statement: 'Quel document atteste que l’avion est apte au vol ?',
+      right: 'Le certificat de navigabilité',
+      wrong: ['Le certificat d’immatriculation', 'Le certificat acoustique', 'Le certificat d’assurance'],
+      explanation: 'Le certificat de navigabilité porte sur l’aptitude au vol, le certificat d’immatriculation sur l’identité de l’avion.',
+      references: ['Convention de Chicago, art. 31', 'NCO.GEN.135 a)'],
+    },
   ]),
   ...questionsOn('licences', 2, [
     {
@@ -75,6 +83,22 @@ export const licencesQuestions = [
       wrong: ['2 ans', '6 ans', 'Jamais'],
       explanation: 'Niveau 4 : tous les 4 ans. Niveau 5 : tous les 6 ans. Seul le niveau 6, dit expert, n’est pas réévalué.',
       references: ['FCL.055, modifié par le règlement 2019/1747'],
+    },
+    {
+      id: 'licences-foreign-airworthiness',
+      statement: 'Vous louez un avion immatriculé en Allemagne pour un vol de la France vers l’Italie. Quel État délivre ou valide son certificat de navigabilité ?',
+      right: 'L’Allemagne, État d’immatriculation',
+      wrong: ['La France, État de départ', 'L’Italie, État de destination', 'L’État de résidence du pilote'],
+      explanation: 'Le certificat de navigabilité est délivré ou validé par l’État où l’avion est immatriculé.',
+      references: ['Convention de Chicago, art. 31'],
+    },
+    {
+      id: 'licences-over-the-counter-medicine',
+      statement: 'Vous prenez contre le rhume un médicament sans ordonnance, qui peut provoquer une somnolence. Pouvez-vous piloter ?',
+      right: 'Non, tant qu’il risque de nuire à la sécurité du vol',
+      wrong: ['Oui, puisqu’il est vendu sans ordonnance', 'Oui, si votre certificat médical est valide', 'Oui, si le vol dure moins d’une heure'],
+      explanation: 'La règle vise tous les médicaments, prescrits ou non, qui peuvent gêner l’exercice sûr de vos privilèges.',
+      references: ['MED.A.020 a) 2)'],
     },
   ]),
   ...questionsOn('licences', 3, [

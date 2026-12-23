@@ -15,6 +15,8 @@ const DOCUMENTS: readonly { readonly citedAs: RegExp; readonly url: string }[] =
   { citedAs: /^MED\./, url: `${EUR_LEX}32019R0027` },
   { citedAs: /^NCO\./, url: `${EUR_LEX}32013R0800` },
   { citedAs: /^Règlement 996\/2010/, url: `${EUR_LEX}32010R0996` },
+  { citedAs: /^Règlement 376\/2014/, url: `${EUR_LEX}32014R0376` },
+  { citedAs: /^Règlement 2015\/1018/, url: `${EUR_LEX}32015R1018` },
   { citedAs: /^Règlement 300\/2008/, url: `${EUR_LEX}32008R0300` },
   { citedAs: /^Règlement 2020\/469/, url: `${EUR_LEX}32020R0469` },
   {

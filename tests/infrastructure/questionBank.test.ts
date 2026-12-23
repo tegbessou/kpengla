@@ -7,12 +7,12 @@ import { questionBank } from '../../src/infrastructure/questionBank'
 
 const LEVELS: Level[] = [1, 2, 3]
 // Leur définition donnerait la réponse : elle figure dans l’explication.
-const EXPLAINED_AFTER_ANSWERING = ['PAN', 'FUEL', 'ROGER']
+const EXPLAINED_AFTER_ANSWERING = ['PAN', 'FUEL', 'ROGER', 'RMZ', 'TMZ', 'STOP']
 
 describe('Question bank', () => {
-  it('holds twenty-five questions per level', () => {
+  it('holds thirty-seven questions per level', () => {
     for (const level of LEVELS) {
-      expect(questionBank.filter((question) => question.level === level)).toHaveLength(25)
+      expect(questionBank.filter((question) => question.level === level)).toHaveLength(37)
     }
   })
 
