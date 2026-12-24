@@ -74,6 +74,22 @@ export const principlesOfFlightQuestions = [
       explanation: 'L’emplanture est la partie fixée au fuselage. L’effilement allège la structure et réduit en général la traînée.',
       references: ['FAA, Pilot’s Handbook, chap. 5'],
     },
+    {
+      id: 'lift-streamline',
+      statement: 'Dans un écoulement permanent, qu’appelle-t-on une ligne de courant ?',
+      right: 'Le trajet suivi par les particules d’air',
+      wrong: ['La ligne qui joint le bord d’attaque au bord de fuite', 'La ligne qui joint les points de même pression', 'La limite entre l’air calme et le sillage'],
+      explanation: 'Dans un écoulement permanent, chaque particule suit la précédente et les lignes de courant ne se croisent pas. Un faisceau de lignes voisines forme un tube de courant.',
+      references: ['US Navy, Fundamentals of Aerodynamics, p. 26'],
+    },
+    {
+      id: 'lift-boundary-layer-transition',
+      statement: 'Le long de l’aile, dans quel ordre évolue normalement la couche limite, à partir du bord d’attaque ?',
+      right: 'Laminaire, puis turbulente',
+      wrong: ['Turbulente, puis laminaire', 'Laminaire sur toute la corde', 'Turbulente sur toute la corde'],
+      explanation: 'Elle commence lisse et s’épaissit. À une certaine distance, elle devient turbulente : c’est la transition. Si elle se décolle ensuite, la portance chute.',
+      references: ['FAA, Pilot’s Handbook, p. 5-46'],
+    },
   ]),
   ...questionsOn('lift', 2, [
     {
@@ -163,6 +179,22 @@ export const principlesOfFlightQuestions = [
       wrong: ['La couche d’air chaud qui suit l’échappement', 'La limite entre deux masses d’air', 'La hauteur sous laquelle joue l’effet de sol'],
       explanation: 'Au contact de la surface, l’air est presque immobile. Quand cette couche se décolle de l’aile, la portance chute et la traînée augmente.',
       references: ['FAA, Pilot’s Handbook, chap. 5'],
+    },
+    {
+      id: 'lift-infinite-wing',
+      statement: 'En soufflerie, une aile touche les deux parois. L’écoulement est dit à deux dimensions. Que lui manque-t-il par rapport à celui d’une aile réelle ?',
+      right: 'Le contournement des extrémités',
+      wrong: ['La déflexion vers le haut devant l’aile', 'La différence de pression entre ses deux faces', 'La couche d’air ralentie près de la surface'],
+      explanation: 'Sans extrémité libre, l’air ne circule que le long de la corde. Sur une aile réelle, il passe aussi de l’intrados à l’extrados par les bouts, ce qui crée tourbillons et traînée induite.',
+      references: ['US Navy, Fundamentals of Aerodynamics, p. 53 et 54'],
+    },
+    {
+      id: 'lift-laminar-friction',
+      statement: 'Quel est l’avantage d’une couche limite laminaire sur une couche limite turbulente ?',
+      right: 'Elle crée moins de frottement',
+      wrong: ['Elle se décolle moins facilement', 'Elle supprime la traînée induite', 'Elle contient plus de tourbillons'],
+      explanation: 'On cherche donc à reculer la transition le plus possible. En contrepartie, la couche laminaire est moins stable et se rompt plus brusquement.',
+      references: ['FAA, Pilot’s Handbook, p. 5-46'],
     },
   ]),
   ...questionsOn('lift', 3, [
@@ -322,6 +354,14 @@ export const principlesOfFlightQuestions = [
       explanation: 'La récupération peut devenir impossible. Quittez sans attendre la zone d’humidité visible.',
       references: ['FAA, Aviation Weather Handbook, chap. 20'],
     },
+    {
+      id: 'stall-heavy-rain',
+      statement: 'Volets sortis, vous volez à grande incidence sous une très forte pluie. Quel effet l’eau peut-elle avoir sur l’aile ?',
+      right: 'Un décrochage à une incidence plus faible',
+      wrong: ['Un décrochage à une incidence plus forte', 'Une portance maximale plus élevée', 'Une traînée plus faible, l’aile étant lissée'],
+      explanation: 'Des essais en soufflerie montrent jusqu’à 27 % de portance en moins et 39 % de traînée en plus. L’effet est le plus fort près de la portance maximale, volets très sortis.',
+      references: ['NASA TP-2932'],
+    },
   ]),
   ...questionsOn('stall', 3, [
     {
@@ -363,6 +403,22 @@ export const principlesOfFlightQuestions = [
       wrong: ['Le souffle de l’hélice peut bloquer la gouverne de direction', 'Les volets peuvent rentrer seuls sous l’effet de la pression', 'Les ailerons peuvent s’inverser dès la fin du décrochage'],
       explanation: 'L’empennage se trouve alors dans l’air ralenti derrière l’aile. Il devient très difficile de baisser le nez. Un avion classique centré arrière peut aussi mal sortir d’un décrochage.',
       references: ['FAA, Pilot’s Handbook, chap. 6'],
+    },
+    {
+      id: 'stall-iced-tailplane-flaps',
+      statement: 'Votre empennage horizontal, qui porte vers le bas, est givré. En finale, vous sortez les volets et l’avion pique brutalement. Quelle est la cause la plus probable ?',
+      right: 'L’empennage a décroché',
+      wrong: ['L’aile a décroché la première', 'Le centre de gravité a avancé', 'Les volets ont calé l’hélice'],
+      explanation: 'Les volets augmentent l’incidence négative de l’empennage, qui décroche plus tôt avec du givre. Sa force vers le bas disparaît et le nez tombe. Le décrochage peut survenir au-dessous de VFE.',
+      references: ['FAA, Instrument Flying Handbook, p. 4-15 et 4-16'],
+    },
+    {
+      id: 'stall-iced-tailplane-recovery',
+      statement: 'Conditions givrantes : juste après la sortie d’un cran de volets, l’avion pique de lui-même et la profondeur perd son efficacité. Quelle est la première action ?',
+      right: 'Rentrer ce cran et tirer sur le manche',
+      wrong: ['Sortir le cran suivant et pousser sur le manche', 'Garder les volets et accélérer en piqué', 'Garder les volets et relâcher le manche'],
+      explanation: 'Ces signes sont ceux d’un empennage givré qui décroche. On revient au braquage précédent, on cabre avec mesure et on adapte vitesse et puissance. C’est l’inverse d’un décrochage de l’aile, où l’on réduit l’incidence. Le manuel de vol prime.',
+      references: ['FAA, Instrument Flying Handbook, p. 4-16'],
     },
   ]),
   ...questionsOn('stability', 1, [

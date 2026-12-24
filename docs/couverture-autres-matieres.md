@@ -19,7 +19,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Hyperventilation | `physiology-hyperventilation`, `physiology-hypoxia-or-hyperventilation` |
 | Effets des accélérations sur la circulation | `physiology-grey-out` |
 | Hypertension et maladie coronarienne | `health-blood-pressure-treatment` |
-| Systèmes nerveux central, périphérique et autonome | aucune |
+| Systèmes nerveux central, périphérique et autonome | `physiology-central-nervous-system`, `physiology-autonomic-nervous-system`, `physiology-sympathetic-system` |
 | Vision : anatomie, champ visuel, vision centrale et périphérique | `senses-central-vision`, `senses-night-off-centre` |
 | Vision binoculaire et monoculaire, indices de distance | `senses-one-eye-distance-cue` |
 | Vision de nuit | `senses-dark-adaptation`, `senses-night-off-centre`, `senses-autokinesis`, `senses-black-hole` |
@@ -39,7 +39,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Affections courantes : rhume, grippe, troubles digestifs | `physiology-ears-in-descent`, `physiology-sinus-block` |
 | Gaz enfermés, barotraumatisme et plongée | `physiology-ear-equalising`, `physiology-ears-in-descent`, `physiology-sinus-block`, `health-scuba-diving` |
 | Obésité | `health-sleep-apnoea` |
-| Hygiène alimentaire | aucune |
+| Hygiène alimentaire | `health-meal-before-flight` |
 | Maladies infectieuses | `health-infection-and-antibiotic` |
 | Nutrition | `health-skipped-meal`, `health-dehydration` |
 | Gaz et matières toxiques | `physiology-carbon-monoxide`, `physiology-exhaust-smell`, `health-fuel-in-the-eye`, `health-co-after-landing` |
@@ -61,7 +61,8 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Éviter et gérer les erreurs au poste de pilotage | `decision-interrupted-checklist` |
 | Conscience du risque et de la situation | `decision-situational-awareness`, `decision-head-down`, `decision-fixation` |
 | Communication verbale et non verbale | `decision-non-verbal-communication`, `decision-check-understanding` |
-| Personnalité et attitudes : développement, influence du milieu | aucune |
+| Personnalité et attitudes : développement | `decision-personality-and-attitude` |
+| Personnalité et attitudes : influence du milieu | aucune |
 | Attitudes dangereuses | `decision-invulnerability`, `decision-impulsivity`, `decision-resignation`, `decision-anti-authority`, `decision-macho`, `decision-get-there-itis` |
 | Surcharge de travail | `decision-high-workload` |
 | Sous-charge de travail | `decision-quiet-cruise` |
@@ -81,23 +82,23 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Pression et isobares | `wind-close-isobars` |
 | Variation de la pression avec la hauteur | `atmosphere-pressure-altitude` |
 | Réduction de la pression au niveau de la mer | `atmosphere-sea-level-reduction` |
-| Centres de pression au sol et en altitude | aucune |
+| Centres de pression au sol et en altitude | `fronts-cold-high-aloft` |
 | Masse volumique : lien avec la pression et la température | `atmosphere-density-altitude-hot` |
 | Atmosphère standard | `atmosphere-isa-sea-level`, `atmosphere-isa-lapse-rate`, `atmosphere-isa-at-6000`, `atmosphere-isa-deviation` |
 | Altimétrie : définitions, calages et calculs | `atmosphere-high-to-low`, `atmosphere-pressure-altitude`, `atmosphere-cold-air-true-altitude`, `procedures-altimeter-on-qnh`, `procedures-setting-above-transition`, `atmosphere-mountain-altimeter-error` |
-| Altimétrie : effet d’un écoulement accéléré par le relief | aucune |
+| Altimétrie : effet d’un écoulement accéléré par le relief | `atmosphere-altimeter-ridge-wind` |
 | Vent : définition et mesure | `reports-metar-wind`, `reports-automatic-parameters` |
 | Causes du vent : gradient de pression, Coriolis, vent du gradient | `wind-cause`, `wind-coriolis`, `wind-back-to-the-wind`, `wind-close-isobars`, `wind-around-a-low`, `wind-flat-pressure-field` |
 | Vent dans la couche de frottement | `wind-friction-layer`, `wind-climbing-wind-shift` |
 | Convergence | `wind-low-level-convergence` |
-| Divergence | aucune |
+| Divergence | `wind-divergence-aloft` |
 | Circulation générale autour du globe | `wind-high-pressure-belt` |
 | Vents locaux de pente, de vallée et de côte | `wind-sea-breeze`, `wind-valley-breeze`, `wind-land-breeze`, `wind-mountain-breeze-cause` |
 | Effet Venturi du relief | `hazards-wind-through-a-pass` |
 | Ondes de relief | `wind-lenticular` |
 | Turbulence : types, formation, emplacement | `hazards-mechanical-turbulence`, `hazards-smooth-air-above-cumulus`, `hazards-lee-side-rotor`, `fronts-behind-cold-front` |
 | Vapeur d’eau | `atmosphere-warm-air-holds-more-vapour` |
-| Rapport de mélange | aucune |
+| Rapport de mélange | `atmosphere-mixing-ratio` |
 | Point de rosée et humidité relative | `clouds-dew-point`, `atmosphere-relative-humidity-cooling`, `clouds-base-height` |
 | Changements d’état et chaleur latente | `atmosphere-condensation-heat` |
 | Transformations adiabatiques et stabilité | `atmosphere-conditional-instability`, `atmosphere-absolute-instability`, `wind-foehn` |
@@ -124,7 +125,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Évolution des éléments au passage d’une perturbation | `fronts-cold-front-passage`, `fronts-warm-front-passage` |
 | Anticyclones, dorsales et subsidence | `fronts-high-pressure`, `fronts-winter-high` |
 | Dépressions thermiques | `fronts-continental-summer-low` |
-| Dépressions orographiques et polaires | aucune |
+| Dépressions orographiques et polaires | `fronts-lee-low`, `fronts-polar-low` |
 | Thalwegs | `fronts-trough` |
 | Zones climatiques et circulation saisonnière | `wind-high-pressure-belt`, `fronts-continental-summer-low` |
 | Situation d’ouest | `wind-zonal-flow` |
@@ -195,7 +196,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Masse volumique | `lift-density-and-dynamic-pressure` |
 | Vitesse indiquée et vitesse vraie | `stall-at-altitude`, `instruments-true-airspeed` |
 | Écoulement à trois dimensions | `lift-air-around-the-tip` |
-| Lignes de courant et écoulement à deux dimensions | aucune |
+| Lignes de courant et écoulement à deux dimensions | `lift-streamline`, `lift-infinite-wing` |
 | Résultante aérodynamique, portance, traînée | `lift-four-forces`, `lift-double-speed` |
 | Incidence | `lift-angle-of-attack` |
 | Profil : corde, cambrure, épaisseur relative | `lift-chord-line`, `lift-camber` |
@@ -214,7 +215,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Traînée totale selon la vitesse | `lift-minimum-drag`, `lift-induced-drag`, `lift-parasite-drag` |
 | Effet de sol | `lift-ground-effect`, `lift-floating-in-ground-effect` |
 | Couche limite : définition | `lift-boundary-layer` |
-| Couche limite laminaire, turbulente et transition | aucune |
+| Couche limite laminaire, turbulente et transition | `lift-boundary-layer-transition`, `lift-laminar-friction` |
 | Décrochage : décollement et effets sur portance, traînée et tangage | `stall-cause` |
 | Décrochage : vibrations et emploi des commandes | `stall-warning-signs`, `stall-ailerons-in-a-spin` |
 | Vitesse de décrochage : centrage | `stall-forward-centre-of-gravity` |
@@ -234,9 +235,10 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Volets : dissymétrie | `stability-flaps-asymmetry` |
 | Dispositifs de bord d’attaque | `stability-leading-edge-slot` |
 | Contamination de l’aile : givre, neige, gelée blanche | `stall-ice-lowers-critical-angle`, `hazards-frost-on-wing` |
-| Contamination de l’aile : pluie | aucune |
+| Contamination de l’aile : pluie | `stall-heavy-rain` |
 | Contamination : effets sur les gouvernes | `stall-ice-and-control` |
-| Contamination : effets sur les volets | aucune |
+| Contamination : sortie des volets, empennage givré | `stall-iced-tailplane-flaps`, `stall-iced-tailplane-recovery` |
+| Contamination : effets sur les volets eux-mêmes | aucune |
 | Équilibre en vol horizontal | `lift-four-forces` |
 | Moyens d’équilibrage : aile, empennage, canard, lest | `stability-canard` |
 | Stabilité statique et dynamique | `stability-static-stability` |
@@ -369,9 +371,9 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Circuit d’essence : eau, avitaillement et jaugeage | `airframe-water-in-sample`, `airframe-fill-after-flight`, `airframe-fuel-gauge-trust`, `airframe-bonding-before-refuelling` |
 | Courant continu, loi d’Ohm et puissance | `airframe-load-current` |
 | Courant alternatif : production | `airframe-alternator-diodes` |
-| Courant alternatif : tension, amplitude, phase et fréquence | aucune |
+| Courant alternatif : tension, amplitude, phase et fréquence | `airframe-ac-frequency`, `airframe-ac-peak-voltage`, `airframe-ac-phase` |
 | Montages en série et en parallèle | `airframe-battery-cells-in-series` |
-| Effets du champ magnétique dans un circuit | aucune |
+| Effets du champ magnétique dans un circuit | `airframe-relay-magnetic-field` |
 | Batterie : types, caractéristiques et limites | `airframe-alternator-voltage`, `airframe-alternator-failure`, `airframe-battery-cells-in-series`, `airframe-discharged-battery-in-the-cold`, `airframe-battery-charger-choice`, `airframe-gear-on-weak-battery` |
 | Chargeurs de batterie | `airframe-battery-charger-choice` |
 | Électricité statique, déperditeurs et foudre | `airframe-bonding-before-refuelling`, `airframe-composite-metal-mesh` |
@@ -395,13 +397,13 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Performances du moteur et suralimentation | `engine-turbocharger-drive`, `engine-critical-altitude` |
 | Conduite du moteur | `engine-power-order`, `engine-detonation`, `engine-cowl-flaps`, `engine-oil-pressure-and-temperature` |
 | Moteurs à turbine | `engine-turbine-sections` |
-| Détection d’incendie | aucune |
+| Détection d’incendie | `airframe-fire-thermocouple` |
 | Mesure de pression : capteurs | `instruments-bourdon-tube`, `instruments-manifold-pressure-engine-off`, `instruments-remote-pressure-gauge` |
 | Mesure de température : capteurs | `engine-exhaust-gas-temperature` |
 | Jauge à essence | `airframe-fuel-gauge-trust` |
 | Débitmètre : emploi | `instruments-fuel-flow-endurance` |
-| Débitmètre : fonctionnement | aucune |
-| Transmetteur de position | aucune |
+| Débitmètre : fonctionnement | `instruments-vane-flowmeter` |
+| Transmetteur de position | `instruments-position-transmitter` |
 | Couplemètre | `instruments-torquemeter` |
 | Tachymètre | `engine-tachometer` |
 | Pressions statique et dynamique : mesure et pannes | `instruments-pitot-feeds`, `instruments-pitot-ice`, `instruments-pitot-blocked-climb`, `instruments-static-blocked-airspeed`, `instruments-static-blocked-effect`, `instruments-alternate-static-error`, `instruments-static-blocked-descent` |

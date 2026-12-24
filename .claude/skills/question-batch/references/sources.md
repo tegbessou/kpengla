@@ -27,6 +27,17 @@ Les textes extraits vivent dans `.sources/`, à la racine du dépôt et hors de 
 | `faa-safo-09013.txt` | Feu de batterie au lithium | feu |
 | `inrs-ed-6054.txt` | Extincteurs | feu |
 | `cessna-172rg-*.html` | Manuel de vol, feux et atterrissage forcé | urgences |
+| `faa-airframe-handbook-vol2-flowmeters.txt` | Airframe Handbook, vol. 2, p. 14-40 à 14-42 | débitmètre |
+| `faa-powerplant-handbook-ch9.txt` | Powerplant Handbook, chap. 9 | détection d'incendie |
+| `faa-ac-60-22-part1.txt` | FAA, AC 60-22 | personnalité, attitudes |
+| `us-navy-aerodynamics.txt` | US Navy, Fundamentals of Aerodynamics | lignes de courant, aile infinie |
+| `nasa-tp-2932-pluie.txt` | NASA TP-2932 | pluie sur l'aile |
+| `essa-altimeters.txt` | US Weather Bureau, Altimeters | altimètre et relief |
+| `stull-ch13-cyclones.txt` | Stull, Practical Meteorology, chap. 13 | dépressions |
+| `erau-warm-cold-core.txt` | Embry-Riddle, Warm vs. Cold Core | centres de pression en altitude |
+| `cours-humidite-tpub.txt` | Cours de météorologie, tpub.com | rapport de mélange |
+| `msd-systeme-nerveux*.txt` | Manuel MSD, en français | système nerveux |
+| `uk-caa-gastroenteritis.txt` | UK CAA | hygiène alimentaire |
 | `usgs-map-projections.txt` | Projections cartographiques | cartes |
 
 Dans les fichiers issus d'un PDF, `@@PAGE n` donne la page **du PDF**. La page imprimée peut différer : pour le guide de Météo-France, page imprimée = page du PDF moins 2. La banque cite la page imprimée.

@@ -122,6 +122,14 @@ export const aircraftKnowledgeQuestions = [
       explanation: 'L’interrupteur général n’alimente pas l’allumage : les magnétos produisent leur propre courant. Vous perdez en revanche la radio, les jauges et d’autres équipements électriques.',
       references: ['FAA, Pilot’s Handbook, chap. 7'],
     },
+    {
+      id: 'airframe-ac-frequency',
+      statement: 'Que mesure la fréquence d’un courant alternatif, en hertz ?',
+      right: 'Le nombre de cycles par seconde',
+      wrong: ['La valeur maximale de la tension', 'La durée d’un cycle, en secondes', 'Le décalage entre deux courants'],
+      explanation: 'Un hertz vaut un cycle par seconde. La durée d’un cycle s’appelle la période. À chaque cycle, la tension passe par un maximum dans un sens, puis dans l’autre.',
+      references: ['FAA, Airframe Handbook, p. 9-9'],
+    },
   ]),
   ...questionsOn('airframe', 2, [
     {
@@ -300,6 +308,30 @@ export const aircraftKnowledgeQuestions = [
       explanation: 'L’alternateur produit du courant alternatif, alors que le réseau de bord et la batterie emploient du continu. Un régulateur, à part, règle la tension.',
       references: ['FAA, Airframe Handbook, chap. 9', 'FAA, Pilot’s Handbook, chap. 7'],
     },
+    {
+      id: 'airframe-ac-peak-voltage',
+      statement: 'Un réseau alternatif sinusoïdal est donné pour 110 V, en valeur efficace. Quelle tension maximale atteint-il environ ?',
+      right: '155 V',
+      wrong: ['78 V', '110 V', '220 V'],
+      explanation: 'La valeur maximale vaut 1,41 fois la valeur efficace : 110 × 1,41 = 155 V. Sauf précision contraire, une tension alternative est donnée en valeur efficace.',
+      references: ['FAA, Airframe Handbook, p. 9-9'],
+    },
+    {
+      id: 'airframe-ac-phase',
+      statement: 'Quand dit-on que deux tensions alternatives de même fréquence sont en phase ?',
+      right: 'Quand elles atteignent leurs maximums ensemble',
+      wrong: ['Quand elles ont la même valeur maximale', 'Quand l’une est maximale et l’autre minimale', 'Quand l’une suit l’autre d’un quart de cycle'],
+      explanation: 'Elles passent par leurs maximums et leurs minimums au même moment et dans le même sens. Sinon, elles sont déphasées, et l’écart se donne en degrés.',
+      references: ['FAA, Airframe Handbook, p. 9-10 et 9-11'],
+    },
+    {
+      id: 'airframe-relay-magnetic-field',
+      statement: 'Dans un relais électromécanique, qu’est-ce qui déplace les contacts ?',
+      right: 'Le champ magnétique d’une bobine',
+      wrong: ['La chaleur dégagée par une résistance', 'La pression d’un circuit hydraulique', 'La force centrifuge d’un petit moteur'],
+      explanation: 'Le courant qui traverse la bobine crée un champ magnétique, qui attire un levier et déplace les contacts. Un faible courant peut ainsi en commander un fort, sans liaison électrique entre les deux circuits.',
+      references: ['FAA, Airframe Handbook, p. 9-98'],
+    },
   ]),
   ...questionsOn('airframe', 3, [
     {
@@ -365,6 +397,14 @@ export const aircraftKnowledgeQuestions = [
       wrong: ['Arrêter les magnétos du moteur', 'Bloquer la gouverne de profondeur', 'Recharger trop vite la batterie'],
       explanation: 'Les moteurs du train et des volets consomment beaucoup plus que les autres équipements. Préparez une sortie manuelle du train et un atterrissage sans volets, selon le manuel de vol.',
       references: ['FAA, Airplane Flying Handbook, chap. 18'],
+    },
+    {
+      id: 'airframe-fire-thermocouple',
+      statement: 'Un détecteur d’incendie à thermocouples surveille le compartiment moteur. Le moteur surchauffe très lentement. Que fait l’alarme ?',
+      right: 'Elle peut rester muette',
+      wrong: ['Elle se déclenche à une température fixe', 'Elle se déclenche dès le premier degré gagné', 'Elle coupe elle-même l’arrivée d’essence'],
+      explanation: 'Un thermocouple réagit à une montée rapide de la température, comme celle d’un feu. Un détecteur à contact thermique, lui, ferme son circuit à une température donnée.',
+      references: ['FAA, Powerplant Handbook, p. 9-2 et 9-3'],
     },
   ]),
   ...questionsOn('engine', 1, [
@@ -831,6 +871,22 @@ export const aircraftKnowledgeQuestions = [
       wrong: ['Pour que l’instrument marche sans électricité', 'Pour refroidir l’essence avant le moteur', 'Pour augmenter la pression d’essence'],
       explanation: 'Le transmetteur envoie un signal électrique, qui place l’aiguille à la bonne position. Aucun liquide n’entre dans la cabine.',
       references: ['FAA, Airframe Handbook, chap. 10'],
+    },
+    {
+      id: 'instruments-vane-flowmeter',
+      statement: 'Comment un débitmètre à palette mesure-t-il le débit d’essence ?',
+      right: 'L’essence pousse une palette retenue par un ressort',
+      wrong: ['Un flotteur suit le niveau dans le réservoir', 'Une sonde mesure la chaleur de l’essence', 'Un compteur relève les tours du moteur'],
+      explanation: 'Plus le débit est grand, plus la palette tourne. Un transmetteur électrique reproduit cet angle sur l’indicateur. Une dérivation laisse passer l’essence si la palette se bloque.',
+      references: ['FAA, Airframe Handbook vol. 2, p. 14-41'],
+    },
+    {
+      id: 'instruments-position-transmitter',
+      statement: 'Sur certains avions, l’indicateur de volets est électrique. Que fait le transmetteur relié aux volets ?',
+      right: 'Il change leur mouvement en signal électrique',
+      wrong: ['Il fournit la force qui fait bouger les volets', 'Il mesure la pression de l’air sur les volets', 'Il bloque les volets au braquage choisi'],
+      explanation: 'Les volets font tourner un bras sur une résistance. Le courant envoyé à l’indicateur varie, et l’aiguille s’oriente sur le champ magnétique obtenu. Le même principe sert pour le train.',
+      references: ['FAA, Airframe Handbook, p. 10-25 et 10-26'],
     },
   ]),
   ...questionsOn('instruments', 3, [
