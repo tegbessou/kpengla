@@ -26,6 +26,14 @@ export const communicationsQuestions = [
       explanation: '« Veillez » demande seulement d’écouter. « Contactez » demande d’établir le contact.',
       references: ['SERA.14045, tableau S14-4'],
     },
+    {
+      id: 'phraseology-say-again',
+      statement: 'Vous n’avez pas entendu la fin du dernier message de la tour. Quel mot employez-vous ?',
+      right: '« Répétez »',
+      wrong: ['« Collationnez »', '« Correction »', '« Ignorez »'],
+      explanation: 'On peut préciser la partie à répéter. « Collationnez » demande à l’autre de vous redire votre propre message.',
+      references: ['SERA.14045, tableau S14-4'],
+    },
   ]),
   ...questionsOn('phraseology', 2, [
     {
@@ -60,6 +68,30 @@ export const communicationsQuestions = [
       explanation: 'On donne les six chiffres, sauf si les deux derniers sont des zéros : quatre suffisent alors. En français, l’énoncé courant est admis aussi, si la liaison est bonne et sans ambiguïté.',
       references: ['SERA.14035 a) 6)', 'FRA.14035'],
     },
+    {
+      id: 'phraseology-disregard',
+      statement: 'Le contrôleur vous transmet un message, puis dit « Ignorez ». Que devez-vous comprendre ?',
+      right: 'Ce message est à considérer comme non envoyé',
+      wrong: ['Vous devez attendre qu’il vous rappelle', 'Votre demande précédente est refusée', 'Une erreur s’y trouvait, le texte exact suit'],
+      explanation: '« Annulez » a un autre sens : il annule une clairance transmise auparavant. « Correction » annonce le texte exact.',
+      references: ['SERA.14045, tableau S14-4'],
+    },
+    {
+      id: 'phraseology-six-digit-channel',
+      statement: 'Selon la règle générale, chiffre par chiffre, comment énoncez-vous le canal 118,005 ?',
+      right: '« Unité unité huit décimale zéro zéro cinq »',
+      wrong: ['« Unité unité huit décimale zéro »', '« Unité unité huit décimale cinq »', '« Unité unité huit décimale zéro cinq »'],
+      explanation: 'On donne les six chiffres, sauf si les deux derniers sont des zéros. En oublier un peut vous envoyer sur un autre canal.',
+      references: ['SERA.14035 a) 6)'],
+    },
+    {
+      id: 'phraseology-eight-thirty-three',
+      statement: 'Le contrôleur vous dit « Confirmez huit trente-trois ». Que veut-il savoir ?',
+      right: 'Si votre radio accepte les canaux espacés de 8,33 kHz',
+      wrong: ['Si vous avez bien affiché la fréquence 118,330', 'Si vous arriverez à 8 h 33 à votre prochain point', 'Si votre transpondeur affiche un code finissant par 833'],
+      explanation: 'Répondez « Affirm huit trente-trois » ou « Négatif huit trente-trois ». Cet espacement réduit permet de placer plus de canaux dans la même bande.',
+      references: ['FRA.APPENDICE 6, 1.1.5', 'SERA.14045, tableau S14-4'],
+    },
   ]),
   ...questionsOn('phraseology', 3, [
     {
@@ -77,6 +109,14 @@ export const communicationsQuestions = [
       wrong: ['Vous êtes autorisé à atterrir sans autre appel', 'Votre demande est reçue, la réponse viendra plus tard', 'Vous devez refaire la demande en vent arrière'],
       explanation: '« Approuvé » accorde la mesure demandée, rien de plus. L’atterrissage sur un aérodrome contrôlé demande sa propre autorisation.',
       references: ['SERA.14045, tableau S14-4', 'SERA.8015 e) 1) ii)'],
+    },
+    {
+      id: 'phraseology-qnh-one-thousand',
+      statement: 'Selon la règle générale, comment énonce-t-on le QNH 1000 ?',
+      right: '« QNH mille »',
+      wrong: ['« QNH unité zéro zéro zéro »', '« QNH dix cents »', '« QNH unité mille »'],
+      explanation: 'Les autres calages s’énoncent chiffre par chiffre, 1000 est la seule exception. Le QNH 1009 s’énonce « unité zéro zéro neuf ».',
+      references: ['SERA.14035 a) 1) ii)'],
     },
   ]),
   ...questionsOn('exchanges', 1, [
@@ -112,6 +152,14 @@ export const communicationsQuestions = [
       explanation: 'Le contrôleur écoute votre répétition et corrige l’erreur éventuelle.',
       references: ['SERA.14045 b)', 'SERA.8015 e)'],
     },
+    {
+      id: 'exchanges-plain-language',
+      statement: 'Quand peut-on s’écarter de la phraséologie normalisée et parler en langage clair ?',
+      right: 'Quand elle ne convient pas au message',
+      wrong: ['Quand la fréquence est calme', 'Quand on connaît bien le contrôleur', 'Jamais, même en situation d’urgence'],
+      explanation: 'Les expressions normalisées passent d’abord. Quand on y recourt, le langage clair devrait être aussi bref et compréhensible que possible.',
+      references: ['SERA.14001', 'SERA, GM2 appendice 1 à l’AMC SERA.14001'],
+    },
   ]),
   ...questionsOn('exchanges', 2, [
     {
@@ -138,6 +186,22 @@ export const communicationsQuestions = [
       explanation: 'Sans annonce, l’organisme peut croire à une panne radio ou à un accident, et déclencher des recherches.',
       references: ['SERA.14060 a)'],
     },
+    {
+      id: 'exchanges-delivery-callsign',
+      statement: 'Sur un grand aérodrome, un organisme s’annonce « Prévol ». Que lui demandez-vous ?',
+      right: 'Votre autorisation de départ',
+      wrong: ['L’autorisation de décoller', 'Le plein de carburant', 'La carte météo de la route'],
+      explanation: '« Prévol » désigne la délivrance des autorisations. « Sol » gère les mouvements en surface, « Tour » le contrôle d’aérodrome, donc le décollage.',
+      references: ['FRA.14065'],
+    },
+    {
+      id: 'exchanges-all-stations',
+      statement: 'Une station lance un appel « À toutes stations » et transmet une information. Que répondez-vous ?',
+      right: 'Rien, sauf si l’on vous le demande ensuite',
+      wrong: ['« Roger », suivi de votre indicatif', 'Le message entier, collationné', '« Wilco », suivi de votre position'],
+      explanation: 'Cet appel s’adresse à tous ceux qui peuvent l’entendre. Si chacun répondait, la fréquence serait saturée.',
+      references: ['GM2 SERA.14001'],
+    },
   ]),
   ...questionsOn('exchanges', 3, [
     {
@@ -155,6 +219,14 @@ export const communicationsQuestions = [
       wrong: ['Vous partez, car toute réponse prouve que la radio marche', 'Vous affichez 7600 et partez quand même', 'Vous répétez le même appel jusqu’à obtenir 1'],
       explanation: 'L’échelle va de 1, illisible, à 5, parfaitement lisible. Avec 2, on ne vous comprend que par instants.',
       references: ['SERA.14070 c)'],
+    },
+    {
+      id: 'exchanges-message-priority',
+      statement: 'Aucune détresse ni urgence n’est en cours. Lequel de ces messages passe en premier ?',
+      right: 'Une demande de relèvement radiogoniométrique',
+      wrong: ['Une instruction de contrôle à un avion en vol', 'Un bulletin météorologique d’aérodrome', 'Un message sur les horaires d’un vol commercial'],
+      explanation: 'Après la détresse et l’urgence viennent la radiogoniométrie, la sécurité des vols, la météorologie, puis la régularité des vols.',
+      references: ['SERA.14005 a), tableau S14-1'],
     },
   ]),
   ...questionsOn('distress', 1, [
