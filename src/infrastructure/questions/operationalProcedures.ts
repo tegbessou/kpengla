@@ -270,6 +270,14 @@ export const operationalProceduresQuestions = [
       explanation: 'On coupe la batterie en dernier, quand la radio et les volets électriques ne servent plus. Le pilotage passe avant la liste.',
       references: ['FAA, Airplane Flying Handbook, chap. 18'],
     },
+    {
+      id: 'emergency-beacon-frequencies',
+      statement: 'Sur quelles fréquences émet la balise de détresse exigée à bord d’un avion européen ?',
+      right: '121,5 et 406 MHz',
+      wrong: ['121,5 et 136,0 MHz', '406 et 1 090 MHz', '121,5 et 1 090 MHz'],
+      explanation: 'Les deux émissions sont simultanées. Cela vaut pour la balise fixée à l’avion, l’ELT, comme pour la balise personnelle, la PLB.',
+      references: ['NCO.IDE.A.170 b)'],
+    },
   ]),
   ...questionsOn('emergency', 2, [
     {
@@ -312,6 +320,30 @@ export const operationalProceduresQuestions = [
       explanation: 'Gardez la batterie tant que les volets ou la radio sont utiles. Coupez-la juste avant le toucher.',
       references: ['FAA, Airplane Flying Handbook, chap. 18'],
     },
+    {
+      id: 'emergency-personal-beacon',
+      statement: 'Votre avion de quatre places n’a pas d’ELT. Un passager porte sur lui une balise personnelle PLB. Cela suffit-il ?',
+      right: 'Oui, car l’avion a six sièges passagers au plus',
+      wrong: ['Non, seul un ELT fixé à l’avion est accepté', 'Oui, mais seulement pour un vol local', 'Non, seul le pilote peut porter la balise'],
+      explanation: 'La balise doit être portée par un membre d’équipage ou un passager. Laissée dans un sac en soute, elle pourrait être hors d’atteinte après l’accident.',
+      references: ['NCO.IDE.A.170 a)'],
+    },
+    {
+      id: 'emergency-life-jackets-required',
+      statement: 'Avec un avion monomoteur terrestre, à partir de quand un survol maritime impose-t-il un gilet pour chaque occupant ?',
+      right: 'Dès que la terre n’est plus à portée de plané',
+      wrong: ['À partir de 50 NM de la côte', 'À partir de 30 minutes de vol de la côte', 'Seulement si le vol a lieu de nuit'],
+      explanation: 'Portez-le, ou rangez-le à portée de main du siège. Il en faut aussi quand un décollage ou une approche au-dessus de l’eau rend un amerrissage plausible en cas de problème.',
+      references: ['NCO.IDE.A.175 a)'],
+    },
+    {
+      id: 'emergency-inflate-life-jacket',
+      statement: 'Vous venez d’amerrir et l’eau monte dans la cabine. Quand gonflez-vous votre gilet ?',
+      right: 'Une fois sorti de l’avion',
+      wrong: ['Dès que l’eau entre', 'Avant de détacher la ceinture', 'Avant d’ouvrir la porte'],
+      explanation: 'Dans la procédure d’un Cessna 172 à train rentrant, on évacue d’abord, puis on gonfle les gilets et le canot.',
+      references: ['Cessna 172RG, manuel de vol, atterrissage forcé'],
+    },
   ]),
   ...questionsOn('emergency', 3, [
     {
@@ -337,6 +369,14 @@ export const operationalProceduresQuestions = [
       wrong: ['Perdre toute efficacité des gouvernes à cause de l’humidité', 'Couler avant même de toucher l’eau', 'Être freiné trop tôt par l’effet de sol'],
       explanation: 'Sans relief ni vagues, l’œil perd la profondeur. Cherchez un repère, comme une rive ou un bateau, et préparez la sortie des passagers. Les gilets ne se gonflent qu’une fois dehors.',
       references: ['FAA, Airplane Flying Handbook, chap. 18'],
+    },
+    {
+      id: 'emergency-doors-blocked-by-water',
+      statement: 'Après l’amerrissage, la pression de l’eau bloque les portes. Que prévoit un manuel comme celui du Cessna 172 à train rentrant ?',
+      right: 'Ouvrir une fenêtre et laisser entrer l’eau',
+      wrong: ['Fermer les aérations et attendre que l’avion remonte', 'Gonfler les gilets pour pousser les portes', 'Remettre le contact pour actionner les volets'],
+      explanation: 'Une fois la cabine inondée, la pression est la même des deux côtés et la porte peut s’ouvrir. Déverrouillez les portes avant le toucher.',
+      references: ['Cessna 172RG, manuel de vol, atterrissage forcé'],
     },
   ]),
   ...questionsOn('runways', 1, [
@@ -431,6 +471,14 @@ export const operationalProceduresQuestions = [
       wrong: ['Vous acceptez, car la procédure antibruit est prioritaire', 'Vous acceptez, en décollant volets rentrés', 'Vous acceptez, si la piste est sèche'],
       explanation: 'Le vent arrière allonge fortement le décollage et réduit la pente de montée par rapport au sol. La sécurité passe avant le bruit.',
       references: ['NCO.OP.120', 'FAA, Pilot’s Handbook, chap. 11'],
+    },
+    {
+      id: 'runways-viscous-aquaplaning',
+      statement: 'Une piste très lisse, chargée de dépôts de gomme, porte un film d’eau à peine visible. Que risquez-vous au freinage ?',
+      right: 'Un hydroplanage visqueux, même à vitesse assez faible',
+      wrong: ['Rien, il faut plusieurs millimètres d’eau pour perdre l’adhérence', 'Un hydroplanage dynamique, à grande vitesse seulement', 'Un éclatement des pneus par refroidissement'],
+      explanation: 'L’hydroplanage dynamique demande une couche d’eau plus épaisse, d’environ 2,5 mm au moins. Une troisième forme naît quand les roues restent bloquées : la gomme chauffe et l’eau se change en vapeur.',
+      references: ['FAA, Airplane Flying Handbook, chap. 9'],
     },
   ]),
 ]

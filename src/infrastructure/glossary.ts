@@ -49,8 +49,11 @@ export const glossary: Glossary = {
   VHF: 'très haute fréquence, la bande radio de l’aviation',
   VMC: 'conditions météorologiques de vol à vue',
   VNO: 'vitesse maximale de croisière, à dépasser seulement en air calme',
+  VS0: 'vitesse de décrochage en configuration d’atterrissage',
   VOR: 'système radio donnant une direction',
   ft: 'pieds',
   hPa: 'hectopascals',
   kt: 'nœuds',
+  ELT: 'émetteur de localisation d’urgence',
+  PLB: 'balise personnelle de localisation',
 }
