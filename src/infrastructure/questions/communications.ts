@@ -160,6 +160,14 @@ export const communicationsQuestions = [
       explanation: 'Les expressions normalisées passent d’abord. Quand on y recourt, le langage clair devrait être aussi bref et compréhensible que possible.',
       references: ['SERA.14001', 'SERA, GM2 appendice 1 à l’AMC SERA.14001'],
     },
+    {
+      id: 'exchanges-tower-abbreviation',
+      statement: 'Sur une carte ou dans un document, que désigne l’abréviation « TWR » ?',
+      right: 'La tour de contrôle d’aérodrome',
+      wrong: ['Le contrôle d’approche', 'Le centre d’information de vol', 'Le service automatique d’information'],
+      explanation: 'TWR vient de l’anglais « tower ». L’approche s’abrège APP, le centre de contrôle régional ACC et le centre d’information de vol FIC.',
+      references: ['SERA, article 2'],
+    },
   ]),
   ...questionsOn('exchanges', 2, [
     {

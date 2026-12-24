@@ -584,6 +584,22 @@ export const aircraftKnowledgeQuestions = [
       explanation: 'L’entrée du Pitot est sans doute bouchée par la glace, le trou de drainage restant libre. Une assiette et une puissance connues donnent une vitesse connue. Quittez la zone de givrage et suivez le manuel de vol.',
       references: ['FAA, Pilot’s Handbook, chap. 8'],
     },
+    {
+      id: 'instruments-torquemeter',
+      statement: 'Sur un avion à turbopropulseur, quel instrument indique la puissance transmise à l’arbre de l’hélice ?',
+      right: 'Le couplemètre',
+      wrong: ['Le tachymètre', 'Le débitmètre', 'L’ampèremètre'],
+      explanation: 'Il mesure le couple, c’est-à-dire l’effort de torsion sur l’arbre. Il est gradué en pourcentage, en unité de couple ou en pression.',
+      references: ['FAA, Pilot’s Handbook, chap. 7'],
+    },
+    {
+      id: 'instruments-remote-pressure-gauge',
+      statement: 'Pourquoi préfère-t-on souvent un capteur électrique près du moteur à un tuyau d’essence jusqu’au manomètre de la cabine ?',
+      right: 'Pour éviter une fuite d’essence et un incendie en cabine',
+      wrong: ['Pour que l’instrument marche sans électricité', 'Pour refroidir l’essence avant le moteur', 'Pour augmenter la pression d’essence'],
+      explanation: 'Le transmetteur envoie un signal électrique, qui place l’aiguille à la bonne position. Aucun liquide n’entre dans la cabine.',
+      references: ['FAA, Airframe Handbook, chap. 10'],
+    },
   ]),
   ...questionsOn('instruments', 3, [
     {

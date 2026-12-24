@@ -24,7 +24,7 @@ const OPEN_SUBJECTS: Subject[] = [
 ]
 const AIRCRAFT_REGISTRATION = /(?<!\p{L})F-(?:[A-Z]{4}|[A-Z]{2})(?!\p{L})/gu
 // Leur définition aiderait à répondre : elle attend l’explication.
-const EXPLAINED_AFTER_ANSWERING = ['PAN', 'AUTO', 'FM', 'FZFG', 'NCD', 'PROB', 'RVR', 'VRB', 'FUEL', 'ROGER', 'RMZ', 'TMZ', 'BKN', 'KT', 'SHRA', 'TEMPO', 'BECMG', 'CAVOK', 'MAYDAY', 'MINIMUM', 'PRIORITY', 'SIGMET', 'VNE', 'HZ', 'BR', 'FG', 'DZ', 'WINTEM', 'NOSIG', 'OCNL', 'CB', 'ISOL', 'FRQ', 'EMBD', 'STAP', 'AIRMET', 'AFIS', 'NIL', 'TWR', 'HS', 'ETE', 'HR', 'TBN']
+const EXPLAINED_AFTER_ANSWERING = ['PAN', 'AUTO', 'FM', 'FZFG', 'NCD', 'PROB', 'RVR', 'VRB', 'FUEL', 'ROGER', 'RMZ', 'TMZ', 'BKN', 'KT', 'SHRA', 'TEMPO', 'BECMG', 'CAVOK', 'MAYDAY', 'MINIMUM', 'PRIORITY', 'SIGMET', 'VNE', 'HZ', 'BR', 'FG', 'DZ', 'WINTEM', 'NOSIG', 'OCNL', 'CB', 'ISOL', 'FRQ', 'EMBD', 'STAP', 'AIRMET', 'AFIS', 'NIL', 'TWR', 'AVT', 'APP', 'ACC', 'FIC', 'HS', 'ETE', 'HR', 'TBN']
 
 function isExplainedAfterAnswering(word: string, question: Question): boolean {
   return EXPLAINED_AFTER_ANSWERING.includes(word) && question.explanation.includes(word)
@@ -78,8 +78,14 @@ describe('Question bank', () => {
     ['FAA, AIM, chap. 4-5', 'chap4_section_5'],
     ['Cessna 172RG, manuel de vol, feux', '3-6.html'],
     ['Cessna 172RG, manuel de vol, atterrissage forcé', '3-4.html'],
+    ['FAA, Airframe Handbook, chap. 9', 'FAA-H-8083-31B'],
+    ['FAA, Instrument Flying Handbook, chap. 5', 'FAA-H-8083-15B'],
     ['FAA, SAFO 09013', 'SAFO09013'],
     ['AMC1 NCO.OP.125(b), texte de l’autorité britannique', 'regulatorylibrary.caa.co.uk'],
+    ['FAA, Hearing and Noise in Aviation', 'hearing.pdf'],
+    ['FAA, Circadian Rhythm Disruption and Aviation', 'circadian_rhythm'],
+    ['FAA, Aviation Instructor’s Handbook, chap. 3', 'aviation_instructors_handbook'],
+    ['Règlement 965/2012, annexe I', '02012R0965'],
     ['FAA, AIM, chap. 8-1', 'chap8_section_1'],
   ])('links %s to the right document', (reference, document) => {
     expect(officialDocumentFor(reference)).toContain(document)
