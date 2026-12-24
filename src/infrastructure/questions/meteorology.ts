@@ -192,9 +192,9 @@ export const meteorologyQuestions = [
     },
     {
       id: 'atmosphere-altimeter-ridge-wind',
-      statement: 'Un vent fort souffle sur une crête. Pourquoi votre altimètre, bien calé, peut-il y indiquer trop haut ?',
-      right: 'La pression y baisse localement',
-      wrong: ['La pression y augmente localement', 'Le vent freine l’aiguille de l’instrument', 'L’air y devient plus dense et plus lourd'],
+      statement: 'Un vent fort souffle sur une crête. Comment peut-il fausser votre altimètre, pourtant bien calé ?',
+      right: 'Il fait baisser la pression localement',
+      wrong: ['Il fait monter la pression localement', 'Il freine l’aiguille de l’instrument', 'Il décale le calage affiché'],
       explanation: 'L’altimètre lit une pression plus faible comme une altitude plus grande. Vous êtes donc plus près du relief que vous ne le croyez : gardez une marge supplémentaire.',
       references: ['US Weather Bureau, Altimeters, p. 7 et 8'],
     },
