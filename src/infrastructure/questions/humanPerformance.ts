@@ -642,7 +642,7 @@ export const humanPerformanceQuestions = [
       id: 'decision-short-term-memory',
       statement: 'Vous recevez une longue clairance sans rien noter. Pourquoi risquez-vous d’en oublier une partie ?',
       right: 'La mémoire à court terme garde peu d’éléments, et peu de temps',
-      wrong: ['La mémoire à court terme ne garde que le début d’un message', 'La mémoire ne retient jamais ce qui est seulement entendu', 'La mémoire à long terme se remplit en quelques minutes'],
+      wrong: ['La mémoire à court terme efface tout dès la fin du message', 'La mémoire ne retient jamais ce qui est seulement entendu', 'La mémoire à long terme se remplit en quelques minutes'],
       explanation: 'Elle retient environ sept éléments pendant une trentaine de secondes, et une interruption suffit à les perdre. Notez, puis collationnez.',
       references: ['FAA, Aviation Instructor’s Handbook, chap. 3'],
     },

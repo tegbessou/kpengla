@@ -129,8 +129,8 @@ export const performanceAndPlanningQuestions = [
       statement: 'Vol privé en avion léger. Pour le centrage, vous connaissez la masse réelle d’un passager et une masse forfaitaire. Laquelle employez-vous ?',
       right: 'La masse réelle',
       wrong: ['La masse forfaitaire', 'La plus faible des deux', 'La moyenne des deux'],
-      explanation: 'Une masse forfaitaire sert quand on ne connaît pas la vraie. En transport commercial, l’exploitant peut employer des masses forfaitaires fixées par la réglementation.',
-      references: ['FAA, Pilot’s Handbook, chap. 10'],
+      explanation: 'Une masse forfaitaire sert quand on ne connaît pas la vraie. En transport commercial, l’exploitant peut employer des masses forfaitaires.',
+      references: ['FAA, Pilot’s Handbook, chap. 10', 'Règlement 965/2012, CAT.POL.MAB.100'],
     },
   ]),
   ...questionsOn('loading', 3, [
