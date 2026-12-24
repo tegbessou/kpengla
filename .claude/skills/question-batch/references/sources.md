@@ -11,6 +11,9 @@ Les textes extraits vivent dans `.sources/`, à la racine du dépôt et hors de 
 | `reglement-996-2010.txt` | Enquêtes sur les accidents | sécurité |
 | `amc1-nco-op-125-royaume-uni.html` | Réserve finale, version britannique | carburant |
 | `oaci-annexe-3.txt` | Annexe 3 de l'OACI | messages météo |
+| `oaci-annexe-4.txt` | Annexe 4 de l'OACI, en français | carte au 1/500 000 |
+| `sia-recueil-cartographique.txt` | Recueil de critères cartographiques du SIA, 2022 | cartes VAC |
+| `sia-aic-a-06-25.txt` | Circulaire du SIA de juin 2025 | nouveaux symboles des cartes VAC |
 | `meteo-france-guide-2024.txt` | Guide aviation de Météo-France | METAR, TAF, TEMSI |
 | `faa-weather-handbook.txt` | Aviation Weather Handbook | météorologie |
 | `faa-pilots-handbook.txt` | Pilot's Handbook of Aeronautical Knowledge | aérodynamique, moteur, instruments, facteurs humains, navigation |
