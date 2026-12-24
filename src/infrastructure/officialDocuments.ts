@@ -26,6 +26,19 @@ const DOCUMENTS: readonly { readonly citedAs: RegExp; readonly url: string }[] =
   { citedAs: /^FAA, Airplane Flying Handbook, chap\. 5$/, url: `${AIRPLANE_FLYING_HANDBOOK}06_afh_ch5.pdf` },
   { citedAs: /^FAA, Airplane Flying Handbook, chap\. 9$/, url: `${AIRPLANE_FLYING_HANDBOOK}10_afh_ch9.pdf` },
   { citedAs: /^Définition de l’OACI, reprise par SKYbrary/, url: 'https://skybrary.aero/articles/runway-incursion' },
+  {
+    citedAs: /^US Navy, P-203/,
+    url: 'https://navyflightmanuals.tpub.com/P-203/Characteristics-Of-A-Lambert-Conformal-Projection-23.htm',
+  },
+  { citedAs: /^USGS, Map Projections/, url: 'https://pubs.usgs.gov/gip/70047422/report.pdf' },
+  {
+    citedAs: /^FAA, AIM, chap\. 1-1$/,
+    url: 'https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html',
+  },
+  {
+    citedAs: /^FAA, AIM, chap\. 4-5$/,
+    url: 'https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_5.html',
+  },
   { citedAs: /^Cessna 172RG, manuel de vol, feux$/, url: 'https://edwilliams.org/172RG_POH/3-6.html' },
   {
     citedAs: /^Cessna 172RG, manuel de vol, atterrissage forcé$/,
