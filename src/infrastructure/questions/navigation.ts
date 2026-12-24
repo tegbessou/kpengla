@@ -76,18 +76,18 @@ export const navigationQuestions = [
     },
     {
       id: 'charts-vac-north',
-      statement: 'Sur une carte VAC, où se trouve le nord ?',
+      statement: 'Sur une carte d’approche à vue (VAC), où se trouve le nord ?',
       right: 'En haut, c’est le nord géographique',
-      wrong: ['En haut, c’est le nord magnétique', 'Dans l’axe de la piste principale', 'Du côté indiqué par une flèche'],
-      explanation: 'La carte ne porte aucune indication d’orientation, car la règle est toujours la même. La déclinaison magnétique est écrite dans le bandeau.',
-      references: ['SIA, Recueil de critères cartographiques, chap. 17'],
+      wrong: ['En haut, c’est le nord magnétique', 'Dans l’axe de la piste principale', 'En bas, c’est le nord géographique'],
+      explanation: 'La déclinaison magnétique est écrite dans le bandeau. Seul le plan détaillé des pistes peut être tourné : une flèche marquée N y donne le nord.',
+      references: ['SIA, Recueil de critères cartographiques, chap. 17 et 18'],
     },
     {
       id: 'charts-vac-blue-circle',
       statement: 'Sur une carte VAC, un village proche de la piste est entouré d’un cercle bleu. Que faites-vous ?',
       right: 'Vous évitez de le survoler',
       wrong: ['Vous vous annoncez à sa verticale', 'Vous y attendez votre tour', 'Vous le prenez comme but en vent arrière'],
-      explanation: 'Ce contour bleu signale un lieu à ne pas survoler, près du circuit. Tracez votre circuit en conséquence.',
+      explanation: 'Ce contour bleu signale un lieu à ne pas survoler, près du circuit. Adaptez votre circuit, sans compromettre la sécurité.',
       references: ['SIA, Recueil de critères cartographiques, chap. 17 et 18'],
     },
     {
@@ -100,7 +100,7 @@ export const navigationQuestions = [
     },
     {
       id: 'charts-vac-circuit-side',
-      statement: 'Sur une carte d’atterrissage à vue, un début de circuit est dessiné au bout de la piste. Que vous apprend-il d’abord ?',
+      statement: 'Sur une carte d’atterrissage à vue, une amorce de circuit est dessinée, fléchée vers la piste. Que vous apprend-elle d’abord ?',
       right: 'Le côté où tourne le circuit',
       wrong: ['La vitesse à tenir en finale', 'La direction du vent dominant', 'La pente à suivre en finale'],
       explanation: 'En général, seule l’amorce du circuit est dessinée. L’altitude et la hauteur du circuit sont écrites à côté.',
@@ -222,7 +222,7 @@ export const navigationQuestions = [
     },
     {
       id: 'charts-vac-common-frequency',
-      statement: 'Un aérodrome de plaine n’a aucune fréquence propre. Quelle fréquence air-air commune sa carte VAC peut-elle indiquer ?',
+      statement: 'Un aérodrome n’a aucune fréquence propre. Quelle fréquence air-air commune sa carte VAC peut-elle indiquer ?',
       right: '123,500 MHz',
       wrong: ['121,500 MHz', '112,300 MHz', '243,000 MHz'],
       explanation: 'La carte indique 123,500 ou 130,000 MHz selon le cas. La fréquence 121,500 MHz est réservée à l’urgence. Lisez toujours la carte du jour.',
@@ -231,9 +231,9 @@ export const navigationQuestions = [
     {
       id: 'charts-vac-hot-spot',
       statement: 'Sur une carte d’atterrissage, un cercle rouge marqué HS entoure un croisement de voies de circulation. Pourquoi y faire attention ?',
-      right: 'Des collisions ou des incursions sur piste s’y sont déjà produites',
+      right: 'Le risque de collision ou d’incursion sur piste y est plus élevé',
       wrong: ['Le revêtement y est trop chaud pour les pneus en été', 'Les avions y sont soufflés par les réacteurs à l’essai', 'Les pompiers y stationnent en permanence, moteur en marche'],
-      explanation: 'HS veut dire « point chaud ». Redoublez d’attention au roulage. La page de textes explique le danger.',
+      explanation: 'HS veut dire « point chaud ». Des accidents y ont parfois déjà eu lieu. La page de textes ou la carte des mouvements au sol explique le danger.',
       references: ['SIA, Recueil de critères cartographiques, chap. 18', 'OACI, annexe 4, définitions'],
     },
     {
@@ -246,10 +246,10 @@ export const navigationQuestions = [
     },
     {
       id: 'charts-isogonic-date',
-      statement: 'Pourquoi la carte au 1/500 000 donne-t-elle la date et la variation annuelle de la déclinaison magnétique ?',
+      statement: 'Pourquoi la carte au 1/500 000 indique-t-elle la date de la déclinaison magnétique ?',
       right: 'La déclinaison change au fil des années',
       wrong: ['La déclinaison change selon l’altitude de vol', 'La déclinaison change entre le jour et la nuit', 'La déclinaison dépend du compas de l’avion'],
-      explanation: 'Le nord magnétique se déplace lentement. Une vieille carte donne donc une déclinaison dépassée.',
+      explanation: 'Le nord magnétique se déplace lentement. La carte donne aussi la variation annuelle, qui permet de corriger une valeur ancienne.',
       references: ['OACI, annexe 4, § 17.8.2'],
     },
   ]),
@@ -312,10 +312,10 @@ export const navigationQuestions = [
     },
     {
       id: 'charts-vac-summer-hours',
-      statement: 'Une page de textes VAC indique pour la tour « 0800-1700 », avec la mention « été : − 1 h ». À quelle heure légale ouvre-t-elle le 15 juillet en métropole ?',
+      statement: 'Une page de textes VAC indique pour la tour « 0800-1700 », avec la mention « ETE : - 1 HR ». À quelle heure légale ouvre-t-elle le 15 juillet en métropole ?',
       right: '9 h',
       wrong: ['8 h', '10 h', '7 h'],
-      explanation: 'Les horaires sont en UTC, publiés pour l’hiver. En été : 8 h − 1 h = 7 h UTC, soit 9 h en heure légale. L’hiver, 8 h UTC donne aussi 9 h.',
+      explanation: 'Les horaires sont en UTC, publiés pour l’hiver. La mention ETE retire 1 heure (HR) en été. Ici : 8 h − 1 h = 7 h UTC, soit 9 h en heure légale. L’hiver, 8 h UTC donne aussi 9 h.',
       references: ['SIA, Recueil de critères cartographiques, annexe 10'],
     },
     {
@@ -339,7 +339,7 @@ export const navigationQuestions = [
       statement: 'Votre route au 1/500 000 ne montre aucun obstacle. Pouvez-vous en conclure qu’il n’y a pas de pylône de 80 m ?',
       right: 'Non, la carte montre surtout les obstacles de 100 m et plus',
       wrong: ['Oui, la carte montre tous les pylônes, quelle que soit leur hauteur', 'Oui, la carte montre tous les obstacles de plus de 50 m', 'Non, la carte ne montre que les obstacles éclairés la nuit'],
-      explanation: 'L’OACI retient en général comme obstacle un objet d’au moins 100 m, soit 300 ft environ. Gardez une marge et regardez dehors.',
+      explanation: 'L’OACI retient en général comme obstacle un objet d’au moins 100 m, soit environ 330 ft. Gardez une marge et regardez dehors.',
       references: ['OACI, annexe 4, § 17.9.3.1'],
     },
     {
@@ -347,8 +347,8 @@ export const navigationQuestions = [
       statement: 'Sur une carte VAC publiée en 2026, deux aérodromes voisins ont le même symbole. Leurs pistes principales ont-elles à peu près la même longueur ?',
       right: 'On ne peut pas le savoir d’après le symbole',
       wrong: ['Oui, le symbole change à partir de 1 000 m', 'Oui, le symbole est dessiné à l’échelle', 'Non, deux voisins ont toujours des pistes différentes'],
-      explanation: 'Depuis août 2025, le symbole ne dépend plus de la longueur de piste. Il distingue les aérodromes civils, mixtes et militaires. Lisez la longueur publiée.',
-      references: ['SIA, AIC A 06/25'],
+      explanation: 'Sur les cartes publiées depuis le 7 août 2025, le symbole ne dépend plus de la longueur de piste. Une carte plus ancienne peut garder l’ancien symbole.',
+      references: ['SIA, AIC A 06/25, § 2 et annexe'],
     },
   ]),
   ...questionsOn('dead-reckoning', 1, [
