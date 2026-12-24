@@ -191,7 +191,8 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Pressions statique, dynamique et totale | `lift-density-and-dynamic-pressure` |
 | Masse volumique | `lift-density-and-dynamic-pressure` |
 | Vitesse indiquée et vitesse vraie | `stall-at-altitude`, `instruments-true-airspeed` |
-| Lignes de courant, écoulement à deux et trois dimensions | `lift-air-around-the-tip` |
+| Écoulement à trois dimensions | `lift-air-around-the-tip` |
+| Lignes de courant et écoulement à deux dimensions | aucune |
 | Résultante aérodynamique, portance, traînée | `lift-four-forces`, `lift-double-speed` |
 | Incidence | `lift-angle-of-attack` |
 | Profil : corde, cambrure, épaisseur relative | `lift-chord-line`, `lift-camber` |
@@ -209,7 +210,8 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Traînée parasite : pression, frottement, interférence | `lift-interference-drag`, `lift-parasite-drag` |
 | Traînée totale selon la vitesse | `lift-minimum-drag`, `lift-induced-drag`, `lift-parasite-drag` |
 | Effet de sol | `lift-ground-effect`, `lift-floating-in-ground-effect` |
-| Couche limite laminaire et turbulente, transition | `lift-boundary-layer` |
+| Couche limite : définition | `lift-boundary-layer` |
+| Couche limite laminaire, turbulente et transition | aucune |
 | Décrochage : décollement et effets sur portance, traînée et tangage | `stall-cause` |
 | Décrochage : vibrations et emploi des commandes | `stall-warning-signs`, `stall-ailerons-in-a-spin` |
 | Vitesse de décrochage : centrage | `stall-forward-centre-of-gravity` |
@@ -230,7 +232,8 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Dispositifs de bord d’attaque | `stability-leading-edge-slot` |
 | Contamination de l’aile : givre, neige, gelée blanche | `stall-ice-lowers-critical-angle`, `hazards-frost-on-wing` |
 | Contamination de l’aile : pluie | aucune |
-| Contamination : effets sur les gouvernes et les volets | `stall-ice-and-control` |
+| Contamination : effets sur les gouvernes | `stall-ice-and-control` |
+| Contamination : effets sur les volets | aucune |
 | Équilibre en vol horizontal | `lift-four-forces` |
 | Moyens d’équilibrage : aile, empennage, canard, lest | `stability-canard` |
 | Stabilité statique et dynamique | `stability-static-stability` |
@@ -243,7 +246,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Commande de roulis | `stability-three-axes` |
 | Lacet inverse | `stability-adverse-yaw` |
 | Moyens de réduire le lacet inverse : ailerons Frise et différentiels | `stability-differential-ailerons`, `stability-frise-aileron` |
-| Compensation aérodynamique : tabs et servo-tabs | `stability-balance-tab`, `stability-antiservo-tab` |
+| Compensation aérodynamique : tabs et servo-tabs | `stability-balance-tab`, `stability-antiservo-tab`, `stability-servo-tab` |
 | Équilibrage des masses des gouvernes | `stability-aileron-counterweight`, `stability-control-surface-flutter` |
 | Compensateur | `stability-trim-purpose` |
 | Limites : flottement aéroélastique | `stability-control-surface-flutter` |
