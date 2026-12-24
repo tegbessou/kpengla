@@ -96,12 +96,12 @@ export const CHART_SYMBOLS: Readonly<Record<ChartSymbol, Drawing>> = {
     shapes: `<path d="M32 16l17 30H15z" fill="#ffffff" stroke="${BLACK}" stroke-width="2.5"/>`,
   },
   'lit-obstacle': {
-    description: 'Chevron étroit pointe en haut, un point à sa base, surmonté de petits rayons',
+    description: 'Chevron étroit pointe en haut, un point à sa base, surmonté de petits traits en éventail',
     shapes: `<g fill="none" stroke="${BLUE}" stroke-width="2.5"><path d="M20 56l12-34 12 34"/><path d="M32 16V6M25 18l-6-8M39 18l6-8M22 24l-10-3M42 24l10-3"/></g><circle cx="32" cy="54" r="2.5" fill="${BLUE}"/>`,
   },
   'obstacle-group': {
-    description: 'Deux chevrons étroits accolés, pointes en haut, un point à la base de chacun',
-    shapes: `<path d="M10 50l11-34 11 34 11-34 11 34" fill="none" stroke="${BLUE}" stroke-width="2.5"/><g fill="${BLUE}"><circle cx="21" cy="48" r="2.5"/><circle cx="43" cy="48" r="2.5"/></g>`,
+    description: 'Deux chevrons étroits entrecroisés, pointes en haut, un point à la base de chacun',
+    shapes: `<path d="M12 50l12-34 12 34M28 50l12-34 12 34" fill="none" stroke="${BLUE}" stroke-width="2.5"/><g fill="${BLUE}"><circle cx="24" cy="48" r="2.5"/><circle cx="40" cy="48" r="2.5"/></g>`,
   },
   'wind-turbine': {
     description: 'Mât à trois pales, avec 650 en italique et 328 entre parenthèses',
@@ -118,7 +118,7 @@ export const CHART_SYMBOLS: Readonly<Record<ChartSymbol, Drawing>> = {
       <path d="M13 35l8 11M31 35l-8 11M17 21l1 12M27 21l-1 12" stroke="${RED}" stroke-width="1.5"/><path d="M22 46v6l-4 9M22 52l4 9" fill="none" stroke="${RED}" stroke-width="3.5"/><circle cx="22" cy="46" r="3" fill="${BLACK}"/>${activityNumber('391', 40, 17)}`,
   },
   aerobatics: {
-    description: 'Avion rouge en piqué, entouré d’arcs de cercle, avec le nombre 6130',
+    description: 'Avion rouge incliné, entouré d’arcs de cercle, avec le nombre 6130',
     shapes: `<path d="M16 13q16-12 32 0M53 33q-3 12-13 18M8 60q12 0 22-5" fill="none" stroke="${RED}" stroke-width="4"/>
       <path d="M13 34l5 1 4 5 22 13 10-1 3 4-10 4-8-2-24-17-3-4z" fill="${RED}"/><path d="M12 43l10-9" stroke="${RED}" stroke-width="2"/><circle cx="33" cy="37" r="2.5" fill="${BLACK}"/>${activityNumber('6130', 16, 27)}`,
   },
