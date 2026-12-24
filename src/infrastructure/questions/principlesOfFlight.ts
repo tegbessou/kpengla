@@ -26,6 +26,14 @@ export const principlesOfFlightQuestions = [
       explanation: 'La ligne à mi-distance entre extrados et intrados est la ligne moyenne. La distance entre les extrémités de l’aile est l’envergure.',
       references: ['FAA, Pilot’s Handbook, chap. 4'],
     },
+    {
+      id: 'lift-upper-surface-pressure',
+      statement: 'En vol normal, comment est la pression sur le dessus de l’aile ?',
+      right: 'Plus faible que celle de l’air environnant',
+      wrong: ['Plus forte que celle du dessous', 'Égale à celle du dessous', 'Nulle'],
+      explanation: 'Cette dépression fournit la plus grande part de la portance. Le dessus de l’aile s’appelle l’extrados, le dessous l’intrados.',
+      references: ['FAA, Pilot’s Handbook, chap. 4'],
+    },
   ]),
   ...questionsOn('lift', 2, [
     {
@@ -50,6 +58,14 @@ export const principlesOfFlightQuestions = [
       right: 'À basse vitesse et forte incidence',
       wrong: ['À grande vitesse et faible incidence', 'En piqué, moteur réduit', 'Au roulage, avant la rotation'],
       explanation: 'La traînée induite vient de la création de portance. Elle diminue quand la vitesse augmente, à l’inverse de la traînée parasite.',
+      references: ['FAA, Pilot’s Handbook, chap. 5'],
+    },
+    {
+      id: 'lift-parasite-drag',
+      statement: 'À altitude et configuration constantes, la vitesse double. Que devient la traînée parasite ?',
+      right: 'Elle est multipliée par quatre',
+      wrong: ['Elle double', 'Elle est divisée par quatre', 'Elle ne change pas'],
+      explanation: 'Elle varie comme le carré de la vitesse. En palier, la traînée induite fait l’inverse.',
       references: ['FAA, Pilot’s Handbook, chap. 5'],
     },
   ]),
@@ -104,6 +120,14 @@ export const principlesOfFlightQuestions = [
       explanation: 'Les volets augmentent la portance maximale. L’avion peut voler plus lentement, au prix d’une traînée plus forte.',
       references: ['FAA, Pilot’s Handbook, chap. 6 et 8'],
     },
+    {
+      id: 'stall-warning-signs',
+      statement: 'Quel signe annonce souvent un décrochage proche ?',
+      right: 'Des vibrations de la cellule',
+      wrong: ['Une accélération soudaine', 'Des commandes de plus en plus efficaces', 'Un silence complet du moteur'],
+      explanation: 'On remarque aussi l’avertisseur, des commandes molles et un bruit d’air qui change. Réagissez au premier signe, sans attendre la chute.',
+      references: ['FAA, Airplane Flying Handbook, chap. 5'],
+    },
   ]),
   ...questionsOn('stall', 2, [
     {
@@ -128,6 +152,22 @@ export const principlesOfFlightQuestions = [
       right: 'Un décrochage et une rotation en lacet',
       wrong: ['Une survitesse et une forte inclinaison', 'Une panne moteur et un fort vent de travers', 'Un centrage avant et les volets rentrés'],
       explanation: 'Une aile est plus décrochée que l’autre et l’avion tourne en descendant. Sans décrochage, pas de vrille : garder la symétrie et de la marge l’évite.',
+      references: ['FAA, Airplane Flying Handbook, chap. 5'],
+    },
+    {
+      id: 'stall-ice-lowers-critical-angle',
+      statement: 'De la glace s’est déposée sur l’aile. Comment change le décrochage ?',
+      right: 'Il survient à une incidence plus faible',
+      wrong: ['Il survient à une incidence plus forte', 'Il devient impossible', 'Il survient toujours à la même vitesse'],
+      explanation: 'L’écoulement se décolle plus tôt et la vitesse de décrochage augmente.',
+      references: ['FAA, Pilot’s Handbook, chap. 5', 'FAA, Aviation Weather Handbook, chap. 20'],
+    },
+    {
+      id: 'stall-spin-recovery',
+      statement: 'L’avion est en vrille et son manuel de vol ne donne aucune procédure de sortie. Quelle est la méthode générale ?',
+      right: 'Gaz réduits, ailerons au neutre, palonnier contraire à la rotation, manche vers l’avant',
+      wrong: ['Pleins gaz, ailerons contraires, manche en arrière', 'Gaz réduits, ailerons contraires à la rotation, palonnier au neutre, manche en arrière', 'Pleins gaz, palonnier au neutre, manche en arrière'],
+      explanation: 'Palonnier à fond, puis manche vers l’avant aussitôt, sans attendre l’arrêt de la rotation. Tenez les commandes jusqu’à cet arrêt, puis palonnier au neutre et ressource souple. Si le manuel de vol donne une procédure, elle seule s’applique.',
       references: ['FAA, Airplane Flying Handbook, chap. 5'],
     },
   ]),
@@ -156,6 +196,14 @@ export const principlesOfFlightQuestions = [
       explanation: 'La vitesse indiquée tient déjà compte de la densité de l’air. La vitesse vraie, elle, est plus élevée en altitude.',
       references: ['FAA, Pilot’s Handbook, chap. 8'],
     },
+    {
+      id: 'stall-ailerons-in-a-spin',
+      statement: 'En vrille à gauche, vous mettez le manche à droite pour relever l’aile. Quel est le risque ?',
+      right: 'Aplatir la vrille et retarder la sortie',
+      wrong: ['Aucun, c’est la bonne méthode', 'Arrêter la rotation trop vite', 'Dépasser aussitôt la vitesse maximale'],
+      explanation: 'Gardez les ailerons au neutre. Le palonnier contraire est la commande principale, suivi aussitôt du manche vers l’avant, selon le manuel de vol.',
+      references: ['FAA, Airplane Flying Handbook, chap. 5'],
+    },
   ]),
   ...questionsOn('stability', 1, [
     {
@@ -180,6 +228,14 @@ export const principlesOfFlightQuestions = [
       right: 'À annuler l’effort à exercer sur la commande',
       wrong: ['À augmenter la portance maximale', 'À réduire la distance d’atterrissage', 'À empêcher le décrochage'],
       explanation: 'On choisit d’abord l’assiette et la puissance, puis on règle le compensateur jusqu’à ne plus sentir d’effort.',
+      references: ['FAA, Pilot’s Handbook, chap. 6'],
+    },
+    {
+      id: 'stability-leading-edge-slot',
+      statement: 'À quoi sert une fente ou un bec au bord d’attaque de l’aile ?',
+      right: 'À retarder le décollement de l’air aux fortes incidences',
+      wrong: ['À réduire la traînée de l’aile en croisière rapide', 'À rendre les ailerons plus légers au pilotage', 'À diminuer l’incidence de décrochage'],
+      explanation: 'L’aile peut ainsi voler plus lentement avant de décrocher.',
       references: ['FAA, Pilot’s Handbook, chap. 6'],
     },
   ]),
@@ -260,6 +316,14 @@ export const principlesOfFlightQuestions = [
       explanation: 'Au-delà de VNE, la structure peut être endommagée. La limite volets sortis, VFE, correspond au haut de l’arc blanc.',
       references: ['FAA, Pilot’s Handbook, chap. 5 et 8'],
     },
+    {
+      id: 'mechanics-propeller-blade',
+      statement: 'À quoi ressemble la section d’une pale d’hélice ?',
+      right: 'À un profil d’aile',
+      wrong: ['À un disque plat', 'À un tube rond', 'À une lame de scie'],
+      explanation: 'La pale crée une force comme une aile. Cette force est dirigée vers l’avant : c’est la traction.',
+      references: ['FAA, Pilot’s Handbook, chap. 5'],
+    },
   ]),
   ...questionsOn('mechanics', 2, [
     {
@@ -285,6 +349,30 @@ export const principlesOfFlightQuestions = [
       wrong: ['À droite', 'Des deux côtés tour à tour', 'Aucun, sauf vent de travers'],
       explanation: 'Le souffle hélicoïdal et la pale descendante, plus efficace à forte incidence, tirent le nez à gauche. Le couple fait surtout rouler à gauche. On compense au pied droit.',
       references: ['FAA, Pilot’s Handbook, chap. 5'],
+    },
+    {
+      id: 'mechanics-turn-radius-and-speed',
+      statement: 'Deux avions virent en palier à la même inclinaison. L’un vole deux fois plus vite. Comment est son rayon de virage ?',
+      right: 'Quatre fois plus grand',
+      wrong: ['Le même', 'Deux fois plus grand', 'Deux fois plus petit'],
+      explanation: 'Le rayon varie comme le carré de la vitesse. Dans une vallée, ralentir à une vitesse sûre réduit la place nécessaire.',
+      references: ['FAA, Pilot’s Handbook, chap. 5'],
+    },
+    {
+      id: 'mechanics-forty-five-degree-turn',
+      statement: 'En virage en palier à 45°, le facteur de charge est de 1,4. L’avion décroche à 55 kt ailes horizontales. À quelle vitesse décroche-t-il dans ce virage ?',
+      right: '65 kt',
+      wrong: ['55 kt', '77 kt', '110 kt'],
+      explanation: 'On multiplie par la racine du facteur de charge : √1,4 ≈ 1,18, et 55 × 1,18 = 65 kt.',
+      references: ['FAA, Pilot’s Handbook, chap. 5'],
+    },
+    {
+      id: 'mechanics-standard-rate-bank',
+      statement: 'À 100 kt, quelle inclinaison donne à peu près un virage au taux standard ?',
+      right: '15°',
+      wrong: ['5°', '30°', '45°'],
+      explanation: 'Ce virage, dit aussi « taux 1 », tourne de 3° par seconde. Une règle simple : 15 % de la vitesse en nœuds. À 100 kt, on trouve 15°.',
+      references: ['Inclinaison égale à 15 % de la vitesse : méthode usuelle de calcul mental'],
     },
   ]),
   ...questionsOn('mechanics', 3, [
