@@ -1,3 +1,5 @@
+import type { ChartSymbol } from './chartSymbol'
+
 export type Level = 1 | 2 | 3
 
 export type Subject =
@@ -72,6 +74,7 @@ export interface Question {
   readonly id: string
   readonly theme: Theme
   readonly level: Level
+  readonly symbol?: ChartSymbol
   readonly statement: string
   readonly choices: readonly Choice[]
   readonly explanation: string
