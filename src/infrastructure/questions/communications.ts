@@ -90,7 +90,7 @@ export const communicationsQuestions = [
       right: 'Si votre radio accepte les canaux espacés de 8,33 kHz',
       wrong: ['Si vous avez bien affiché la fréquence 118,330', 'Si vous arriverez à 8 h 33 à votre prochain point', 'Si votre transpondeur affiche un code finissant par 833'],
       explanation: 'Répondez « Affirm huit trente-trois » ou « Négatif huit trente-trois ». Cet espacement réduit permet de placer plus de canaux dans la même bande.',
-      references: ['FRA.APPENDICE 6, 1.1.5'],
+      references: ['FRA.APPENDICE 6, 1.1.5', 'SERA.14045, tableau S14-4'],
     },
   ]),
   ...questionsOn('phraseology', 3, [
@@ -112,10 +112,10 @@ export const communicationsQuestions = [
     },
     {
       id: 'phraseology-qnh-one-thousand',
-      statement: 'Tous les autres calages s’énoncent chiffre par chiffre selon la règle générale. Comment énonce-t-on le QNH 1000 ?',
+      statement: 'Selon la règle générale, comment énonce-t-on le QNH 1000 ?',
       right: '« QNH mille »',
       wrong: ['« QNH unité zéro zéro zéro »', '« QNH dix cents »', '« QNH unité mille »'],
-      explanation: 'C’est la seule exception pour le calage altimétrique. Le QNH 1009 s’énonce « unité zéro zéro neuf ».',
+      explanation: 'Les autres calages s’énoncent chiffre par chiffre, 1000 est la seule exception. Le QNH 1009 s’énonce « unité zéro zéro neuf ».',
       references: ['SERA.14035 a) 1) ii)'],
     },
   ]),
@@ -157,8 +157,8 @@ export const communicationsQuestions = [
       statement: 'Quand peut-on s’écarter de la phraséologie normalisée et parler en langage clair ?',
       right: 'Quand elle ne convient pas au message',
       wrong: ['Quand la fréquence est calme', 'Quand on connaît bien le contrôleur', 'Jamais, même en situation d’urgence'],
-      explanation: 'Les expressions normalisées passent d’abord. Le langage clair doit rester bref et facile à comprendre.',
-      references: ['SERA.14001'],
+      explanation: 'Les expressions normalisées passent d’abord. Le langage clair devrait alors être aussi bref et compréhensible que possible.',
+      references: ['SERA.14001', 'GM2 SERA.14001'],
     },
   ]),
   ...questionsOn('exchanges', 2, [

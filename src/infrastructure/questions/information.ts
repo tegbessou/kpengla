@@ -258,10 +258,10 @@ export const informationQuestions = [
     },
     {
       id: 'information-runway-code-order',
-      statement: 'On vous annonce pour votre piste d’atterrissage un état de surface « code 6, 6, 3 ». Quelle partie n’est pas sèche ?',
+      statement: 'La tour vous annonce à la radio, pour votre piste d’atterrissage, un état de surface « code 6, 6, 3 ». Quelle partie n’est pas sèche ?',
       right: 'Le dernier tiers que vous rencontrerez',
       wrong: ['Le premier tiers que vous rencontrerez', 'Le côté droit, sur toute la longueur', 'Toute la piste, à 3 mm de profondeur'],
-      explanation: 'Les chiffres sont donnés dans le sens de l’atterrissage ou du décollage. C’est donc en fin de roulage que le freinage risque de se dégrader.',
+      explanation: 'À la radio, les chiffres sont donnés dans le sens de l’atterrissage ou du décollage. C’est donc en fin de roulage que le freinage risque de se dégrader.',
       references: ['FRA.APPENDICE 6, 1.1.11'],
     },
   ]),
