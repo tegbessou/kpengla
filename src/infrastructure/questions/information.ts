@@ -182,6 +182,14 @@ export const informationQuestions = [
       explanation: 'Les balises de bord de voie de circulation sont bleues, comme les feux qu’elles remplacent.',
       references: ['OACI, annexe 14, § 5.5.5.3'],
     },
+    {
+      id: 'information-runway-code-six',
+      statement: 'On vous annonce « Piste 27, état de surface, code 6, 6, 6 ». Dans quel état est la piste ?',
+      right: 'Sèche sur toute sa longueur',
+      wrong: ['Mouillée sur toute sa longueur', 'Verglacée sur toute sa longueur', 'Fermée pour travaux'],
+      explanation: 'Chaque chiffre décrit un tiers de la piste, et 6 correspond à une piste sèche.',
+      references: ['FRA.APPENDICE 6, 1.1.11'],
+    },
   ]),
   ...questionsOn('information', 3, [
     {
@@ -247,6 +255,14 @@ export const informationQuestions = [
       wrong: ['900 m', '1 050 m', '600 m'],
       explanation: 'Le décalage du seuil se retranche de la LDA : 900 − 150 = 750 m. Il ne compte que pour les approches faites de ce côté.',
       references: ['OACI, annexe 14, supplément A, § 3.5'],
+    },
+    {
+      id: 'information-runway-code-order',
+      statement: 'La tour vous annonce à la radio, pour votre piste d’atterrissage, un état de surface « code 6, 6, 3 ». Quelle partie n’est pas sèche ?',
+      right: 'Le dernier tiers que vous rencontrerez',
+      wrong: ['Le premier tiers que vous rencontrerez', 'Le côté droit, sur toute la longueur', 'Toute la piste, à 3 mm de profondeur'],
+      explanation: 'À la radio, les chiffres sont donnés dans le sens de l’atterrissage ou du décollage. C’est donc en fin de roulage que le freinage risque de se dégrader.',
+      references: ['FRA.APPENDICE 6, 1.1.11'],
     },
   ]),
 ]
