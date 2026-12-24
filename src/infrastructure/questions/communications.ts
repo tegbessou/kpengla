@@ -157,8 +157,8 @@ export const communicationsQuestions = [
       statement: 'Quand peut-on s’écarter de la phraséologie normalisée et parler en langage clair ?',
       right: 'Quand elle ne convient pas au message',
       wrong: ['Quand la fréquence est calme', 'Quand on connaît bien le contrôleur', 'Jamais, même en situation d’urgence'],
-      explanation: 'Les expressions normalisées passent d’abord. Le langage clair devrait alors être aussi bref et compréhensible que possible.',
-      references: ['SERA.14001', 'GM2 SERA.14001'],
+      explanation: 'Les expressions normalisées passent d’abord. Quand on y recourt, le langage clair devrait être aussi bref et compréhensible que possible.',
+      references: ['SERA.14001', 'SERA, GM2 appendice 1 à l’AMC SERA.14001'],
     },
   ]),
   ...questionsOn('exchanges', 2, [
