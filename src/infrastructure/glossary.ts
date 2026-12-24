@@ -56,4 +56,6 @@ export const glossary: Glossary = {
   ft: 'pieds',
   hPa: 'hectopascals',
   kt: 'nœuds',
+  ELT: 'émetteur de localisation d’urgence',
+  PLB: 'balise personnelle de localisation',
 }
