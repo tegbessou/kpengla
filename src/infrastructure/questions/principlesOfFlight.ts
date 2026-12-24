@@ -268,10 +268,10 @@ export const principlesOfFlightQuestions = [
     },
     {
       id: 'stall-power-on-stall',
-      statement: 'Dans quelle situation risque-t-on surtout un décrochage dit « au moteur » ?',
+      statement: 'Dans quelle situation risque-t-on surtout un décrochage au moteur, à forte puissance ?',
       right: 'En remise de gaz, en cabrant trop',
       wrong: ['En courte finale, en cabrant trop', 'En plané, en cabrant trop', 'En descente rapide, au-dessus de la vitesse de croisière'],
-      explanation: 'Ce décrochage survient à forte puissance. Le risque existe aussi au décollage, en montée ou quand on veut franchir un obstacle. Rendez la main d’abord, puis remettez les ailes à plat.',
+      explanation: 'Le risque existe aussi au décollage, en montée ou quand on veut franchir un obstacle. Rendez la main d’abord, puis remettez les ailes à plat.',
       references: ['FAA, Airplane Flying Handbook, chap. 5'],
     },
     {
