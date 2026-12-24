@@ -67,6 +67,15 @@ const DOCUMENTS: readonly { readonly citedAs: RegExp; readonly url: string }[] =
     url: 'https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/faa-h-8083-25c.pdf',
   },
   {
+    citedAs: /^SIA, Recueil de critères cartographiques/,
+    url: 'https://www.sia.aviation-civile.gouv.fr/media/reglementation/file/r/e/recueil_de_crit_res_cartographiques_v.2.2.pdf',
+  },
+  { citedAs: /^SIA, AIC A 06\/25/, url: 'https://www.sia.aviation-civile.gouv.fr/documents/download/f/d/14940319' },
+  {
+    citedAs: /^OACI, annexe 4/,
+    url: 'https://www.bazl.admin.ch/dam/fr/sd-web/CcuOn5AWypLl/icao_annex_4_aeronauticalcharts.pdf',
+  },
+  {
     citedAs: /^OACI, annexe 12/,
     url: 'https://ffac.ch/wp-content/uploads/2019/12/ICAO-Annex-12-Search-and-Rescue-9th-ed.-amd.-19-2024.pdf',
   },
