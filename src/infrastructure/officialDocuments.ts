@@ -76,6 +76,54 @@ const DOCUMENTS: readonly { readonly citedAs: RegExp; readonly url: string }[] =
   },
   { citedAs: /^FAA, Airplane Flying Handbook, chap\. 18$/, url: `${AIRPLANE_FLYING_HANDBOOK}19_afh_ch18.pdf` },
   {
+    citedAs: /^Manuel MSD, présentation du système nerveux$/,
+    url: 'https://www.msdmanuals.com/fr/accueil/troubles-du-cerveau-de-la-moelle-%C3%A9pini%C3%A8re-et-des-nerfs/biologie-du-syst%C3%A8me-nerveux/pr%C3%A9sentation-du-syst%C3%A8me-nerveux',
+  },
+  {
+    citedAs: /^Manuel MSD, système nerveux autonome$/,
+    url: 'https://www.msdmanuals.com/fr/accueil/troubles-du-cerveau-de-la-moelle-%C3%A9pini%C3%A8re-et-des-nerfs/troubles-du-syst%C3%A8me-nerveux-autonome/pr%C3%A9sentation-du-syst%C3%A8me-nerveux-autonome',
+  },
+  {
+    citedAs: /^UK CAA, gastro-entérite/,
+    url: 'https://www.caa.co.uk/media/2zwdr5ww/20230823-gastroenteritis-guidance-v2-0.pdf',
+  },
+  {
+    citedAs: /^FAA, AC 60-22/,
+    url: 'https://www.faa.gov/sites/faa.gov/files/2022-10/AC60-22part1.pdf',
+  },
+  {
+    citedAs: /^Cours de météorologie, tpub\.com, p\. 1-24$/,
+    url: 'https://www.tpub.com/weather2/1-24.htm',
+  },
+  {
+    citedAs: /^US Weather Bureau, Altimeters/,
+    url: 'https://digital.library.unt.edu/ark:/67531/metadc1242579/m2/1/high_res_d/c-30-65-18.pdf',
+  },
+  {
+    citedAs: /^Embry-Riddle, Warm vs/,
+    url: 'https://wx.erau.edu/faculty/mullerb/Wx365/Warm_cold_core/warm_cold_core.html',
+  },
+  {
+    citedAs: /^Stull, Practical Meteorology/,
+    url: 'https://www.eoas.ubc.ca/books/Practical_Meteorology/mse3/Ch13-Cyclones.pdf',
+  },
+  {
+    citedAs: /^US Navy, Fundamentals of Aerodynamics/,
+    url: 'https://www.cnatra.navy.mil/training/assets/media/aerodynamics/aero-trainee-guide.pdf',
+  },
+  {
+    citedAs: /^NASA TP-2932$/,
+    url: 'https://ntrs.nasa.gov/api/citations/19890016580/downloads/19890016580.pdf',
+  },
+  {
+    citedAs: /^FAA, Powerplant Handbook, p\. 9-/,
+    url: 'https://www.faa.gov/sites/faa.gov/files/11_amtp_ch9.pdf',
+  },
+  {
+    citedAs: /^FAA, Airframe Handbook vol\. 2/,
+    url: 'https://www.faa.gov/sites/faa.gov/files/2022-06/amt_airframe_hb_vol_2.pdf',
+  },
+  {
     citedAs: /^FAA, Airframe Handbook/,
     url: 'https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-31B_Aviation_Maintenance_Technician_Handbook.pdf',
   },

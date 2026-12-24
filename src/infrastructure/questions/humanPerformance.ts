@@ -34,6 +34,22 @@ export const humanPerformanceQuestions = [
       explanation: 'Ces gestes ouvrent la trompe d’Eustache, qui relie l’oreille au nez. Sinon, pincez le nez et soufflez doucement, bouche fermée.',
       references: ['FAA, AIM, chap. 8-1'],
     },
+    {
+      id: 'physiology-central-nervous-system',
+      statement: 'De quoi se compose le système nerveux central ?',
+      right: 'Du cerveau et de la moelle épinière',
+      wrong: ['Du cerveau et des organes des sens', 'De la moelle épinière et des muscles', 'Des nerfs qui relient le corps au cerveau'],
+      explanation: 'Les nerfs qui sortent du cerveau et de la moelle épinière forment le système nerveux périphérique. Ils relient le reste du corps au système central.',
+      references: ['Manuel MSD, présentation du système nerveux'],
+    },
+    {
+      id: 'physiology-autonomic-nervous-system',
+      statement: 'Que règle le système nerveux autonome ?',
+      right: 'Le rythme cardiaque et la digestion',
+      wrong: ['Les gestes de la main sur le manche', 'Le choix d’un terrain de déroutement', 'La lecture des cartes et des instruments'],
+      explanation: 'Il agit sans effort conscient sur les organes internes : cœur, vaisseaux, poumons, tube digestif. Les gestes volontaires dépendent d’une autre partie du système nerveux, dite somatique.',
+      references: ['Manuel MSD, système nerveux autonome'],
+    },
   ]),
   ...questionsOn('physiology', 2, [
     {
@@ -83,6 +99,14 @@ export const humanPerformanceQuestions = [
       wrong: ['Le sang afflue vers la tête', 'L’œil s’adapte à l’obscurité', 'L’air est devenu trop pauvre en oxygène'],
       explanation: 'Le cerveau et les yeux reçoivent moins de sang. Si l’accélération se prolonge, le voile devient noir, puis on perd connaissance.',
       references: ['FAA, AIM, chap. 8-1'],
+    },
+    {
+      id: 'physiology-sympathetic-system',
+      statement: 'Le moteur a un raté. Votre cœur s’accélère et vos paumes deviennent moites. Quel système provoque ces réactions ?',
+      right: 'Le système sympathique',
+      wrong: ['Le système parasympathique', 'Le système vestibulaire', 'Le système somatique'],
+      explanation: 'Le système sympathique prépare le corps à réagir au stress ou à l’urgence. Le système parasympathique, lui, ralentit le cœur et favorise la digestion.',
+      references: ['Manuel MSD, système nerveux autonome'],
     },
   ]),
   ...questionsOn('physiology', 3, [
@@ -488,6 +512,14 @@ export const humanPerformanceQuestions = [
       explanation: 'Elles peuvent survenir des jours ou des semaines après la prise. Se sentir bien ne prouve donc rien : ces produits sont incompatibles avec le pilotage.',
       references: ['FAA, Pilot’s Handbook, chap. 17'],
     },
+    {
+      id: 'health-meal-before-flight',
+      statement: 'En escale dans un pays chaud, vous volez demain. Quel repas présente le moins de risque de gastro-entérite ?',
+      right: 'Un plat bien cuit, servi très chaud',
+      wrong: ['Une salade de riz et des crudités', 'Des huîtres et du poisson froid', 'Une viande froide et une glace'],
+      explanation: 'La gastro-entérite est la première cause de malaise des équipages en vol. Évitez les plats froids, les fruits de mer, les crudités et les glaçons. Lavez-vous les mains au savon avant de manger.',
+      references: ['UK CAA, gastro-entérite des équipages'],
+    },
   ]),
   ...questionsOn('health', 3, [
     {
@@ -669,6 +701,14 @@ export const humanPerformanceQuestions = [
       wrong: ['Le jugement dépend seulement de l’âge', 'Seuls certains caractères peuvent devenir pilotes', 'L’expérience suffit, sans formation'],
       explanation: 'Les pilotes ont des personnalités très variées. Chacun peut reconnaître ses attitudes dangereuses et apprendre à les corriger.',
       references: ['FAA, Pilot’s Handbook, chap. 2'],
+    },
+    {
+      id: 'decision-personality-and-attitude',
+      statement: 'Pourquoi la formation des pilotes agit-elle sur les attitudes plutôt que sur la personnalité ?',
+      right: 'L’attitude se modifie, la personnalité très peu',
+      wrong: ['La personnalité se modifie, l’attitude très peu', 'L’attitude est innée, la personnalité s’apprend', 'La personnalité n’influence jamais les décisions'],
+      explanation: 'La personnalité se fixe très tôt et résiste au changement. L’attitude est une disposition à réagir d’une certaine façon, que la formation peut faire évoluer.',
+      references: ['FAA, AC 60-22, § 5, définitions b et g'],
     },
   ]),
   ...questionsOn('decision', 3, [

@@ -58,6 +58,14 @@ export const meteorologyQuestions = [
       explanation: 'Au niveau de la mer, un air à 30 °C peut contenir environ trois fois plus de vapeur qu’un air à 10 °C. En se refroidissant, l’air finit donc par se saturer.',
       references: ['FAA, Aviation Weather Handbook, chap. 6'],
     },
+    {
+      id: 'atmosphere-mixing-ratio',
+      statement: 'Qu’est-ce que le rapport de mélange de l’air ?',
+      right: 'La masse de vapeur d’eau par kilogramme d’air sec',
+      wrong: ['La masse d’eau liquide par mètre cube de nuage', 'La part d’oxygène dans un volume d’air donné', 'L’écart entre la température et le point de rosée'],
+      explanation: 'Il s’exprime en grammes par kilogramme. Il mesure la vapeur d’eau réellement présente, alors que l’humidité relative la compare au maximum possible à cette température.',
+      references: ['Cours de météorologie, tpub.com, p. 1-24'],
+    },
   ]),
   ...questionsOn('atmosphere', 2, [
     {
@@ -182,6 +190,14 @@ export const meteorologyQuestions = [
       explanation: 'L’air plus chaud est moins dense, ce qui réduit la puissance du moteur et l’efficacité de l’hélice et de l’aile.',
       references: ['FAA, Aviation Weather Handbook, chap. 5 et 8', 'FAA, Pilot’s Handbook, chap. 11'],
     },
+    {
+      id: 'atmosphere-altimeter-ridge-wind',
+      statement: 'Un vent fort souffle sur une crête. Comment peut-il fausser votre altimètre, pourtant bien calé ?',
+      right: 'Il fait baisser la pression localement',
+      wrong: ['Il fait monter la pression localement', 'Il freine l’aiguille de l’instrument', 'Il décale le calage affiché'],
+      explanation: 'L’altimètre lit une pression plus faible comme une altitude plus grande. Vous êtes donc plus près du relief que vous ne le croyez : gardez une marge supplémentaire.',
+      references: ['US Weather Bureau, Altimeters, p. 7 et 8'],
+    },
   ]),
   ...questionsOn('wind', 1, [
     {
@@ -297,6 +313,14 @@ export const meteorologyQuestions = [
       wrong: ['Un vent fort', 'Un vent d’ouest modéré', 'Un vent en fortes rafales'],
       explanation: 'Un faible écart de pression sur une grande distance donne peu de vent. Les brises locales peuvent alors dominer.',
       references: ['FAA, Aviation Weather Handbook, chap. 10'],
+    },
+    {
+      id: 'wind-divergence-aloft',
+      statement: 'Un cyclone tropical attire l’air vers son centre au niveau de la mer. Que faut-il en haute altitude pour qu’il se développe ?',
+      right: 'Une divergence de l’air',
+      wrong: ['Une convergence de l’air', 'Un air immobile', 'Une inversion de température'],
+      explanation: 'L’air converge en bas, monte, puis doit s’écarter en altitude. Cette divergence évacue l’air vers l’extérieur et entretient l’ascendance, les nuages et les pluies.',
+      references: ['FAA, Aviation Weather Handbook, § 17.3.5.1'],
     },
   ]),
   ...questionsOn('wind', 3, [
@@ -614,6 +638,22 @@ export const meteorologyQuestions = [
       explanation: 'Un col barométrique est une zone de pression, pas un col de montagne.',
       references: ['Météo-France, Guide aviation 2024, p. 29'],
     },
+    {
+      id: 'fronts-lee-low',
+      statement: 'Un courant d’ouest régulier franchit une longue chaîne de montagnes orientée nord-sud. De quel côté une dépression tend-elle à se former ?',
+      right: 'À l’est de la chaîne',
+      wrong: ['À l’ouest de la chaîne', 'Au-dessus des sommets', 'Aussi souvent à l’ouest qu’à l’est'],
+      explanation: 'C’est une dépression orographique. La colonne d’air s’étire en quittant le relief et prend une rotation cyclonique, ce qui favorise une dépression sous le vent.',
+      references: ['Stull, Practical Meteorology, p. 445'],
+    },
+    {
+      id: 'fronts-polar-low',
+      statement: 'En hiver, de l’air très froid s’écoule sur une mer plus chaude, aux hautes latitudes. Quel phénomène peut se développer rapidement ?',
+      right: 'Une dépression polaire',
+      wrong: ['Un cyclone tropical', 'Un anticyclone thermique', 'Un vent de foehn'],
+      explanation: 'Elle est petite mais intense, avec des vents forts et de fortes précipitations. Elle se dissipe vite dès qu’elle passe sur la terre.',
+      references: ['FAA, Aviation Weather Handbook, § 21.2.4'],
+    },
   ]),
   ...questionsOn('fronts', 3, [
     {
@@ -639,6 +679,14 @@ export const meteorologyQuestions = [
       wrong: ['Aucun, un front chaud ne donne que des couches calmes', 'Seulement une bruine sans turbulence', 'Seulement un brouillard, sous les nuages'],
       explanation: 'Si l’air soulevé est instable, des orages peuvent se développer dans les couches et rester invisibles depuis l’extérieur.',
       references: ['FAA, Pilot’s Handbook, chap. 12', 'Météo-France, Guide aviation 2024, p. 8'],
+    },
+    {
+      id: 'fronts-cold-high-aloft',
+      statement: 'En hiver, un anticyclone au sol est formé d’air très froid sur toute son épaisseur. Que trouve-t-on souvent au-dessus de lui, en altitude ?',
+      right: 'Une dépression',
+      wrong: ['Un anticyclone plus puissant', 'Un anticyclone de même force', 'Un front chaud'],
+      explanation: 'Dans l’air froid, la pression baisse plus vite quand on monte. Un anticyclone froid est donc peu épais. À l’inverse, un anticyclone d’air chaud se renforce avec l’altitude.',
+      references: ['Embry-Riddle, Warm vs. Cold Core'],
     },
   ]),
   ...questionsOn('hazards', 1, [

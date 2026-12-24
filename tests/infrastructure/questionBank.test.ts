@@ -88,6 +88,18 @@ describe('Question bank', () => {
     ['FAA, Aviation Instructor’s Handbook, chap. 3', 'aviation_instructors_handbook'],
     ['Règlement 965/2012, annexe I', '02012R0965'],
     ['FAA, AIM, chap. 8-1', 'chap8_section_1'],
+    ['Manuel MSD, présentation du système nerveux', 'biologie-du-syst'],
+    ['Manuel MSD, système nerveux autonome', 'nerveux-autonome'],
+    ['UK CAA, gastro-entérite des équipages', 'gastroenteritis'],
+    ['FAA, AC 60-22, § 5, définitions b et g', 'AC60-22'],
+    ['Cours de météorologie, tpub.com, p. 1-24', 'weather2/1-24'],
+    ['US Weather Bureau, Altimeters, p. 7 et 8', 'c-30-65-18'],
+    ['Embry-Riddle, Warm vs. Cold Core', 'warm_cold_core'],
+    ['Stull, Practical Meteorology, p. 445', 'Ch13-Cyclones'],
+    ['US Navy, Fundamentals of Aerodynamics, p. 26', 'aero-trainee-guide'],
+    ['NASA TP-2932', '19890016580'],
+    ['FAA, Powerplant Handbook, p. 9-2 et 9-3', 'amtp_ch9'],
+    ['FAA, Airframe Handbook vol. 2, p. 14-41', 'airframe_hb_vol_2'],
   ])('links %s to the right document', (reference, document) => {
     expect(officialDocumentFor(reference)).toContain(document)
   })
