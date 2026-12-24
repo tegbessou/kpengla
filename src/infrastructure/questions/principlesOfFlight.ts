@@ -145,7 +145,7 @@ export const principlesOfFlightQuestions = [
       statement: 'Qu’est-ce que le point d’arrêt d’un profil d’aile ?',
       right: 'L’endroit, près du bord d’attaque, où l’air est presque immobile',
       wrong: ['L’endroit où l’air se décolle du dessus de l’aile', 'L’endroit du dessus de l’aile où l’air va le plus vite', 'L’endroit où s’applique la résultante des forces de pression'],
-      explanation: 'Sa vitesse y est presque nulle et sa pression élevée. L’air accélère ensuite sur le dessus de l’aile.',
+      explanation: 'La vitesse de l’air y est presque nulle et sa pression élevée. L’air accélère ensuite le long de l’aile.',
       references: ['FAA, Pilot’s Handbook, chap. 4'],
     },
     {

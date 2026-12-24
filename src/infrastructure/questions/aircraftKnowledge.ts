@@ -208,7 +208,7 @@ export const aircraftKnowledgeQuestions = [
       id: 'airframe-battery-charger-choice',
       statement: 'Vous voulez recharger la batterie de l’avion avec un chargeur d’atelier. Que faut-il d’abord vérifier ?',
       right: 'Que le chargeur convient à ce type de batterie',
-      wrong: ['Que la batterie est complètement déchargée', 'Que le chargeur donne le plus fort courant possible', 'Que l’interrupteur général de l’avion est sur marche'],
+      wrong: ['Que la batterie est complètement déchargée', 'Que le chargeur donne le plus fort courant possible', 'Que la batterie est encore chaude du dernier vol'],
       explanation: 'Une batterie au plomb et une batterie au cadmium-nickel ne se chargent pas de la même façon. Une charge inadaptée peut provoquer un emballement thermique.',
       references: ['FAA, Airframe Handbook, chap. 9'],
     },
