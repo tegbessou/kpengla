@@ -250,6 +250,14 @@ export const navigationQuestions = [
       explanation: 'Le survol y est soumis à une hauteur minimale. Sur une carte VAC, elle est de 1 000 ft si aucune autre valeur n’est écrite.',
       references: ['SIA, Recueil de critères cartographiques, chap. 17 et annexe 3'],
     },
+    {
+      id: 'charts-place-a-position',
+      statement: 'Vous connaissez la latitude et la longitude d’un lieu. Où le placez-vous sur la carte ?',
+      right: 'Au croisement de son parallèle et de son méridien',
+      wrong: ['Au centre de la feuille la plus proche', 'Au croisement de deux méridiens', 'À mi-chemin entre deux parallèles'],
+      explanation: 'La latitude donne le parallèle, la longitude donne le méridien. Vérifiez les lettres nord ou sud, est ou ouest.',
+      references: ['FAA, Pilot’s Handbook, chap. 16'],
+    },
   ]),
   ...questionsOn('charts', 2, [
     {
@@ -556,6 +564,14 @@ export const navigationQuestions = [
       wrong: ['À indiquer la hauteur maximale de largage, en mètres', 'À indiquer la fréquence radio à contacter, en MHz', 'À indiquer la distance à l’aérodrome, en milles marins'],
       explanation: 'Des parachutistes peuvent tomber à cet endroit. Ce numéro identifie l’activité, publiée dans la partie ENR 5.5 de l’AIP.',
       references: ['SIA, Recueil de critères cartographiques, chap. 17 et annexe 3'],
+    },
+    {
+      id: 'charts-date-line',
+      statement: 'En avion, vous franchissez d’ouest en est la ligne de changement de date, vers 180° de longitude. Que faites-vous de la date locale ?',
+      right: 'Vous reculez d’un jour',
+      wrong: ['Vous avancez d’un jour', 'Vous la gardez, l’heure change de 12 h', 'Vous reculez de 12 h'],
+      explanation: 'La Terre tourne de 15° par heure : 180° est représente 12 h d’avance, 180° ouest 12 h de retard. L’écart total est de 24 h.',
+      references: ['FAA, Pilot’s Handbook, chap. 16, dont la règle est déduite'],
     },
   ]),
   ...questionsOn('dead-reckoning', 1, [
@@ -958,6 +974,14 @@ export const navigationQuestions = [
       wrong: ['À une indication plus précise que de jour', 'À l’arrêt de la balise au coucher du soleil', 'À une portée limitée à la vue directe'],
       explanation: 'L’aiguille peut osciller ou donner une fausse direction. Écoutez l’indicatif en continu : s’il est brouillé, ne vous fiez pas à l’aiguille.',
       references: ['FAA, AIM, chap. 1-1'],
+    },
+    {
+      id: 'radionavigation-antenna-length',
+      statement: 'Comment la longueur idéale d’une antenne varie-t-elle avec la fréquence ?',
+      right: 'Plus la fréquence est haute, plus l’antenne est courte',
+      wrong: ['Plus la fréquence est haute, plus l’antenne est longue', 'Elle dépend seulement de la vitesse de l’avion', 'Elle est la même pour toutes les fréquences'],
+      explanation: 'Une antenne fonctionne bien quand elle mesure la moitié de la longueur d’onde. Une fréquence haute a une onde courte.',
+      references: ['FAA, Airframe Handbook, chap. 11'],
     },
   ]),
   ...questionsOn('radionavigation', 3, [

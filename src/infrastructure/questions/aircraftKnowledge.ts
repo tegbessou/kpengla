@@ -718,6 +718,14 @@ export const aircraftKnowledgeQuestions = [
       explanation: 'Sur certains avions, c’est une vibration du manche. L’alerte arrive avant l’incidence critique.',
       references: ['FAA, Airplane Flying Handbook, chap. 5'],
     },
+    {
+      id: 'instruments-torquemeter',
+      statement: 'Sur un avion à turbopropulseur, quel instrument indique la puissance transmise à l’arbre de l’hélice ?',
+      right: 'Le couplemètre',
+      wrong: ['Le tachymètre', 'Le débitmètre', 'L’ampèremètre'],
+      explanation: 'Il mesure le couple, c’est-à-dire l’effort de torsion sur l’arbre. Il est gradué en pourcentage, en unité de couple ou en pression.',
+      references: ['FAA, Pilot’s Handbook, chap. 7'],
+    },
   ]),
   ...questionsOn('instruments', 2, [
     {
@@ -815,6 +823,14 @@ export const aircraftKnowledgeQuestions = [
       wrong: ['Aucun avion ne vole à moins de 10 NM', 'Le contrôle assure maintenant la séparation', 'La veille extérieure devient inutile'],
       explanation: 'Seuls les avions équipés échangent leurs positions. L’afficheur aide la veille extérieure, il ne la remplace pas.',
       references: ['FAA, Pilot’s Handbook, chap. 14'],
+    },
+    {
+      id: 'instruments-remote-pressure-gauge',
+      statement: 'Pourquoi préfère-t-on souvent un capteur électrique près du moteur à un tuyau d’essence jusqu’au manomètre de la cabine ?',
+      right: 'Pour éviter une fuite d’essence et un incendie en cabine',
+      wrong: ['Pour que l’instrument marche sans électricité', 'Pour refroidir l’essence avant le moteur', 'Pour augmenter la pression d’essence'],
+      explanation: 'Le transmetteur envoie un signal électrique, qui place l’aiguille à la bonne position. Aucun liquide n’entre dans la cabine.',
+      references: ['FAA, Airframe Handbook, chap. 10'],
     },
   ]),
   ...questionsOn('instruments', 3, [

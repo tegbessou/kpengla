@@ -56,6 +56,19 @@ const DOCUMENTS: readonly { readonly citedAs: RegExp; readonly url: string }[] =
     citedAs: /^FAA, AIM, chap\. 8-1$/,
     url: 'https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap8_section_1.html',
   },
+  {
+    citedAs: /^FAA, Hearing and Noise/,
+    url: 'https://www.faa.gov/pilots/safety/pilotsafetybrochures/media/hearing.pdf',
+  },
+  {
+    citedAs: /^FAA, Circadian Rhythm/,
+    url: 'https://www.faa.gov/pilots/safety/pilotsafetybrochures/media/circadian_rhythm.pdf',
+  },
+  {
+    citedAs: /^FAA, Aviation Instructor/,
+    url: 'https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/aviation_instructors_handbook/aviation_instructors_handbook.pdf',
+  },
+  { citedAs: /^Règlement 965\/2012/, url: `${EUR_LEX}02012R0965-20261203` },
   { citedAs: /^INRS/, url: 'https://www.inrs.fr/media.html?refINRS=ED%206054' },
   {
     citedAs: /^SPHAIR/,

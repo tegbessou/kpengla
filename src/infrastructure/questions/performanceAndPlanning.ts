@@ -124,6 +124,14 @@ export const performanceAndPlanningQuestions = [
       explanation: 'La plaque tient compte de la résistance de la structure à cet endroit. Placez le sac ailleurs, arrimé, et refaites le calcul.',
       references: ['FAA, Pilot’s Handbook, chap. 5'],
     },
+    {
+      id: 'loading-standard-or-actual-mass',
+      statement: 'Vol privé en avion léger. Pour le centrage, vous connaissez la masse réelle d’un passager et une masse forfaitaire. Laquelle employez-vous ?',
+      right: 'La masse réelle',
+      wrong: ['La masse forfaitaire', 'La plus faible des deux', 'La moyenne des deux'],
+      explanation: 'Une masse forfaitaire sert quand on ne connaît pas la vraie. En transport commercial, l’exploitant peut employer des masses forfaitaires.',
+      references: ['FAA, Pilot’s Handbook, chap. 10', 'Règlement 965/2012, CAT.POL.MAB.100'],
+    },
   ]),
   ...questionsOn('loading', 3, [
     {
@@ -289,6 +297,14 @@ export const performanceAndPlanningQuestions = [
       wrong: ['1 800 ft', '3 000 ft', '4 500 ft'],
       explanation: 'À 75 kt, 5 NM prennent 4 minutes, et 4 × 600 = 2 400. Un vent arrière augmente la vitesse sol : vous gagnez alors moins de hauteur sur la même distance.',
       references: ['FAA, Pilot’s Handbook, chap. 11', 'Hauteur gagnée : méthode usuelle de calcul'],
+    },
+    {
+      id: 'performance-class-b',
+      statement: 'Dans la réglementation du transport aérien commercial, dans quelle classe de performances se range un petit avion à hélice de quatre places, de 1 100 kg ?',
+      right: 'La classe B',
+      wrong: ['La classe A', 'La classe C', 'La classe D'],
+      explanation: 'Elle réunit les avions à hélices de neuf sièges passagers au plus et de 5 700 kg au plus. Les avions à réaction à plusieurs moteurs sont en classe A.',
+      references: ['Règlement 965/2012, article 2, point 2, et annexe I, point 93'],
     },
   ]),
   ...questionsOn('performance', 3, [
@@ -487,6 +503,14 @@ export const performanceAndPlanningQuestions = [
       wrong: ['Vous entourez toutes les lettres', 'Vous laissez la rubrique telle quelle', 'Vous écrivez le nombre de passagers'],
       explanation: 'On barre ce que l’on n’a pas. Une lettre laissée intacte annonce aux secours un équipement présent.',
       references: ['SERA, appendice 6, case 19'],
+    },
+    {
+      id: 'planning-no-fuel-at-stopover',
+      statement: 'Page de textes de la carte VAC de votre escale : la rubrique « AVT » porte la mention « NIL ». Que prévoyez-vous ?',
+      right: 'Assez d’essence pour repartir sans ravitailler',
+      wrong: ['Un ravitaillement en libre-service', 'Un paiement en espèces seulement', 'Un appel à la tour pour ouvrir la pompe'],
+      explanation: 'AVT désigne l’avitaillement et NIL veut dire « néant ». Cette page indique aussi les hangars, les réparations et la douane.',
+      references: ['SIA, Recueil de critères cartographiques, annexe 10'],
     },
   ]),
   ...questionsOn('planning', 3, [

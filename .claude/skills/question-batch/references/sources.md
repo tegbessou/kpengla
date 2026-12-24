@@ -21,6 +21,8 @@ Les textes extraits vivent dans `.sources/`, à la racine du dépôt et hors de 
 | `faa-flying-handbook-chN.txt` | Airplane Flying Handbook, chap. 2, 3, 4, 5, 9, 17, 18 | visite prévol, décrochage et vrille, approche, urgences |
 | `faa-airframe-handbook.txt` | Aviation Maintenance Technician Handbook, Airframe, chap. 1 à 13, début du 14 | gouvernes, batterie, capteurs |
 | `faa-instrument-flying-handbook.txt` | Instrument Flying Handbook | radioaltimètre, instruments, radionavigation |
+| `faa-brochure-*.txt` | FAA, brochures médicales | audition, rythmes biologiques |
+| `faa-instructors-handbook.txt` | Aviation Instructor’s Handbook | mémoire, communication |
 | `faa-aim-*.html` | Aeronautical Information Manual, 1-1, 4-5, 8-1 | radionavigation, surveillance, médecine |
 | `faa-safo-09013.txt` | Feu de batterie au lithium | feu |
 | `inrs-ed-6054.txt` | Extincteurs | feu |

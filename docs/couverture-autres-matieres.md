@@ -11,7 +11,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Point du programme | Questions |
 |---|---|
 | Notions de base et place des facteurs humains en aviation | `decision-human-factors-share` |
-| Devenir un pilote compétent | `decision-personal-minimums`, `decision-success-is-no-proof` |
+| Devenir un pilote compétent | `decision-personal-minimums`, `decision-success-is-no-proof`, `decision-judgement-can-be-taught` |
 | Atmosphère : composition et lois des gaz | `physiology-oxygen-share`, `physiology-ears-in-descent`, `physiology-sinus-block` |
 | Respiration et circulation : anatomie, besoin des tissus en oxygène | `physiology-hypoxia`, `physiology-blood-donation` |
 | Monoxyde de carbone : sources, effets, parades | `physiology-carbon-monoxide`, `physiology-exhaust-smell`, `physiology-smoker`, `health-co-after-landing` |
@@ -25,8 +25,8 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Vision de nuit | `senses-dark-adaptation`, `senses-night-off-centre`, `senses-autokinesis`, `senses-black-hole` |
 | Balayage visuel et veille extérieure | `senses-scan-by-sectors`, `senses-collision-course`, `senses-inside-outside-time`, `senses-empty-field`, `decision-head-down`, `instruments-empty-traffic-display` |
 | Défauts de la vision | `senses-colour-vision-limit`, `licences-first-glasses` |
-| Audition : anatomie | aucune |
-| Audition : dangers du vol et perte d’audition | aucune |
+| Audition : anatomie | `senses-cochlea` |
+| Audition : dangers du vol et perte d’audition | `senses-unnoticed-hearing-loss`, `senses-earplugs-and-radio` |
 | Équilibre : anatomie | `senses-semicircular-canals` |
 | Équilibre : mouvement et accélération | `senses-leans`, `senses-head-movement-in-turn`, `senses-acceleration-illusion` |
 | Mal de l’air | `health-motion-sickness`, `health-airsick-passenger` |
@@ -34,24 +34,24 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Illusions | `senses-autokinesis`, `senses-acceleration-illusion`, `senses-black-hole`, `senses-narrow-runway`, `senses-upslope-runway`, `senses-wide-runway-flare`, `senses-approach-in-haze`, `senses-rain-on-windscreen` |
 | Problèmes d’approche et d’atterrissage | `senses-narrow-runway`, `senses-upslope-runway`, `senses-black-hole`, `senses-approach-in-haze`, `senses-rain-on-windscreen`, `senses-wide-runway-flare` |
 | Hygiène et forme personnelles | `health-fitness-check` |
-| Rythmes biologiques : perturbations, symptômes, gestion | aucune |
-| Sommeil | `health-sleep-duration`, `health-acute-fatigue` |
+| Rythmes biologiques : perturbations, symptômes, gestion | `health-body-clock-daylight`, `health-jet-lag-direction` |
+| Sommeil | `health-sleep-duration`, `health-acute-fatigue`, `health-sleep-apnoea` |
 | Affections courantes : rhume, grippe, troubles digestifs | `physiology-ears-in-descent`, `physiology-sinus-block` |
 | Gaz enfermés, barotraumatisme et plongée | `physiology-ear-equalising`, `physiology-ears-in-descent`, `physiology-sinus-block`, `health-scuba-diving` |
-| Obésité | aucune |
+| Obésité | `health-sleep-apnoea` |
 | Hygiène alimentaire | aucune |
-| Maladies infectieuses | aucune |
+| Maladies infectieuses | `health-infection-and-antibiotic` |
 | Nutrition | `health-skipped-meal`, `health-dehydration` |
 | Gaz et matières toxiques | `physiology-carbon-monoxide`, `physiology-exhaust-smell`, `health-fuel-in-the-eye`, `health-co-after-landing` |
-| Médicaments prescrits | `health-new-medicine`, `health-blood-pressure-treatment` |
+| Médicaments prescrits | `health-new-medicine`, `health-blood-pressure-treatment`, `health-infection-and-antibiotic` |
 | Tabac | `physiology-smoker` |
 | Alcool | `health-alcohol-and-altitude`, `health-alcohol-elimination`, `health-eight-hours`, `health-alcohol-and-hypoxia` |
-| Drogues | aucune |
-| Caféine | aucune |
+| Drogues | `health-delayed-drug-effects` |
+| Caféine | `health-caffeine-side-effects` |
 | Automédication | `licences-over-the-counter-medicine` |
-| Attention et vigilance | `decision-fixation`, `decision-head-down` |
+| Attention et vigilance | `decision-fixation`, `decision-head-down`, `decision-quiet-cruise` |
 | Perception | `decision-expectation-bias` |
-| Mémoire | aucune |
+| Mémoire | `decision-short-term-memory` |
 | Fiabilité du comportement humain | `decision-human-factors-share`, `decision-interrupted-checklist` |
 | Erreur et environnement social | `decision-macho`, `decision-get-there-itis` |
 | Décision : phases | `decision-evaluate-the-action` |
@@ -60,11 +60,11 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Décision : mise en pratique | `decision-personal-minimums`, `decision-high-workload` |
 | Éviter et gérer les erreurs au poste de pilotage | `decision-interrupted-checklist` |
 | Conscience du risque et de la situation | `decision-situational-awareness`, `decision-head-down`, `decision-fixation` |
-| Communication verbale et non verbale | aucune |
+| Communication verbale et non verbale | `decision-non-verbal-communication`, `decision-check-understanding` |
 | Personnalité et attitudes : développement, influence du milieu | aucune |
 | Attitudes dangereuses | `decision-invulnerability`, `decision-impulsivity`, `decision-resignation`, `decision-anti-authority`, `decision-macho`, `decision-get-there-itis` |
 | Surcharge de travail | `decision-high-workload` |
-| Sous-charge de travail | aucune |
+| Sous-charge de travail | `decision-quiet-cruise` |
 | Stress et niveau d’activation | `decision-stress-and-performance`, `health-fitness-check` |
 | Fatigue : types, effets, gestion | `health-acute-fatigue`, `health-chronic-fatigue`, `health-sleep-duration`, `health-dehydration` |
 
@@ -165,7 +165,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Point du programme | Questions |
 |---|---|
 | Définitions des termes associés | `exchanges-read-back`, `phraseology-monitor` |
-| Abréviations des services de la circulation aérienne | aucune |
+| Abréviations des services de la circulation aérienne | `exchanges-tower-abbreviation` |
 | Groupes du code Q | `radionavigation-qdr-to-qdm`, `charts-vac-aerodrome-pressure` |
 | Catégories de messages et priorités | `exchanges-message-priority`, `distress-message-priority` |
 | Transmission des lettres | `phraseology-spelling-g-and-j` |
@@ -307,7 +307,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Termes de masse, de charge et de carburant | `loading-zero-fuel-mass`, `loading-basic-empty-mass`, `planning-unusable-fuel`, `planning-usable-fuel` |
 | Limites de la soute à bagages | `loading-baggage-placard`, `loading-baggage-moves-limit` |
 | Masses maximales au décollage et à l’atterrissage | `loading-fuel-for-the-mass`, `loading-above-landing-mass`, `loading-landing-mass`, `loading-total-mass`, `planning-full-tanks-too-heavy` |
-| Masses forfaitaires des passagers, des bagages et de l’équipage | aucune |
+| Masses forfaitaires des passagers, des bagages et de l’équipage | `loading-standard-or-actual-mass` |
 | Centre de gravité, moments et équilibre | `loading-centre-of-gravity`, `loading-moment` |
 | Calculs de centrage | `loading-simple-balance`, `loading-shift-a-load`, `loading-baggage-moves-limit`, `loading-fuel-burn-moves`, `loading-rebalance` |
 | Documents de masse et de centrage de l’avion | `loading-where-are-limits`, `loading-new-equipment` |
@@ -315,7 +315,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Masse à vide de base et écarts d’équipement | `loading-basic-empty-mass`, `loading-new-equipment` |
 | Méthode graphique, centrogramme et devis de masse | `loading-envelope` |
 | Conversion des unités de masse | `loading-pounds` |
-| Classes de performance | aucune |
+| Classes de performance | `performance-class-b` |
 | Pentes de montée | `performance-vx`, `performance-obstacle-after-takeoff` |
 | Effet du vent | `performance-headwind-takeoff`, `performance-tailwind-landing` |
 | Effet de l’altitude et de la température | `performance-hot-and-high`, `performance-density-altitude`, `performance-pressure-altitude`, `performance-same-indicated-speed`, `performance-service-ceiling` |
@@ -333,7 +333,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Carburant nécessaire et réserves | `planning-who-checks-fuel`, `planning-final-reserve`, `planning-day-reserve`, `planning-night-reserve`, `planning-local-flight-reserve`, `planning-fuel-required`, `planning-endurance` |
 | Carburant supplémentaire et aléas | `planning-legal-but-insufficient`, `planning-fuel-required`, `planning-diversion-fuel` |
 | AIP et NOTAM | `information-aip`, `information-temporary-runway-closure` |
-| Services et installations au sol | aucune |
+| Services et installations au sol | `planning-no-fuel-at-stopover` |
 | Aérodromes de départ, de destination et de dégagement | `planning-weather-study`, `planning-legal-but-insufficient` |
 | Routes et structure de l’espace aérien | `planning-abbreviated-flight-plan` |
 | Dossier météorologique | `planning-weather-study`, `reports-temsi-fixed-time`, `reports-winds-aloft-chart` |
@@ -396,13 +396,13 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Conduite du moteur | `engine-power-order`, `engine-detonation`, `engine-cowl-flaps`, `engine-oil-pressure-and-temperature` |
 | Moteurs à turbine | `engine-turbine-sections` |
 | Détection d’incendie | aucune |
-| Mesure de pression : capteurs | `instruments-bourdon-tube`, `instruments-manifold-pressure-engine-off` |
+| Mesure de pression : capteurs | `instruments-bourdon-tube`, `instruments-manifold-pressure-engine-off`, `instruments-remote-pressure-gauge` |
 | Mesure de température : capteurs | `engine-exhaust-gas-temperature` |
 | Jauge à essence | `airframe-fuel-gauge-trust` |
 | Débitmètre : emploi | `instruments-fuel-flow-endurance` |
 | Débitmètre : fonctionnement | aucune |
 | Transmetteur de position | aucune |
-| Couplemètre | aucune |
+| Couplemètre | `instruments-torquemeter` |
 | Tachymètre | `engine-tachometer` |
 | Pressions statique et dynamique : mesure et pannes | `instruments-pitot-feeds`, `instruments-pitot-ice`, `instruments-pitot-blocked-climb`, `instruments-static-blocked-airspeed`, `instruments-static-blocked-effect`, `instruments-alternate-static-error`, `instruments-static-blocked-descent` |
 | Température de l’air extérieur : mesure | `instruments-outside-air-thermometer` |
@@ -432,10 +432,10 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 |---|---|
 | Mouvement apparent et saisonnier du soleil | `charts-sun-and-longitude` |
 | Grand cercle, petit cercle et loxodromie | `charts-great-circle`, `charts-mercator-straight-line`, `charts-lambert-straight-line` |
-| Latitude, longitude et coordonnées | `charts-latitude`, `charts-same-meridian`, `charts-minute-of-longitude`, `charts-decimal-degrees` |
+| Latitude, longitude et coordonnées | `charts-latitude`, `charts-same-meridian`, `charts-minute-of-longitude`, `charts-decimal-degrees`, `charts-place-a-position` |
 | Temps apparent et temps moyen local | `charts-sun-and-longitude` |
 | Heure UTC et heure légale | `charts-local-to-utc`, `charts-vac-summer-hours` |
-| Ligne de changement de date | aucune |
+| Ligne de changement de date | `charts-date-line` |
 | Lever et coucher du soleil, crépuscule civil | `charts-sun-and-longitude`, `procedures-beginning-of-night` |
 | Nord vrai, magnétique et compas | `charts-three-norths` |
 | Déviation du compas | `charts-compass-card`, `charts-phone-near-compass` |
@@ -447,7 +447,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Magnétisme de l’avion | `charts-phone-near-compass`, `instruments-deviation` |
 | Projection de Mercator | `charts-mercator-straight-line` |
 | Projection de Lambert | `charts-lambert-straight-line`, `charts-measure-track` |
-| Placer une position sur la carte | aucune |
+| Placer une position sur la carte | `charts-place-a-position` |
 | Échelle | `charts-scale-500000`, `charts-distance-on-chart`, `charts-other-scale` |
 | Relief | `charts-contour-lines` |
 | Signes conventionnels | `charts-symbol-civil-paved`, `charts-symbol-civil-unpaved`, `charts-symbol-disused`, `charts-symbol-heliport`, `charts-symbol-water-aerodrome`, `charts-symbol-nuclear-plant`, `charts-symbol-vor`, `charts-symbol-ndb`, `charts-symbol-private`, `charts-symbol-compulsory-report`, `charts-symbol-on-request-report`, `charts-symbol-lit-obstacle`, `charts-symbol-cable-car`, `charts-symbol-aerobatics`, `charts-symbol-gliding`, `charts-symbol-nature-reserve`, `charts-symbol-vor-dme`, `charts-symbol-mixed`, `charts-symbol-military`, `charts-symbol-obstacle-group`, `charts-symbol-wind-turbine`, `charts-symbol-small-zone`, `charts-symbol-parachuting-number`, `charts-obstacle-altitude`, `charts-low-obstacle-missing` |
@@ -469,7 +469,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Journal de navigation | `planning-flight-log` |
 | Égarement et déroutement | `dead-reckoning-lost-first-steps`, `dead-reckoning-diversion-order`, `dead-reckoning-lost-low-fuel` |
 | Propagation radio et bandes de fréquences | `radionavigation-vhf-range` |
-| Antennes | aucune |
+| Antennes | `radionavigation-antenna-length` |
 | Radiogoniométrie au sol | `radionavigation-qdr-to-qdm` |
 | NDB et ADF : principe et lecture | `radionavigation-adf`, `radionavigation-adf-bearing`, `radionavigation-homing-in-crosswind`, `radionavigation-adf-no-flag` |
 | NDB et ADF : portée et erreurs | `radionavigation-ndb-thunderstorm`, `radionavigation-ndb-at-night` |
