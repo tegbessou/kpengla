@@ -222,10 +222,10 @@ export const aircraftKnowledgeQuestions = [
     },
     {
       id: 'airframe-door-hard-to-close',
-      statement: 'À la visite prévol, la porte de la cabine ferme mal, alors qu’elle fermait bien la veille. Que peut-elle révéler ?',
-      right: 'Une déformation de la structure autour d’elle',
-      wrong: ['Une pression trop faible dans les pneus', 'Un simple effet de l’humidité, sans danger', 'Un verrou à graisser après le vol'],
-      explanation: 'Un encadrement de porte désaligné peut trahir un choc ou un dommage de structure. Faites contrôler l’avion avant de voler.',
+      statement: 'À la visite prévol, la porte de la cabine ferme mal, alors qu’elle fermait bien la veille. Que faites-vous ?',
+      right: 'Vous faites contrôler l’avion avant de voler',
+      wrong: ['Vous partez, en claquant la porte plus fort', 'Vous graissez le verrou, puis vous partez', 'Vous partez, et signalez le défaut au retour'],
+      explanation: 'Un encadrement de porte désaligné peut trahir un choc ou un dommage de structure.',
       references: ['FAA, Airplane Flying Handbook, chap. 2'],
     },
     {
@@ -338,7 +338,7 @@ export const aircraftKnowledgeQuestions = [
       id: 'airframe-gear-on-weak-battery',
       statement: 'L’alternateur est en panne depuis longtemps et la batterie est presque vide. Que risquez-vous en sortant un train à commande électrique ?',
       right: 'Perdre d’un coup toute l’électricité',
-      wrong: ['Arrêter les magnétos du moteur', 'Bloquer les volets en position sortie', 'Recharger trop vite la batterie'],
+      wrong: ['Arrêter les magnétos du moteur', 'Bloquer la gouverne de profondeur', 'Recharger trop vite la batterie'],
       explanation: 'Les moteurs du train et des volets consomment beaucoup plus que les autres équipements. Préparez une sortie manuelle du train et un atterrissage sans volets, selon le manuel de vol.',
       references: ['FAA, Airplane Flying Handbook, chap. 18'],
     },
