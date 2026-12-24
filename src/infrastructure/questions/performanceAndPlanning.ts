@@ -50,6 +50,14 @@ export const performanceAndPlanningQuestions = [
       explanation: 'On place le point donné par la masse et le centrage, ou par la masse et le moment. Il doit tomber dans le domaine autorisé.',
       references: ['FAA, Pilot’s Handbook, chap. 10'],
     },
+    {
+      id: 'loading-basic-empty-mass',
+      statement: 'Que comprend la masse à vide de base d’un avion ?',
+      right: 'L’avion et ses équipements installés',
+      wrong: ['L’avion et le pilote', 'L’avion et le plein de carburant', 'L’avion, le pilote et les bagages'],
+      explanation: 'Elle inclut les équipements ajoutés en option. On y ajoute ensuite les occupants, les bagages et le carburant utilisable.',
+      references: ['FAA, Pilot’s Handbook, chap. 10'],
+    },
   ]),
   ...questionsOn('loading', 2, [
     {
@@ -99,6 +107,22 @@ export const performanceAndPlanningQuestions = [
       wrong: ['150 kg', '330 kg', '75 kg'],
       explanation: '1 lb vaut 0,45 kg. Confondre livres et kilos fausse aussi bien la masse que le centrage.',
       references: ['Une livre égale 0,4536 kg : méthode usuelle de calcul'],
+    },
+    {
+      id: 'loading-new-equipment',
+      statement: 'Un atelier remplace la radio et ajoute un pilote automatique. Qu’est-ce qui doit être mis à jour ?',
+      right: 'Les documents de masse et de centrage',
+      wrong: ['Rien, la masse maximale ne change pas', 'La masse maximale au décollage', 'Seulement le carnet de vol du pilote'],
+      explanation: 'Si l’effet de la modification n’est pas connu avec précision, l’avion doit être pesé de nouveau. Partez toujours de la fiche la plus récente.',
+      references: ['NCO.POL.105 a)'],
+    },
+    {
+      id: 'loading-baggage-placard',
+      statement: 'Une plaque limite la soute à 20 kg. Avec un sac de 30 kg, la masse totale et le centrage resteraient dans les limites. Pouvez-vous l’y mettre ?',
+      right: 'Non, le plancher de la soute a sa propre limite',
+      wrong: ['Oui, seuls la masse totale et le centrage comptent', 'Oui, si le sac est bien arrimé', 'Oui, si vous retirez 10 kg d’essence'],
+      explanation: 'La plaque tient compte de la résistance de la structure à cet endroit. Placez le sac ailleurs, arrimé, et refaites le calcul.',
+      references: ['FAA, Pilot’s Handbook, chap. 5'],
     },
   ]),
   ...questionsOn('loading', 3, [
@@ -192,6 +216,14 @@ export const performanceAndPlanningQuestions = [
       explanation: 'Le manuel américain le fixe à l’altitude où l’avion ne monte plus qu’à 100 ft par minute.',
       references: ['FAA, Pilot’s Handbook, chap. 11'],
     },
+    {
+      id: 'performance-mass-and-climb',
+      statement: 'Même avion, même jour, mais 100 kg de plus. Que deviennent le taux et l’angle de montée ?',
+      right: 'Les deux diminuent',
+      wrong: ['Les deux augmentent', 'Le taux diminue, l’angle augmente', 'Aucun des deux ne change'],
+      explanation: 'Plus lourd, l’avion a besoin de plus de puissance pour se tenir en palier. Il en reste moins pour monter. L’altitude, le train et les volets sortis ont le même effet.',
+      references: ['FAA, Pilot’s Handbook, chap. 11'],
+    },
   ]),
   ...questionsOn('performance', 2, [
     {
@@ -250,6 +282,14 @@ export const performanceAndPlanningQuestions = [
       explanation: 'La vitesse sol au toucher est plus élevée, et la distance suit son carré.',
       references: ['FAA, Pilot’s Handbook, chap. 11'],
     },
+    {
+      id: 'performance-height-after-distance',
+      statement: 'Vous montez à 600 ft/min avec 75 kt de vitesse sol. Quelle hauteur gagnez-vous en 5 NM ?',
+      right: '2 400 ft',
+      wrong: ['1 800 ft', '3 000 ft', '4 500 ft'],
+      explanation: 'À 75 kt, 5 NM prennent 4 minutes, et 4 × 600 = 2 400. Un vent arrière augmente la vitesse sol : vous gagnez alors moins de hauteur sur la même distance.',
+      references: ['FAA, Pilot’s Handbook, chap. 11'],
+    },
   ]),
   ...questionsOn('performance', 3, [
     {
@@ -300,6 +340,22 @@ export const performanceAndPlanningQuestions = [
       explanation: 'À 3 000 ft, l’atmosphère standard donne 15 − 6 = 9 °C. L’écart est de 15 °C, soit 1 800 ft. L’avion se comporte comme à 4 800 ft.',
       references: ['FAA, Pilot’s Handbook, chap. 11', 'Écart de 120 ft par degré : méthode usuelle de calcul'],
     },
+    {
+      id: 'performance-climb-table-difference',
+      statement: 'Le tableau de montée part du niveau de la mer. Il donne 2 min, 1 L et 3 NM pour 2 000 ft, puis 9 min, 5 L et 13 NM pour 7 000 ft. Vous montez de 2 000 à 7 000 ft. Que comptez-vous ?',
+      right: '7 min, 4 L et 10 NM',
+      wrong: ['9 min, 5 L et 13 NM', '11 min, 6 L et 16 NM', '2 min, 1 L et 3 NM'],
+      explanation: 'On soustrait les valeurs de l’altitude de départ de celles de l’altitude d’arrivée. Appliquez ensuite les corrections de température du tableau.',
+      references: ['FAA, Pilot’s Handbook, chap. 11'],
+    },
+    {
+      id: 'performance-cruise-power-choice',
+      statement: 'Sans vent, le tableau de croisière donne 120 kt et 36 L/h à 75 % de puissance, ou 105 kt et 26 L/h à 55 %. Quel réglage mène le plus loin avec la même essence ?',
+      right: '55 %, soit environ 4 NM par litre',
+      wrong: ['75 %, soit environ 4 NM par litre', '75 %, car l’avion vole plus vite', 'Les deux mènent à la même distance'],
+      explanation: 'On divise la vitesse par la consommation : 105 ÷ 26 = 4,0 contre 120 ÷ 36 = 3,3. Le vol dure plus longtemps, mais chaque litre porte plus loin.',
+      references: ['FAA, Pilot’s Handbook, chap. 11'],
+    },
   ]),
   ...questionsOn('planning', 1, [
     {
@@ -341,6 +397,14 @@ export const performanceAndPlanningQuestions = [
       wrong: ['5 minutes de vol', '10 minutes de vol', '20 minutes de vol'],
       explanation: 'Elle se compte à la vitesse d’attente, à 1 500 ft au-dessus de la destination. Rien n’interdit de garder davantage.',
       references: ['AMC1 NCO.OP.125(b), texte de l’autorité britannique', 'NCO.OP.125'],
+    },
+    {
+      id: 'planning-flight-plan-endurance',
+      statement: 'Votre vol durera 1 h 30 et vous avez du carburant pour 4 h 30. Qu’inscrivez-vous à la rubrique « autonomie » du plan de vol ?',
+      right: '0430',
+      wrong: ['0130', '0300', '0270'],
+      explanation: 'On inscrit quatre chiffres, heures puis minutes. Cette valeur aide les secours à savoir jusqu’à quand vous pouvez être en vol.',
+      references: ['SERA, appendice 6, case 19'],
     },
   ]),
   ...questionsOn('planning', 2, [
@@ -400,6 +464,22 @@ export const performanceAndPlanningQuestions = [
       explanation: 'Un retard qui se répète aux premiers repères annonce une arrivée plus tardive, donc plus d’essence brûlée.',
       references: ['NCO.OP.185', 'FAA, Pilot’s Handbook, chap. 16'],
     },
+    {
+      id: 'planning-people-on-board-unknown',
+      statement: 'En déposant votre plan de vol, vous ne savez pas encore combien de passagers viendront. Que met-on pour le nombre de personnes à bord ?',
+      right: '« TBN »',
+      wrong: ['« 0 »', 'Le nombre de sièges', 'Rien, la case reste vide'],
+      explanation: 'TBN veut dire « à notifier » : vous donnerez le nombre plus tard. Il compte tous les occupants, pilote compris.',
+      references: ['SERA, appendice 6, case 19'],
+    },
+    {
+      id: 'planning-abbreviated-flight-plan',
+      statement: 'En vol, vous transmettez par radio un plan de vol abrégé pour traverser un espace contrôlé. Que contient-il au minimum ?',
+      right: 'Indicatif, type d’avion, points d’entrée et de sortie, niveau',
+      wrong: ['Indicatif, autonomie, équipement de survie, couleur de l’avion', 'Nom du pilote, numéro de licence, aérodrome de départ, niveau', 'Indicatif, masse au décollage, vitesse, nombre de passagers'],
+      explanation: 'Préparez ces éléments avant d’appeler. L’organisme peut vous en demander d’autres.',
+      references: ['GM1 SERA.4005 a)'],
+    },
   ]),
   ...questionsOn('planning', 3, [
     {
@@ -449,6 +529,14 @@ export const performanceAndPlanningQuestions = [
       wrong: ['40 min', '42 min', '60 min'],
       explanation: 'Le retard est de 10 %, et non de 2 minutes fixes : 40 × 1,1 = 44 min. L’essence suit la même proportion.',
       references: ['NCO.OP.185', 'Temps égal à distance sur vitesse : méthode usuelle de calcul'],
+    },
+    {
+      id: 'planning-no-life-jackets-box',
+      statement: 'La rubrique « gilets » du plan de vol contient des lettres déjà imprimées. Vous n’avez aucun gilet à bord. Que faites-vous ?',
+      right: 'Vous barrez toutes les lettres',
+      wrong: ['Vous entourez toutes les lettres', 'Vous laissez la rubrique telle quelle', 'Vous écrivez le nombre de passagers'],
+      explanation: 'On barre ce que l’on n’a pas. Une lettre laissée intacte annonce aux secours un équipement présent.',
+      references: ['SERA, appendice 6, case 19'],
     },
   ]),
 ]

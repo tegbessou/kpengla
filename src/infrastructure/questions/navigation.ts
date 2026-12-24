@@ -354,6 +354,14 @@ export const navigationQuestions = [
       explanation: '1 m/s vaut presque 2 kt. Les 36 correspondent aux km/h.',
       references: ['Conversion des vitesses : méthode usuelle de navigation'],
     },
+    {
+      id: 'dead-reckoning-find-the-wind',
+      statement: 'Vous tenez le cap vrai 360° à 100 kt de vitesse propre. Votre GPS indique une route vraie de 360° et 80 kt de vitesse sol. Quel est le vent ?',
+      right: 'Du 360° pour 20 kt',
+      wrong: ['Du 180° pour 20 kt', 'Du 360° pour 80 kt', 'Du 090° pour 20 kt'],
+      explanation: 'Cap et route sont égaux : il n’y a pas de dérive, donc pas de vent de travers. L’écart entre vitesse propre et vitesse sol donne le vent de face.',
+      references: ['FAA, Pilot’s Handbook, chap. 16'],
+    },
   ]),
   ...questionsOn('dead-reckoning', 3, [
     {
@@ -494,6 +502,14 @@ export const navigationQuestions = [
       explanation: 'Elle est toujours rapportée à 1013 hPa. Changer le calage de votre altimètre ne change donc pas ce que transmet le transpondeur.',
       references: ['SERA.13010'],
     },
+    {
+      id: 'radionavigation-primary-radar',
+      statement: 'Votre avion n’a pas de transpondeur. Quel type de radar peut encore le détecter ?',
+      right: 'Le radar primaire, grâce à l’écho',
+      wrong: ['Le radar secondaire, grâce à l’écho', 'Le radar secondaire, grâce au VOR', 'Aucun, un transpondeur est indispensable'],
+      explanation: 'Le radar secondaire interroge les transpondeurs et ne voit que ceux qui répondent. Il reçoit ainsi un code et souvent l’altitude.',
+      references: ['FAA, Pilot’s Handbook, chap. 14', 'FAA, AIM, chap. 4-5'],
+    },
   ]),
   ...questionsOn('radionavigation', 2, [
     {
@@ -576,6 +592,22 @@ export const navigationQuestions = [
       explanation: 'À 60 NM, 1° vaut 1 NM. Ici 3 × 40 / 60 = 2 NM. L’erreur grandit avec la distance.',
       references: ['Règle du un pour soixante : méthode usuelle de navigation'],
     },
+    {
+      id: 'radionavigation-gps-antenna-masked',
+      statement: 'Votre GPS portable est posé au fond de la cabine. Il perd sa position dans certains virages. Quelle est la cause la plus probable ?',
+      right: 'La cellule lui cache des satellites',
+      wrong: ['La vitesse de l’avion est trop élevée', 'Le compas perturbe le récepteur', 'La base de données est périmée'],
+      explanation: 'L’antenne a besoin d’une vue dégagée du ciel. Placez-la où elle voit bien dehors, sans gêner les commandes, le compas ou votre vue.',
+      references: ['FAA, Pilot’s Handbook, chap. 16'],
+    },
+    {
+      id: 'radionavigation-ndb-at-night',
+      statement: 'Vous utilisez une balise NDB de nuit. À quoi faut-il s’attendre ?',
+      right: 'À des interférences de stations lointaines',
+      wrong: ['À une indication plus précise que de jour', 'À l’arrêt de la balise au coucher du soleil', 'À une portée limitée à la vue directe'],
+      explanation: 'L’aiguille peut osciller ou donner une fausse direction. Écoutez l’indicatif en continu : s’il est brouillé, ne vous fiez pas à l’aiguille.',
+      references: ['FAA, AIM, chap. 1-1'],
+    },
   ]),
   ...questionsOn('radionavigation', 3, [
     {
@@ -641,6 +673,14 @@ export const navigationQuestions = [
       wrong: ['Aucun avion n’est proche de vous', 'Le contrôleur assure votre séparation', 'Vous pouvez cesser de regarder dehors'],
       explanation: 'Le relief, la distance ou l’absence de transpondeur cachent des avions au radar. La surveillance du ciel reste votre travail.',
       references: ['FAA, AIM, chap. 4-5', 'SERA.3201', 'SERA, appendice 4'],
+    },
+    {
+      id: 'radionavigation-gps-jumps',
+      statement: 'En croisière, la position GPS saute soudain de 15 NM, sans alerte. Le sol visible ne correspond pas à l’écran. Que faites-vous ?',
+      right: 'Vous naviguez par un autre moyen et prévenez le contrôle',
+      wrong: ['Vous suivez le GPS, puisqu’il ne signale aucune alerte', 'Vous virez pour rejoindre la route affichée', 'Vous attendez en cercle que la position revienne'],
+      explanation: 'Le signal GPS peut être brouillé ou falsifié, et le récepteur ne le détecte pas toujours. La carte, la montre et le cap restent votre secours.',
+      references: ['FAA, AIM, chap. 1-1', 'FAA, Pilot’s Handbook, chap. 16'],
     },
   ]),
 ]
