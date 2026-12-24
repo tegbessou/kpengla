@@ -360,10 +360,10 @@ export const principlesOfFlightQuestions = [
     },
     {
       id: 'mechanics-forty-five-degree-turn',
-      statement: 'En virage en palier à 45°, le facteur de charge est de 1,4. L’avion décroche à 60 kt ailes horizontales. À quelle vitesse décroche-t-il dans ce virage ?',
-      right: '71 kt',
-      wrong: ['60 kt', '84 kt', '120 kt'],
-      explanation: 'On multiplie par la racine du facteur de charge : √1,4 ≈ 1,18, et 60 × 1,18 = 71 kt.',
+      statement: 'En virage en palier à 45°, le facteur de charge est de 1,4. L’avion décroche à 55 kt ailes horizontales. À quelle vitesse décroche-t-il dans ce virage ?',
+      right: '65 kt',
+      wrong: ['55 kt', '77 kt', '110 kt'],
+      explanation: 'On multiplie par la racine du facteur de charge : √1,4 ≈ 1,18, et 55 × 1,18 = 65 kt.',
       references: ['FAA, Pilot’s Handbook, chap. 5'],
     },
     {

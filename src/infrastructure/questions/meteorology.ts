@@ -544,7 +544,7 @@ export const meteorologyQuestions = [
       right: 'De nouvelles conditions remplacent les précédentes',
       wrong: ['Des conditions passagères durent moins d’une heure', 'La validité du TAF se termine', 'Une observation confirme la prévision'],
       explanation: 'FM veut dire « à partir de ». Tout ce qui précède ne compte plus : ici, vent du 320° à 15 kt (KT), visibilité de 4 000 m et averses de pluie (SHRA).',
-      references: ['Météo-France, Guide aviation 2024, p. 21'],
+      references: ['Météo-France, Guide aviation 2024, p. 21', 'FAA, Aviation Weather Handbook, chap. 27'],
     },
     {
       id: 'reports-probability-group',
