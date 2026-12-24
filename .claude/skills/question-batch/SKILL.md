@@ -15,7 +15,7 @@ L'utilisateur apprend ces réponses par cœur pour l'examen théorique PPL(A) fr
 
 ## 1. Choisir les sujets
 
-Partir des erreurs que l'utilisateur rapporte. Sans indication de sa part, confronter `.sources/programme.txt` aux questions existantes et prendre les manques. Pour le droit aérien, `docs/couverture-droit-aerien.md` donne la couverture point par point.
+Partir des erreurs que l'utilisateur rapporte. Sans indication de sa part, confronter `.sources/programme.txt` aux questions existantes et prendre les manques. `docs/couverture-droit-aerien.md` et `docs/couverture-autres-matieres.md` donnent la couverture point par point.
 
 Un lot compte 15 à 25 questions et couvre une ou deux matières. Au-delà, la relecture perd en finesse.
 
@@ -47,7 +47,7 @@ Trois fichiers accompagnent parfois le lot :
 
 - `src/infrastructure/officialDocuments.ts` relie une référence à son lien. Un nouveau document y entre, avec un cas dans `tests/infrastructure/questionBank.test.ts`.
 - `src/infrastructure/glossary.ts` définit les sigles. Un sigle dont la définition donnerait la réponse va dans `EXPLAINED_AFTER_ANSWERING`, dans le même test, et figure dans l'explication.
-- `docs/couverture-droit-aerien.md` cite chaque question de droit aérien.
+- `docs/couverture-droit-aerien.md` cite chaque question de droit aérien, `docs/couverture-autres-matieres.md` chacune des autres.
 
 `npm run quality` doit passer avant la relecture.
 

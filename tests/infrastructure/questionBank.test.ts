@@ -1,3 +1,4 @@
+import otherSubjectsCoverage from '../../docs/couverture-autres-matieres.md?raw'
 import coverage from '../../docs/couverture-droit-aerien.md?raw'
 import { describe, expect, it } from 'vitest'
 import type { ChartSymbol } from '../../src/domain/chartSymbol'
@@ -99,6 +100,16 @@ describe('Question bank', () => {
         .map((question) => question.id)
         .sort(),
     )
+  })
+
+  it('places every question of the other subjects in their coverage table', () => {
+    const covered = new Set([...otherSubjectsCoverage.matchAll(/`([a-z0-9-]+)`/g)].map((match) => match[1]))
+    const airLaw = new Set(questionsOf(questionBank, 'air-law').map((question) => question.id))
+    const missing = questionBank.map((question) => question.id).filter((id) => !airLaw.has(id) && !covered.has(id))
+    const known = new Set(questionBank.map((question) => question.id))
+    const unknown = [...covered].filter((id) => id !== undefined && !known.has(id))
+
+    expect({ missing, unknown }).toEqual({ missing: [], unknown: [] })
   })
 
   it('gives each question its own id', () => {
