@@ -80,22 +80,24 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Température près du sol, variations diurnes et saisonnières | `atmosphere-night-inversion-cause`, `clouds-radiation-fog` |
 | Pression et isobares | `wind-close-isobars` |
 | Variation de la pression avec la hauteur | `atmosphere-pressure-altitude` |
-| Réduction de la pression au niveau de la mer | aucune |
+| Réduction de la pression au niveau de la mer | `atmosphere-sea-level-reduction` |
 | Centres de pression au sol et en altitude | aucune |
 | Masse volumique : lien avec la pression et la température | `atmosphere-density-altitude-hot` |
 | Atmosphère standard | `atmosphere-isa-sea-level`, `atmosphere-isa-lapse-rate`, `atmosphere-isa-at-6000`, `atmosphere-isa-deviation` |
-| Altimétrie : définitions, calages et calculs | `atmosphere-high-to-low`, `atmosphere-pressure-altitude`, `atmosphere-cold-air-true-altitude`, `procedures-altimeter-on-qnh`, `procedures-setting-above-transition` |
+| Altimétrie : définitions, calages et calculs | `atmosphere-high-to-low`, `atmosphere-pressure-altitude`, `atmosphere-cold-air-true-altitude`, `procedures-altimeter-on-qnh`, `procedures-setting-above-transition`, `atmosphere-mountain-altimeter-error` |
 | Altimétrie : effet d’un écoulement accéléré par le relief | aucune |
 | Vent : définition et mesure | `reports-metar-wind`, `reports-automatic-parameters` |
-| Causes du vent : gradient de pression, Coriolis, vent du gradient | `wind-cause`, `wind-coriolis`, `wind-back-to-the-wind`, `wind-close-isobars`, `wind-around-a-low` |
+| Causes du vent : gradient de pression, Coriolis, vent du gradient | `wind-cause`, `wind-coriolis`, `wind-back-to-the-wind`, `wind-close-isobars`, `wind-around-a-low`, `wind-flat-pressure-field` |
 | Vent dans la couche de frottement | `wind-friction-layer`, `wind-climbing-wind-shift` |
-| Convergence et divergence | aucune |
-| Circulation générale autour du globe | aucune |
+| Convergence | `wind-low-level-convergence` |
+| Divergence | aucune |
+| Circulation générale autour du globe | `wind-high-pressure-belt` |
 | Vents locaux de pente, de vallée et de côte | `wind-sea-breeze`, `wind-valley-breeze`, `wind-land-breeze`, `wind-mountain-breeze-cause` |
 | Effet Venturi du relief | `hazards-wind-through-a-pass` |
 | Ondes de relief | `wind-lenticular` |
 | Turbulence : types, formation, emplacement | `hazards-mechanical-turbulence`, `hazards-smooth-air-above-cumulus`, `hazards-lee-side-rotor`, `fronts-behind-cold-front` |
-| Vapeur d’eau et rapport de mélange | aucune |
+| Vapeur d’eau | `atmosphere-warm-air-holds-more-vapour` |
+| Rapport de mélange | aucune |
 | Point de rosée et humidité relative | `clouds-dew-point`, `atmosphere-relative-humidity-cooling`, `clouds-base-height` |
 | Changements d’état et chaleur latente | `atmosphere-condensation-heat` |
 | Transformations adiabatiques et stabilité | `atmosphere-conditional-instability`, `atmosphere-absolute-instability`, `wind-foehn` |
@@ -105,10 +107,10 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Brouillard, brume, brume sèche : généralités | `clouds-fog-visibility`, `reports-haze`, `clouds-fog-dissipation` |
 | Brouillard de rayonnement | `clouds-radiation-fog`, `clouds-evening-spread`, `clouds-valley-fog`, `clouds-fog-dissipation` |
 | Brouillard d’advection | `clouds-advection-fog` |
-| Brouillard d’évaporation | aucune |
+| Brouillard d’évaporation | `clouds-steam-fog` |
 | Brouillard frontal | `clouds-frontal-fog` |
 | Brouillard de pente | `clouds-upslope-fog` |
-| Formation des précipitations | aucune |
+| Formation des précipitations | `clouds-droplets-merge`, `clouds-ice-crystals-grow` |
 | Types de précipitations et nuages associés | `clouds-drizzle`, `clouds-showers`, `clouds-nimbostratus`, `hazards-freezing-rain` |
 | Masses d’air : classification et régions sources | `atmosphere-tropical-maritime` |
 | Masses d’air : modifications | `atmosphere-maritime-air-mass` |
@@ -121,31 +123,32 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Déplacement des fronts et cycle de vie d’une perturbation | `fronts-front-speed` |
 | Évolution des éléments au passage d’une perturbation | `fronts-cold-front-passage`, `fronts-warm-front-passage` |
 | Anticyclones, dorsales et subsidence | `fronts-high-pressure`, `fronts-winter-high` |
-| Dépressions thermiques, orographiques et polaires | aucune |
+| Dépressions thermiques | `fronts-continental-summer-low` |
+| Dépressions orographiques et polaires | aucune |
 | Thalwegs | `fronts-trough` |
-| Zones climatiques et circulation saisonnière | aucune |
-| Situation d’ouest | aucune |
+| Zones climatiques et circulation saisonnière | `wind-high-pressure-belt`, `fronts-continental-summer-low` |
+| Situation d’ouest | `wind-zonal-flow` |
 | Situation anticyclonique | `fronts-winter-high`, `fronts-high-pressure` |
-| Marais barométrique | aucune |
+| Marais barométrique | `wind-flat-pressure-field`, `fronts-pressure-col` |
 | Vents locaux et temps associé (foehn) | `wind-foehn` |
 | Givrage : conditions | `hazards-icing-conditions`, `hazards-freezing-rain`, `hazards-carburettor-ice-in-summer` |
 | Givrage : types | `hazards-clear-ice`, `hazards-clear-ice-danger`, `hazards-frost-on-wing` |
 | Givrage : dangers et évitement | `hazards-leaving-icing`, `hazards-clear-ice-danger`, `hazards-frost-on-wing` |
 | Turbulence : effets et évitement | `hazards-speed-in-severe-turbulence`, `hazards-smooth-air-above-cumulus`, `hazards-lee-side-rotor` |
-| Cisaillement de vent | `shear-definition`, `hazards-gust-front`, `hazards-microburst` |
+| Cisaillement de vent | `shear-definition`, `hazards-gust-front`, `hazards-microburst`, `hazards-shear-at-inversion` |
 | Orages : conditions et types | `hazards-thunderstorm-ingredients`, `fronts-unstable-warm-front` |
 | Orages : structure, cycle de vie, lignes de grains | `hazards-mature-stage`, `hazards-squall-line`, `hazards-under-the-anvil`, `hazards-hail-aloft` |
 | Électricité atmosphérique et foudre | `hazards-lightning-and-compass` |
 | Rafales descendantes | `hazards-microburst`, `hazards-gust-front` |
 | Évitement des orages | `hazards-thunderstorm-avoidance`, `hazards-under-the-anvil`, `hazards-gust-front`, `hazards-hail-aloft` |
-| Inversions : effet sur les performances de l’avion | aucune |
+| Inversions : effet sur les performances de l’avion | `atmosphere-climb-through-inversion`, `hazards-shear-at-inversion` |
 | Montagne : influence du relief sur nuages, précipitations et fronts | `wind-foehn`, `clouds-upslope-fog` |
 | Montagne : ondes, cisaillement, turbulence, givrage | `hazards-lee-side-rotor`, `wind-lenticular`, `hazards-wind-through-a-pass` |
 | Montagne : inversions de vallée | `clouds-valley-fog` |
 | Visibilité réduite par les précipitations | `clouds-heavy-snow-visibility`, `clouds-drizzle` |
 | Visibilité réduite par d’autres phénomènes | `reports-haze`, `clouds-fog-visibility` |
 | Observations au sol | `reports-automatic-parameters`, `reports-automatic-metar-and-storms` |
-| Radiosondages | aucune |
+| Radiosondages | `reports-radiosonde` |
 | Observations par satellite | `reports-satellite-infrared` |
 | Radar météorologique | `reports-radar-no-echo` |
 | Observations et comptes rendus d’aéronefs | `reports-aircraft-observation` |
@@ -155,7 +158,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Messages METAR et TAF | `reports-metar-or-taf`, `reports-metar-wind`, `reports-metar-9999`, `reports-metar-negative-temperature`, `reports-metar-qnh`, `reports-metar-variable-wind`, `reports-nosig`, `reports-bkn030`, `reports-taf-validity`, `reports-tempo`, `reports-becmg`, `reports-runway-visual-range`, `reports-from-group`, `reports-probability-group`, `reports-haze`, `reports-wind-reference`, `reports-cavok-cumulonimbus`, `reports-automatic-metar-and-storms` |
 | Diffusions radio météorologiques | `reports-automatic-parameters`, `information-atis-first-contact` |
 | Avertissements météorologiques | `reports-sigmet`, `reports-airmet-in-france` |
-| Système mondial de prévision et centres météorologiques | aucune |
+| Système mondial de prévision et centres météorologiques | `reports-world-forecast-system` |
 
 ## Communications
 
