@@ -84,8 +84,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Centres de pression au sol et en altitude | aucune |
 | Masse volumique : lien avec la pression et la température | `atmosphere-density-altitude-hot` |
 | Atmosphère standard | `atmosphere-isa-sea-level`, `atmosphere-isa-lapse-rate`, `atmosphere-isa-at-6000`, `atmosphere-isa-deviation` |
-| Altimétrie : définitions, calages et calculs | `atmosphere-high-to-low`, `atmosphere-pressure-altitude`, `atmosphere-cold-air-true-altitude`, `procedures-altimeter-on-qnh`, `procedures-setting-above-transition` |
-| Altimétrie : erreurs au-dessus du relief | `atmosphere-mountain-altimeter-error` |
+| Altimétrie : définitions, calages et calculs | `atmosphere-high-to-low`, `atmosphere-pressure-altitude`, `atmosphere-cold-air-true-altitude`, `procedures-altimeter-on-qnh`, `procedures-setting-above-transition`, `atmosphere-mountain-altimeter-error` |
 | Altimétrie : effet d’un écoulement accéléré par le relief | aucune |
 | Vent : définition et mesure | `reports-metar-wind`, `reports-automatic-parameters` |
 | Causes du vent : gradient de pression, Coriolis, vent du gradient | `wind-cause`, `wind-coriolis`, `wind-back-to-the-wind`, `wind-close-isobars`, `wind-around-a-low`, `wind-flat-pressure-field` |
