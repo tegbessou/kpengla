@@ -76,7 +76,7 @@ const DOCUMENTS: readonly { readonly citedAs: RegExp; readonly url: string }[] =
   },
   { citedAs: /^SIA, AIC A 06\/25/, url: 'https://www.sia.aviation-civile.gouv.fr/documents/download/f/d/14940319' },
   {
-    citedAs: /^OACI, annexe 3$/,
+    citedAs: /^OACI, annexe 3\b/,
     url: 'https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf',
   },
   {

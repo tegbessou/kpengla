@@ -85,7 +85,8 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Masse volumique : lien avec la pression et la température | `atmosphere-density-altitude-hot` |
 | Atmosphère standard | `atmosphere-isa-sea-level`, `atmosphere-isa-lapse-rate`, `atmosphere-isa-at-6000`, `atmosphere-isa-deviation` |
 | Altimétrie : définitions, calages et calculs | `atmosphere-high-to-low`, `atmosphere-pressure-altitude`, `atmosphere-cold-air-true-altitude`, `procedures-altimeter-on-qnh`, `procedures-setting-above-transition` |
-| Altimétrie : effet d’un écoulement accéléré par le relief | `atmosphere-mountain-altimeter-error` |
+| Altimétrie : erreurs au-dessus du relief | `atmosphere-mountain-altimeter-error` |
+| Altimétrie : effet d’un écoulement accéléré par le relief | aucune |
 | Vent : définition et mesure | `reports-metar-wind`, `reports-automatic-parameters` |
 | Causes du vent : gradient de pression, Coriolis, vent du gradient | `wind-cause`, `wind-coriolis`, `wind-back-to-the-wind`, `wind-close-isobars`, `wind-around-a-low`, `wind-flat-pressure-field` |
 | Vent dans la couche de frottement | `wind-friction-layer`, `wind-climbing-wind-shift` |
@@ -158,7 +159,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Messages METAR et TAF | `reports-metar-or-taf`, `reports-metar-wind`, `reports-metar-9999`, `reports-metar-negative-temperature`, `reports-metar-qnh`, `reports-metar-variable-wind`, `reports-nosig`, `reports-bkn030`, `reports-taf-validity`, `reports-tempo`, `reports-becmg`, `reports-runway-visual-range`, `reports-from-group`, `reports-probability-group`, `reports-haze`, `reports-wind-reference`, `reports-cavok-cumulonimbus`, `reports-automatic-metar-and-storms` |
 | Diffusions radio météorologiques | `reports-automatic-parameters`, `information-atis-first-contact` |
 | Avertissements météorologiques | `reports-sigmet`, `reports-airmet-in-france` |
-| Système mondial de prévision et centres météorologiques | `reports-world-forecast-centre` |
+| Système mondial de prévision et centres météorologiques | `reports-world-forecast-system` |
 
 ## Communications
 
