@@ -70,6 +70,10 @@ const DOCUMENTS: readonly { readonly citedAs: RegExp; readonly url: string }[] =
     citedAs: /^SIA, Recueil de critères cartographiques/,
     url: 'https://www.sia.aviation-civile.gouv.fr/media/reglementation/file/r/e/recueil_de_crit_res_cartographiques_v.2.2.pdf',
   },
+  {
+    citedAs: /^SIA, AIC A 04\/19/,
+    url: 'https://sia.aviation-civile.gouv.fr/pub/media/store/documents/file/l/f/lf_circ_2019_a_004_fr.pdf',
+  },
   { citedAs: /^SIA, AIC A 06\/25/, url: 'https://www.sia.aviation-civile.gouv.fr/documents/download/f/d/14940319' },
   {
     citedAs: /^OACI, annexe 4/,

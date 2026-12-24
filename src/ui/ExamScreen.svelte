@@ -1,5 +1,6 @@
 <script lang="ts">
   import { EXAM_FORMATS, remainingSeconds, type Exam } from '../domain/exam'
+  import ChartSymbol from './ChartSymbol.svelte'
   import { SUBJECT_LABELS } from './labels'
 
   interface Props {
@@ -62,7 +63,10 @@
     </div>
   {:else}
     <p class="position">Question {position + 1} sur {exam.questions.length}</p>
-    <h2 bind:this={heading} tabindex="-1">{question.statement}</h2>
+    <h2 bind:this={heading} tabindex="-1">
+      {#if question.symbol}<ChartSymbol symbol={question.symbol} />{/if}
+      {question.statement}
+    </h2>
 
     {#key position}
       <fieldset>

@@ -18,6 +18,7 @@ class NewQuestion:
     wrong: tuple[str, str, str]
     explanation: str
     references: tuple[str, ...]
+    symbol: str = ""
 
     def reject_defects(self) -> None:
         if not self.id.startswith(f"{self.theme}-"):
@@ -33,9 +34,11 @@ class NewQuestion:
         return len(self.right) > max(len(answer) for answer in self.wrong)
 
     def as_typescript(self) -> str:
+        symbol = f"      symbol: '{self.symbol}',\n" if self.symbol else ""
         return (
             "    {\n"
             f"      id: '{self.id}',\n"
+            f"{symbol}"
             f"      statement: '{self.statement}',\n"
             f"      right: '{self.right}',\n"
             f"      wrong: [{_quoted(self.wrong)}],\n"

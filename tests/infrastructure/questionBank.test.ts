@@ -1,11 +1,13 @@
 import coverage from '../../docs/couverture-droit-aerien.md?raw'
 import { describe, expect, it } from 'vitest'
+import type { ChartSymbol } from '../../src/domain/chartSymbol'
 import { annotate } from '../../src/domain/glossary'
 import { isSubjectOpen } from '../../src/domain/examBriefing'
 import { questionsOf, THEMES_OF, type Level, type Question, type Subject } from '../../src/domain/question'
 import { glossary } from '../../src/infrastructure/glossary'
 import { officialDocumentFor } from '../../src/infrastructure/officialDocuments'
 import { questionBank } from '../../src/infrastructure/questionBank'
+import { CHART_SYMBOLS } from '../../src/ui/chartSymbols'
 
 const LEVELS: Level[] = [1, 2, 3]
 const OPEN_SUBJECTS: Subject[] = [
@@ -64,6 +66,7 @@ describe('Question bank', () => {
     ['AMC1 SERA.6001', 'sera_complet'],
     ['FAA, Airplane Flying Handbook, chap. 5', 'afh_ch5'],
     ['SIA, Recueil de critères cartographiques, chap. 17', 'recueil_de_crit'],
+    ['SIA, AIC A 04/19, annexe', 'lf_circ_2019_a_004'],
     ['SIA, AIC A 06/25', '14940319'],
     ['OACI, annexe 4, § 17.8.2', 'icao_annex_4'],
     ['OACI, annexe 12, § 5.6.2', 'Annex-12'],
@@ -79,6 +82,13 @@ describe('Question bank', () => {
     ['FAA, AIM, chap. 8-1', 'chap8_section_1'],
   ])('links %s to the right document', (reference, document) => {
     expect(officialDocumentFor(reference)).toContain(document)
+  })
+
+  it('asks about every chart symbol', () => {
+    const shown = new Set(questionBank.map((question) => question.symbol))
+    const neverShown = Object.keys(CHART_SYMBOLS).filter((symbol) => !shown.has(symbol as ChartSymbol))
+
+    expect(neverShown).toEqual([])
   })
 
   it('places every air law question in the coverage table', () => {
