@@ -429,7 +429,7 @@ export const navigationQuestions = [
       statement: 'Dans les signes de l’OACI, une seule altitude est écrite à côté de ce symbole. À quoi correspond-elle ?',
       right: 'Au sommet le plus élevé du groupe',
       wrong: ['Au sommet le moins élevé du groupe', 'À la moyenne des sommets du groupe', 'Au sol, au pied du groupe'],
-      explanation: 'Les deux chevrons entrecroisés désignent un groupe d’obstacles. L’altitude indiquée est celle du plus élevé.',
+      explanation: 'Ces deux chevrons entrecroisés sont le signe de l’OACI pour un groupe d’obstacles. Sur les cartes VAC françaises, l’altitude indiquée est celle du plus élevé.',
       references: ['OACI, annexe 4, appendice 2', 'SIA, Recueil de critères cartographiques, chap. 17'],
     },
     {
@@ -554,7 +554,7 @@ export const navigationQuestions = [
       statement: 'À quoi sert le nombre 391 placé près de ce symbole ?',
       right: 'À identifier l’activité pour en lire les détails publiés',
       wrong: ['À indiquer la hauteur maximale de largage, en mètres', 'À indiquer la fréquence radio à contacter, en MHz', 'À indiquer la distance à l’aérodrome, en milles marins'],
-      explanation: 'Des parachutistes peuvent tomber à cet endroit. L’AIP donne les limites et les horaires de l’activité à partir de ce numéro, dans la partie ENR 5.5.',
+      explanation: 'Des parachutistes peuvent tomber à cet endroit. Ce numéro identifie l’activité, publiée dans la partie ENR 5.5 de l’AIP.',
       references: ['SIA, Recueil de critères cartographiques, chap. 17 et annexe 3'],
     },
   ]),
