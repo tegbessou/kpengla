@@ -188,6 +188,30 @@ export const aircraftKnowledgeQuestions = [
       explanation: 'Une coupure, une hernie ou un flanc fendu conduisent à la même décision. Si possible, déplacez un peu l’avion pour voir toute la circonférence.',
       references: ['FAA, Airplane Flying Handbook, chap. 2'],
     },
+    {
+      id: 'airframe-battery-cells-in-series',
+      statement: 'Un élément de batterie au plomb fournit environ 2 V. Comment obtient-on une batterie de 12 V ?',
+      right: 'Avec six éléments en série',
+      wrong: ['Avec six éléments en parallèle', 'Avec douze éléments en parallèle', 'Avec deux éléments en série'],
+      explanation: 'En série, les tensions s’ajoutent : 6 × 2 = 12 V. En parallèle, la tension reste de 2 V.',
+      references: ['FAA, Airframe Handbook, chap. 9'],
+    },
+    {
+      id: 'airframe-discharged-battery-in-the-cold',
+      statement: 'Par grand froid, votre avion reste dehors avec une batterie au plomb déchargée. Que risque la batterie ?',
+      right: 'De geler et de s’abîmer',
+      wrong: ['Rien, seule une batterie chargée peut geler', 'De prendre feu par emballement thermique', 'De se recharger seule, puis de déborder'],
+      explanation: 'Une batterie au plomb chargée résiste bien mieux au gel. Rechargez-la, ou mettez-la à l’abri.',
+      references: ['FAA, Airframe Handbook, chap. 9'],
+    },
+    {
+      id: 'airframe-battery-charger-choice',
+      statement: 'Vous voulez recharger la batterie de l’avion avec un chargeur d’atelier. Que faut-il d’abord vérifier ?',
+      right: 'Que le chargeur convient à ce type de batterie',
+      wrong: ['Que la batterie est complètement déchargée', 'Que le chargeur donne le plus fort courant possible', 'Que la batterie est encore chaude du dernier vol'],
+      explanation: 'Une batterie au plomb et une batterie au cadmium-nickel ne se chargent pas de la même façon. Une charge inadaptée peut provoquer un emballement thermique.',
+      references: ['FAA, Airframe Handbook, chap. 9'],
+    },
   ]),
   ...questionsOn('airframe', 3, [
     {
@@ -534,6 +558,14 @@ export const aircraftKnowledgeQuestions = [
       explanation: 'La disposition rappelle celle des instruments classiques. L’assiette est au centre et le cap en dessous. Repérez-vous au sol avant le premier vol.',
       references: ['FAA, Pilot’s Handbook, chap. 8'],
     },
+    {
+      id: 'instruments-radio-altimeter',
+      statement: 'Que mesure un radioaltimètre ?',
+      right: 'La hauteur au-dessus du sol survolé',
+      wrong: ['L’altitude au-dessus du niveau de la mer', 'L’altitude-pression de l’avion', 'La distance à la station radio'],
+      explanation: 'Il envoie un signal vers le sol et mesure son retour. Il ne dépend pas du calage altimétrique.',
+      references: ['FAA, Instrument Flying Handbook, chap. 5'],
+    },
   ]),
   ...questionsOn('instruments', 2, [
     {
@@ -583,6 +615,22 @@ export const aircraftKnowledgeQuestions = [
       wrong: ['Piquer pour reprendre de la vitesse', 'Réduire les gaz et sortir les volets', 'Ouvrir la statique de secours et cabrer'],
       explanation: 'L’entrée du Pitot est sans doute bouchée par la glace, le trou de drainage restant libre. Une assiette et une puissance connues donnent une vitesse connue. Quittez la zone de givrage et suivez le manuel de vol.',
       references: ['FAA, Pilot’s Handbook, chap. 8'],
+    },
+    {
+      id: 'instruments-striped-pointer',
+      statement: 'Sur certains anémomètres, une seconde aiguille est rayée de rouge et de blanc. Que montre-t-elle ?',
+      right: 'La vitesse maximale permise à cet instant',
+      wrong: ['La vitesse de décrochage volets sortis', 'La vitesse sol donnée par le GPS', 'La vitesse de finesse maximale'],
+      explanation: 'Elle se déplace, car la limite change avec l’altitude. Une alerte de survitesse se déclenche si l’avion la dépasse.',
+      references: ['FAA, Airframe Handbook, chap. 10'],
+    },
+    {
+      id: 'instruments-bourdon-tube',
+      statement: 'Beaucoup de manomètres contiennent un tube creux et courbé, fermé à un bout. Comment mesure-t-il la pression ?',
+      right: 'Il se redresse quand elle augmente',
+      wrong: ['Il s’allume quand elle augmente', 'Il tourne plus vite quand elle augmente', 'Il se remplit de mercure quand elle augmente'],
+      explanation: 'C’est le tube de Bourdon. Son mouvement entraîne l’aiguille, par exemple pour la pression d’huile.',
+      references: ['FAA, Airframe Handbook, chap. 10'],
     },
   ]),
   ...questionsOn('instruments', 3, [

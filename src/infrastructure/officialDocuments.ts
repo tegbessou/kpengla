@@ -63,6 +63,14 @@ const DOCUMENTS: readonly { readonly citedAs: RegExp; readonly url: string }[] =
   },
   { citedAs: /^FAA, Airplane Flying Handbook, chap\. 18$/, url: `${AIRPLANE_FLYING_HANDBOOK}19_afh_ch18.pdf` },
   {
+    citedAs: /^FAA, Airframe Handbook/,
+    url: 'https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-31B_Aviation_Maintenance_Technician_Handbook.pdf',
+  },
+  {
+    citedAs: /^FAA, Instrument Flying Handbook/,
+    url: 'https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf',
+  },
+  {
     citedAs: /^FAA, Pilot/,
     url: 'https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/faa-h-8083-25c.pdf',
   },
