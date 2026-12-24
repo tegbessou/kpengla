@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Extracts of official documents, rebuilt from their public links
+.sources
+__pycache__
