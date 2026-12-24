@@ -73,6 +73,7 @@ describe('Question bank', () => {
     ['Cessna 172RG, manuel de vol, atterrissage forcé', '3-4.html'],
     ['FAA, SAFO 09013', 'SAFO09013'],
     ['AMC1 NCO.OP.125(b), texte de l’autorité britannique', 'regulatorylibrary.caa.co.uk'],
+    ['FAA, AIM, chap. 8-1', 'chap8_section_1'],
   ])('links %s to the right document', (reference, document) => {
     expect(officialDocumentFor(reference)).toContain(document)
   })

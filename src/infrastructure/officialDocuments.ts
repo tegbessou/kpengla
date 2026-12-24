@@ -52,6 +52,10 @@ const DOCUMENTS: readonly { readonly citedAs: RegExp; readonly url: string }[] =
     citedAs: /^AMC1 NCO\.OP\.125/,
     url: 'https://regulatorylibrary.caa.co.uk/965-2012/Content/Document%20Structure/07%20NCO/3%20AMC/AMC1%20NCO%20OP%20125%20b%20Fuel%20energy.htm',
   },
+  {
+    citedAs: /^FAA, AIM, chap\. 8-1$/,
+    url: 'https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap8_section_1.html',
+  },
   { citedAs: /^INRS/, url: 'https://www.inrs.fr/media.html?refINRS=ED%206054' },
   {
     citedAs: /^SPHAIR/,
