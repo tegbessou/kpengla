@@ -50,6 +50,14 @@ export const meteorologyQuestions = [
       explanation: 'Une masse d’air prend la température et l’humidité de sa région d’origine. Née sur un continent, elle est plutôt sèche.',
       references: ['FAA, Aviation Weather Handbook, chap. 11'],
     },
+    {
+      id: 'atmosphere-warm-air-holds-more-vapour',
+      statement: 'À la même pression, quel air peut contenir le plus de vapeur d’eau ?',
+      right: 'Le plus chaud',
+      wrong: ['Le plus froid', 'Le plus stable', 'Le plus calme'],
+      explanation: 'Au niveau de la mer, un air à 30 °C peut contenir environ trois fois plus de vapeur qu’un air à 10 °C. En se refroidissant, l’air finit donc par se saturer.',
+      references: ['FAA, Aviation Weather Handbook, chap. 6'],
+    },
   ]),
   ...questionsOn('atmosphere', 2, [
     {
@@ -116,6 +124,22 @@ export const meteorologyQuestions = [
       explanation: 'C’est la chaleur latente. Pour cette raison, l’air saturé qui monte se refroidit en général moins vite que l’air non saturé. L’évaporation, au contraire, prend de la chaleur à l’air.',
       references: ['FAA, Aviation Weather Handbook, chap. 6 et 12'],
     },
+    {
+      id: 'atmosphere-sea-level-reduction',
+      statement: 'Pourquoi ramène-t-on les pressions mesurées dans les stations au niveau de la mer avant de tracer une carte ?',
+      right: 'Pour comparer des stations d’altitudes différentes',
+      wrong: ['Pour supprimer l’effet du vent sur le baromètre', 'Pour obtenir la même pression partout', 'Pour tenir compte de l’heure de la mesure'],
+      explanation: 'La pression baisse avec l’altitude. Sans cette correction, la carte montrerait surtout le relief, pas les anticyclones ni les dépressions.',
+      references: ['FAA, Aviation Weather Handbook, chap. 8'],
+    },
+    {
+      id: 'atmosphere-mountain-altimeter-error',
+      statement: 'Au-dessus d’un relief élevé, certaines conditions atmosphériques faussent l’altimètre, même bien calé. Vous êtes alors plus près des crêtes que vous ne le croyez. Qu’indique-t-il ?',
+      right: 'Une altitude supérieure à l’altitude réelle',
+      wrong: ['Une altitude inférieure à l’altitude réelle', 'L’altitude-densité', 'La hauteur au-dessus du sol'],
+      explanation: 'L’écart peut atteindre 1 000 ft ou plus. Par vent fort, des rabattants peuvent s’y ajouter : gardez une grande marge au-dessus des crêtes.',
+      references: ['FAA, Pilot’s Handbook, chap. 8'],
+    },
   ]),
   ...questionsOn('atmosphere', 3, [
     {
@@ -150,6 +174,14 @@ export const meteorologyQuestions = [
       explanation: 'Non saturée, la particule perd 3 °C par 1 000 ft et devient plus froide que l’air ambiant : elle redescend. Saturée, elle reste plus chaude et continue de monter. C’est l’instabilité conditionnelle.',
       references: ['FAA, Aviation Weather Handbook, chap. 12 et 13'],
     },
+    {
+      id: 'atmosphere-climb-through-inversion',
+      statement: 'Un matin sans vent, au sol comme en altitude, vous montez à vitesse et puissance normales. L’air devient nettement plus chaud en traversant une inversion. Quel effet attendre sur la montée ?',
+      right: 'Le taux de montée baisse plus que d’habitude',
+      wrong: ['Le taux de montée augmente nettement', 'Le taux de montée ne change pas', 'La montée s’arrête dans tous les cas'],
+      explanation: 'L’air plus chaud est moins dense, ce qui réduit la puissance du moteur et l’efficacité de l’hélice et de l’aile.',
+      references: ['FAA, Aviation Weather Handbook, chap. 5 et 8', 'FAA, Pilot’s Handbook, chap. 11'],
+    },
   ]),
   ...questionsOn('wind', 1, [
     {
@@ -183,6 +215,22 @@ export const meteorologyQuestions = [
       wrong: ['Vers la gauche de son déplacement', 'Vers le haut, à la verticale', 'Vers l’équateur, dans tous les cas'],
       explanation: 'Cette force vient de la rotation de la Terre. Elle est nulle à l’équateur et maximale aux pôles.',
       references: ['FAA, Aviation Weather Handbook, chap. 10'],
+    },
+    {
+      id: 'wind-zonal-flow',
+      statement: 'Aux latitudes tempérées, d’où vient presque toujours le vent d’altitude dans un « flux zonal » ?',
+      right: 'De l’ouest',
+      wrong: ['De l’est', 'Du nord', 'Du sud'],
+      explanation: 'Un flux zonal est un flux d’altitude d’est ou d’ouest. Aux latitudes tempérées, dont celles de la France, il est presque toujours d’ouest.',
+      references: ['Météo-France, Guide aviation 2024, p. 29'],
+    },
+    {
+      id: 'wind-high-pressure-belt',
+      statement: 'Dans la circulation générale, vers quelle latitude se trouve une ceinture de hautes pressions ?',
+      right: 'Vers 30°',
+      wrong: ['À l’équateur', 'Vers 55°', 'Vers 60°'],
+      explanation: 'L’air y descend, et beaucoup de déserts se trouvent à ces latitudes. Les basses pressions dominent à l’équateur et entre 50 et 60°.',
+      references: ['FAA, Aviation Weather Handbook, chap. 9 et 17'],
     },
   ]),
   ...questionsOn('wind', 2, [
@@ -232,6 +280,22 @@ export const meteorologyQuestions = [
       right: 'Refroidi au contact des pentes, il devient plus dense',
       wrong: ['Réchauffé au contact des pentes, il devient plus léger', 'L’air de la vallée, plus chaud, le repousse vers le bas', 'Le brouillard du fond de la vallée l’aspire'],
       explanation: 'C’est la brise de montagne. Le jour, les pentes chauffées produisent l’effet inverse.',
+      references: ['FAA, Aviation Weather Handbook, chap. 10'],
+    },
+    {
+      id: 'wind-low-level-convergence',
+      statement: 'Près du sol, deux courants d’air se rencontrent. Où va l’air au point de rencontre ?',
+      right: 'Il monte',
+      wrong: ['Il descend', 'Il s’arrête et reste sur place', 'Il repart d’où il vient, en sens inverse'],
+      explanation: 'L’air qui s’accumule en bas est poussé vers le haut. S’il est humide, des nuages et des averses peuvent se former.',
+      references: ['Météo-France, Guide aviation 2024, p. 29', 'FAA, Aviation Weather Handbook, chap. 10'],
+    },
+    {
+      id: 'wind-flat-pressure-field',
+      statement: 'Sur la carte de surface, les isobares sont très écartées sur toute la région. À quel vent général vous attendre ?',
+      right: 'Un vent faible',
+      wrong: ['Un vent fort', 'Un vent d’ouest modéré', 'Un vent en fortes rafales'],
+      explanation: 'Un faible écart de pression sur une grande distance donne peu de vent. Les brises locales peuvent alors dominer.',
       references: ['FAA, Aviation Weather Handbook, chap. 10'],
     },
   ]),
@@ -368,6 +432,22 @@ export const meteorologyQuestions = [
       explanation: 'La pluie fait rarement descendre la visibilité au sol sous 1 mille terrestre, soit 1,6 km, sauf pendant de brèves averses fortes.',
       references: ['FAA, Aviation Weather Handbook, chap. 18'],
     },
+    {
+      id: 'clouds-steam-fog',
+      statement: 'Un matin froid d’automne, de l’air très froid passe sur un lac encore tiède. Des filaments de brouillard montent de l’eau. Quelle est leur cause ?',
+      right: 'L’eau s’évapore et se recondense dans l’air froid',
+      wrong: ['L’air chaud du lac se refroidit au contact d’un sol gelé', 'La pluie s’évapore sous un front chaud', 'L’air humide monte le long d’une pente'],
+      explanation: 'C’est le brouillard d’évaporation. Il se forme dans un air instable près de la surface : attendez-vous à de la turbulence.',
+      references: ['FAA, Aviation Weather Handbook, chap. 18'],
+    },
+    {
+      id: 'clouds-droplets-merge',
+      statement: 'Dans un nuage chaud, comment des gouttelettes trop légères pour tomber deviennent-elles de la pluie ?',
+      right: 'Elles se heurtent et fusionnent',
+      wrong: ['Elles gèlent, puis fondent en tombant', 'Elles se compriment sous leur propre poids', 'Elles sont poussées vers le bas par le vent'],
+      explanation: 'Les plus grosses tombent plus vite et captent les petites en chemin. Une fois assez lourdes, elles quittent le nuage.',
+      references: ['FAA, Aviation Weather Handbook, chap. 14'],
+    },
   ]),
   ...questionsOn('clouds', 3, [
     {
@@ -401,6 +481,14 @@ export const meteorologyQuestions = [
       wrong: ['Celui à mi-pente', 'Les deux, à égalité', 'Aucun, car la nuit est claire'],
       explanation: 'L’air refroidi sur les hauteurs est plus dense : il s’écoule et s’accumule en bas, où il approche de la saturation. Ce brouillard est le plus dense vers le lever du soleil.',
       references: ['FAA, Aviation Weather Handbook, chap. 18'],
+    },
+    {
+      id: 'clouds-ice-crystals-grow',
+      statement: 'Un nuage froid contient à la fois des cristaux de glace et des gouttelettes d’eau. Que se passe-t-il ?',
+      right: 'Les cristaux grossissent aux dépens des gouttelettes',
+      wrong: ['Les gouttelettes grossissent aux dépens des cristaux', 'Les deux gardent la même taille jusqu’au sol', 'Les cristaux fondent dès qu’ils touchent une gouttelette'],
+      explanation: 'La vapeur se dépose plus facilement sur la glace. Aux latitudes moyennes, une bonne partie de la pluie commence ainsi en neige, qui fond en tombant.',
+      references: ['FAA, Aviation Weather Handbook, chap. 14'],
     },
   ]),
   ...questionsOn('fronts', 1, [
@@ -509,6 +597,22 @@ export const meteorologyQuestions = [
       wrong: ['Une pluie continue sous un nimbostratus', 'Des stratus tenaces et de la bruine', 'Un ciel clair et un air calme'],
       explanation: 'La traîne est la partie arrière d’un système nuageux. Active, elle est formée d’air instable.',
       references: ['Météo-France, Guide aviation 2024, p. 31'],
+    },
+    {
+      id: 'fronts-continental-summer-low',
+      statement: 'En été, le soleil chauffe fortement l’intérieur d’un continent, alors que l’océan voisin reste plus frais. Que devient en général la pression au sol sur le continent ?',
+      right: 'Elle baisse, et une dépression peut se former',
+      wrong: ['Elle monte, et un anticyclone se renforce', 'Elle reste égale à celle de l’océan', 'Elle baisse seulement la nuit'],
+      explanation: 'C’est une dépression thermique. En hiver, le continent froid porte plutôt des hautes pressions. La mousson d’Asie vient de ce renversement.',
+      references: ['FAA, Aviation Weather Handbook, chap. 17'],
+    },
+    {
+      id: 'fronts-pressure-col',
+      statement: 'Votre route traverse un col barométrique, entre deux anticyclones et deux dépressions. Quel vent y trouve-t-on en général ?',
+      right: 'Un vent faible, de direction mal définie',
+      wrong: ['Un vent fort, parallèle à la ligne des anticyclones', 'Un vent fort, dirigé d’une dépression vers l’autre', 'Un vent modéré, toujours d’ouest'],
+      explanation: 'Un col barométrique est une zone de pression, pas un col de montagne.',
+      references: ['Météo-France, Guide aviation 2024, p. 29'],
     },
   ]),
   ...questionsOn('fronts', 3, [
@@ -710,6 +814,14 @@ export const meteorologyQuestions = [
       explanation: 'Un air trop sec ne forme pas de nuages, même quand il est très agité. Méfiez-vous sous le vent d’un relief accidenté dès que le vent dépasse environ 20 kt à hauteur des crêtes.',
       references: ['FAA, Aviation Weather Handbook, chap. 16'],
     },
+    {
+      id: 'hazards-shear-at-inversion',
+      statement: 'Au lever du jour, l’air est calme et très froid au sol. Un vent fort souffle au-dessus d’une inversion, vers 1 000 ft. Que risquez-vous en la traversant ?',
+      right: 'Un changement brusque de vitesse et de la turbulence',
+      wrong: ['Un givrage certain, même en air sec', 'Un brouillard qui se lève aussitôt derrière vous', 'Aucun effet, car une inversion est toujours stable'],
+      explanation: 'L’air calme sous l’inversion peut cacher ce cisaillement. Il est surtout dangereux près du sol, au décollage et en approche.',
+      references: ['Météo-France, Guide aviation 2024, p. 29', 'FAA, Aviation Weather Handbook, chap. 16 et 19'],
+    },
   ]),
   ...questionsOn('reports', 1, [
     {
@@ -889,6 +1001,22 @@ export const meteorologyQuestions = [
       wrong: ['Le signaler seulement s’il devient fort', 'Attendre d’être au sol pour le signaler', 'Rien, elles ne visent que les vols IFR'],
       explanation: 'C’est une observation spéciale. La même règle vise notamment la turbulence forte, une forte onde de relief et un freinage moins bon que celui annoncé. Votre message aide les avions qui suivent.',
       references: ['SERA.12005 a)', 'SERA.12015 a)'],
+    },
+    {
+      id: 'reports-radiosonde',
+      statement: 'Que mesure un ballon-sonde lâché par un service météorologique ?',
+      right: 'Température, humidité, pression et vent en altitude',
+      wrong: ['Hauteur et étendue des nuages', 'Intensité des précipitations', 'Visibilité au voisinage du sol'],
+      explanation: 'On en lâche en général deux par jour, pour 0 h et 12 h UTC. Leurs mesures alimentent les modèles de prévision.',
+      references: ['FAA, Aviation Weather Handbook, chap. 24'],
+    },
+    {
+      id: 'reports-world-forecast-system',
+      statement: 'Que produisent les centres du système mondial de prévisions de zone ?',
+      right: 'Les vents et le temps significatif en altitude',
+      wrong: ['Les prévisions TAF de chaque aérodrome', 'Les observations METAR de chaque aérodrome', 'Les autorisations de vol des avions de ligne'],
+      explanation: 'Ils envoient ces prévisions aux États sous forme numérique. Les TAF viennent, eux, des centres météorologiques d’aérodrome.',
+      references: ['OACI, annexe 3, chap. 1, 3 et 6'],
     },
   ]),
   ...questionsOn('reports', 3, [

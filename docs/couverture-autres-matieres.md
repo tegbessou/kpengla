@@ -23,7 +23,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Vision : anatomie, champ visuel, vision centrale et périphérique | `senses-central-vision`, `senses-night-off-centre` |
 | Vision binoculaire et monoculaire, indices de distance | `senses-one-eye-distance-cue` |
 | Vision de nuit | `senses-dark-adaptation`, `senses-night-off-centre`, `senses-autokinesis`, `senses-black-hole` |
-| Balayage visuel et veille extérieure | `senses-scan-by-sectors`, `senses-collision-course`, `senses-inside-outside-time`, `senses-empty-field`, `decision-head-down` |
+| Balayage visuel et veille extérieure | `senses-scan-by-sectors`, `senses-collision-course`, `senses-inside-outside-time`, `senses-empty-field`, `decision-head-down`, `instruments-empty-traffic-display` |
 | Défauts de la vision | `senses-colour-vision-limit`, `licences-first-glasses` |
 | Audition : anatomie | `senses-cochlea` |
 | Audition : dangers du vol et perte d’audition | `senses-unnoticed-hearing-loss`, `senses-earplugs-and-radio` |
@@ -80,22 +80,24 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Température près du sol, variations diurnes et saisonnières | `atmosphere-night-inversion-cause`, `clouds-radiation-fog` |
 | Pression et isobares | `wind-close-isobars` |
 | Variation de la pression avec la hauteur | `atmosphere-pressure-altitude` |
-| Réduction de la pression au niveau de la mer | aucune |
+| Réduction de la pression au niveau de la mer | `atmosphere-sea-level-reduction` |
 | Centres de pression au sol et en altitude | aucune |
 | Masse volumique : lien avec la pression et la température | `atmosphere-density-altitude-hot` |
 | Atmosphère standard | `atmosphere-isa-sea-level`, `atmosphere-isa-lapse-rate`, `atmosphere-isa-at-6000`, `atmosphere-isa-deviation` |
-| Altimétrie : définitions, calages et calculs | `atmosphere-high-to-low`, `atmosphere-pressure-altitude`, `atmosphere-cold-air-true-altitude`, `procedures-altimeter-on-qnh`, `procedures-setting-above-transition` |
+| Altimétrie : définitions, calages et calculs | `atmosphere-high-to-low`, `atmosphere-pressure-altitude`, `atmosphere-cold-air-true-altitude`, `procedures-altimeter-on-qnh`, `procedures-setting-above-transition`, `atmosphere-mountain-altimeter-error` |
 | Altimétrie : effet d’un écoulement accéléré par le relief | aucune |
 | Vent : définition et mesure | `reports-metar-wind`, `reports-automatic-parameters` |
-| Causes du vent : gradient de pression, Coriolis, vent du gradient | `wind-cause`, `wind-coriolis`, `wind-back-to-the-wind`, `wind-close-isobars`, `wind-around-a-low` |
+| Causes du vent : gradient de pression, Coriolis, vent du gradient | `wind-cause`, `wind-coriolis`, `wind-back-to-the-wind`, `wind-close-isobars`, `wind-around-a-low`, `wind-flat-pressure-field` |
 | Vent dans la couche de frottement | `wind-friction-layer`, `wind-climbing-wind-shift` |
-| Convergence et divergence | aucune |
-| Circulation générale autour du globe | aucune |
+| Convergence | `wind-low-level-convergence` |
+| Divergence | aucune |
+| Circulation générale autour du globe | `wind-high-pressure-belt` |
 | Vents locaux de pente, de vallée et de côte | `wind-sea-breeze`, `wind-valley-breeze`, `wind-land-breeze`, `wind-mountain-breeze-cause` |
 | Effet Venturi du relief | `hazards-wind-through-a-pass` |
 | Ondes de relief | `wind-lenticular` |
 | Turbulence : types, formation, emplacement | `hazards-mechanical-turbulence`, `hazards-smooth-air-above-cumulus`, `hazards-lee-side-rotor`, `fronts-behind-cold-front` |
-| Vapeur d’eau et rapport de mélange | aucune |
+| Vapeur d’eau | `atmosphere-warm-air-holds-more-vapour` |
+| Rapport de mélange | aucune |
 | Point de rosée et humidité relative | `clouds-dew-point`, `atmosphere-relative-humidity-cooling`, `clouds-base-height` |
 | Changements d’état et chaleur latente | `atmosphere-condensation-heat` |
 | Transformations adiabatiques et stabilité | `atmosphere-conditional-instability`, `atmosphere-absolute-instability`, `wind-foehn` |
@@ -105,10 +107,10 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Brouillard, brume, brume sèche : généralités | `clouds-fog-visibility`, `reports-haze`, `clouds-fog-dissipation` |
 | Brouillard de rayonnement | `clouds-radiation-fog`, `clouds-evening-spread`, `clouds-valley-fog`, `clouds-fog-dissipation` |
 | Brouillard d’advection | `clouds-advection-fog` |
-| Brouillard d’évaporation | aucune |
+| Brouillard d’évaporation | `clouds-steam-fog` |
 | Brouillard frontal | `clouds-frontal-fog` |
 | Brouillard de pente | `clouds-upslope-fog` |
-| Formation des précipitations | aucune |
+| Formation des précipitations | `clouds-droplets-merge`, `clouds-ice-crystals-grow` |
 | Types de précipitations et nuages associés | `clouds-drizzle`, `clouds-showers`, `clouds-nimbostratus`, `hazards-freezing-rain` |
 | Masses d’air : classification et régions sources | `atmosphere-tropical-maritime` |
 | Masses d’air : modifications | `atmosphere-maritime-air-mass` |
@@ -121,31 +123,32 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Déplacement des fronts et cycle de vie d’une perturbation | `fronts-front-speed` |
 | Évolution des éléments au passage d’une perturbation | `fronts-cold-front-passage`, `fronts-warm-front-passage` |
 | Anticyclones, dorsales et subsidence | `fronts-high-pressure`, `fronts-winter-high` |
-| Dépressions thermiques, orographiques et polaires | aucune |
+| Dépressions thermiques | `fronts-continental-summer-low` |
+| Dépressions orographiques et polaires | aucune |
 | Thalwegs | `fronts-trough` |
-| Zones climatiques et circulation saisonnière | aucune |
-| Situation d’ouest | aucune |
+| Zones climatiques et circulation saisonnière | `wind-high-pressure-belt`, `fronts-continental-summer-low` |
+| Situation d’ouest | `wind-zonal-flow` |
 | Situation anticyclonique | `fronts-winter-high`, `fronts-high-pressure` |
-| Marais barométrique | aucune |
+| Marais barométrique | `wind-flat-pressure-field`, `fronts-pressure-col` |
 | Vents locaux et temps associé (foehn) | `wind-foehn` |
 | Givrage : conditions | `hazards-icing-conditions`, `hazards-freezing-rain`, `hazards-carburettor-ice-in-summer` |
 | Givrage : types | `hazards-clear-ice`, `hazards-clear-ice-danger`, `hazards-frost-on-wing` |
 | Givrage : dangers et évitement | `hazards-leaving-icing`, `hazards-clear-ice-danger`, `hazards-frost-on-wing` |
 | Turbulence : effets et évitement | `hazards-speed-in-severe-turbulence`, `hazards-smooth-air-above-cumulus`, `hazards-lee-side-rotor` |
-| Cisaillement de vent | `shear-definition`, `hazards-gust-front`, `hazards-microburst` |
+| Cisaillement de vent | `shear-definition`, `hazards-gust-front`, `hazards-microburst`, `hazards-shear-at-inversion` |
 | Orages : conditions et types | `hazards-thunderstorm-ingredients`, `fronts-unstable-warm-front` |
 | Orages : structure, cycle de vie, lignes de grains | `hazards-mature-stage`, `hazards-squall-line`, `hazards-under-the-anvil`, `hazards-hail-aloft` |
 | Électricité atmosphérique et foudre | `hazards-lightning-and-compass` |
 | Rafales descendantes | `hazards-microburst`, `hazards-gust-front` |
 | Évitement des orages | `hazards-thunderstorm-avoidance`, `hazards-under-the-anvil`, `hazards-gust-front`, `hazards-hail-aloft` |
-| Inversions : effet sur les performances de l’avion | aucune |
+| Inversions : effet sur les performances de l’avion | `atmosphere-climb-through-inversion`, `hazards-shear-at-inversion` |
 | Montagne : influence du relief sur nuages, précipitations et fronts | `wind-foehn`, `clouds-upslope-fog` |
 | Montagne : ondes, cisaillement, turbulence, givrage | `hazards-lee-side-rotor`, `wind-lenticular`, `hazards-wind-through-a-pass` |
 | Montagne : inversions de vallée | `clouds-valley-fog` |
 | Visibilité réduite par les précipitations | `clouds-heavy-snow-visibility`, `clouds-drizzle` |
 | Visibilité réduite par d’autres phénomènes | `reports-haze`, `clouds-fog-visibility` |
 | Observations au sol | `reports-automatic-parameters`, `reports-automatic-metar-and-storms` |
-| Radiosondages | aucune |
+| Radiosondages | `reports-radiosonde` |
 | Observations par satellite | `reports-satellite-infrared` |
 | Radar météorologique | `reports-radar-no-echo` |
 | Observations et comptes rendus d’aéronefs | `reports-aircraft-observation` |
@@ -155,7 +158,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Messages METAR et TAF | `reports-metar-or-taf`, `reports-metar-wind`, `reports-metar-9999`, `reports-metar-negative-temperature`, `reports-metar-qnh`, `reports-metar-variable-wind`, `reports-nosig`, `reports-bkn030`, `reports-taf-validity`, `reports-tempo`, `reports-becmg`, `reports-runway-visual-range`, `reports-from-group`, `reports-probability-group`, `reports-haze`, `reports-wind-reference`, `reports-cavok-cumulonimbus`, `reports-automatic-metar-and-storms` |
 | Diffusions radio météorologiques | `reports-automatic-parameters`, `information-atis-first-contact` |
 | Avertissements météorologiques | `reports-sigmet`, `reports-airmet-in-france` |
-| Système mondial de prévision et centres météorologiques | aucune |
+| Système mondial de prévision et centres météorologiques | `reports-world-forecast-system` |
 
 ## Communications
 
@@ -191,25 +194,27 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Pressions statique, dynamique et totale | `lift-density-and-dynamic-pressure` |
 | Masse volumique | `lift-density-and-dynamic-pressure` |
 | Vitesse indiquée et vitesse vraie | `stall-at-altitude`, `instruments-true-airspeed` |
-| Lignes de courant, écoulement à deux et trois dimensions | aucune |
+| Écoulement à trois dimensions | `lift-air-around-the-tip` |
+| Lignes de courant et écoulement à deux dimensions | aucune |
 | Résultante aérodynamique, portance, traînée | `lift-four-forces`, `lift-double-speed` |
 | Incidence | `lift-angle-of-attack` |
 | Profil : corde, cambrure, épaisseur relative | `lift-chord-line`, `lift-camber` |
 | Forme en plan : allongement | `lift-aspect-ratio` |
-| Forme en plan : emplanture, extrémité, aile effilée | aucune |
-| Écoulement sur le profil : lignes de courant et point d’arrêt | aucune |
+| Forme en plan : emplanture, extrémité, aile effilée | `lift-tapered-wing` |
+| Écoulement sur le profil : lignes de courant et point d’arrêt | `lift-stagnation-point` |
 | Répartition des pressions | `lift-upper-surface-pressure` |
 | Centre de poussée | `lift-centre-of-pressure` |
 | Décollement aux fortes incidences et courbe de portance | `lift-top-of-the-lift-curve`, `stall-cause` |
 | Coefficient et formule de portance | `lift-double-speed`, `lift-slower-in-level`, `lift-density-and-dynamic-pressure` |
 | Coefficient et formule de traînée | `lift-parasite-drag` |
-| Écoulement en envergure, tourbillons marginaux, déflexion | `lift-wake-behind-heavy` |
+| Écoulement en envergure, tourbillons marginaux, déflexion | `lift-wake-behind-heavy`, `lift-air-around-the-tip` |
 | Turbulence de sillage : causes et durée | `lift-wake-behind-heavy`, `shear-wake-origin` |
 | Traînée induite | `lift-induced-drag`, `lift-ground-effect` |
 | Traînée parasite : pression, frottement, interférence | `lift-interference-drag`, `lift-parasite-drag` |
 | Traînée totale selon la vitesse | `lift-minimum-drag`, `lift-induced-drag`, `lift-parasite-drag` |
 | Effet de sol | `lift-ground-effect`, `lift-floating-in-ground-effect` |
-| Couche limite laminaire et turbulente, transition | aucune |
+| Couche limite : définition | `lift-boundary-layer` |
+| Couche limite laminaire, turbulente et transition | aucune |
 | Décrochage : décollement et effets sur portance, traînée et tangage | `stall-cause` |
 | Décrochage : vibrations et emploi des commandes | `stall-warning-signs`, `stall-ailerons-in-a-spin` |
 | Vitesse de décrochage : centrage | `stall-forward-centre-of-gravity` |
@@ -218,11 +223,11 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Vitesse de décrochage : masse et charge alaire | `stall-heavier` |
 | Vitesse de décrochage : facteur de charge | `stall-sixty-degree-turn`, `stall-high-speed-stall`, `mechanics-forty-five-degree-turn` |
 | Décrochage en envergure : forme en plan, vrillage, ailerons | `stall-root-stalls-first` |
-| Avertissement de décrochage et marge de vitesse | `stall-warning-signs`, `stall-final-approach-speed` |
+| Avertissement de décrochage et marge de vitesse | `stall-warning-signs`, `stall-final-approach-speed`, `instruments-stall-warning-forms`, `instruments-stall-warning-without-power` |
 | Sortie de décrochage | `stall-first-action` |
 | Décrochage au moteur | `stall-power-on-stall` |
 | Décrochage en virage, en montée et en descente | `stall-base-to-final` |
-| Décrochage d’un avion à empennage en T | aucune |
+| Décrochage d’un avion à empennage en T | `stall-deep-stall` |
 | Vrille : développement, reconnaissance, sortie | `stall-spin-condition`, `stall-spin-recovery`, `stall-spin-height-loss`, `stall-ailerons-in-a-spin`, `stall-base-to-final` |
 | Décrochage avec du givre | `stall-ice-lowers-critical-angle` |
 | Volets : effets et types | `stall-flaps-effect`, `stability-fowler-flap`, `stability-flaps-and-pitch` |
@@ -230,37 +235,38 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Dispositifs de bord d’attaque | `stability-leading-edge-slot` |
 | Contamination de l’aile : givre, neige, gelée blanche | `stall-ice-lowers-critical-angle`, `hazards-frost-on-wing` |
 | Contamination de l’aile : pluie | aucune |
-| Contamination : effets sur les gouvernes et les volets | aucune |
+| Contamination : effets sur les gouvernes | `stall-ice-and-control` |
+| Contamination : effets sur les volets | aucune |
 | Équilibre en vol horizontal | `lift-four-forces` |
-| Moyens d’équilibrage : aile, empennage, canard, lest | aucune |
+| Moyens d’équilibrage : aile, empennage, canard, lest | `stability-canard` |
 | Stabilité statique et dynamique | `stability-static-stability` |
 | Centrage : limites et effets sur la stabilité | `stability-aft-centre-of-gravity`, `stability-forward-centre-of-gravity` |
 | Stabilité latérale et directionnelle | `stability-dihedral` |
 | Virage engagé | `stability-spiral-dive-recovery`, `stability-spiral-dive-recognition` |
-| Les trois axes | `stability-three-axes` |
+| Les trois axes | `stability-three-axes`, `stability-rudder-axis` |
 | Commande de tangage | `stability-elevator` |
-| Commande de lacet | aucune |
+| Commande de lacet | `stability-rudder-axis` |
 | Commande de roulis | `stability-three-axes` |
 | Lacet inverse | `stability-adverse-yaw` |
-| Moyens de réduire le lacet inverse : ailerons Frise et différentiels | aucune |
-| Compensation aérodynamique : tabs et servo-tabs | aucune |
-| Équilibrage des masses des gouvernes | aucune |
+| Moyens de réduire le lacet inverse : ailerons Frise et différentiels | `stability-differential-ailerons`, `stability-frise-aileron` |
+| Compensation aérodynamique : tabs et servo-tabs | `stability-balance-tab`, `stability-antiservo-tab`, `stability-servo-tab` |
+| Équilibrage des masses des gouvernes | `stability-aileron-counterweight`, `stability-control-surface-flutter` |
 | Compensateur | `stability-trim-purpose` |
-| Limites : flottement aéroélastique | aucune |
+| Limites : flottement aéroélastique | `stability-control-surface-flutter` |
 | Limites : VFE | `instruments-white-arc` |
 | Limites : VNO et VNE | `mechanics-never-exceed`, `instruments-yellow-arc` |
 | Domaine de manœuvre : facteur de charge, VA, catégories | `mechanics-flight-envelope`, `mechanics-load-factor`, `mechanics-manoeuvring-speed`, `mechanics-beyond-the-limit-load` |
 | Domaine de rafale | `mechanics-faster-in-gusts` |
 | Hélice : du couple moteur à la traction, pas | `mechanics-propeller-blade`, `engine-climb-propeller` |
-| Hélice : vrillage de la pale | aucune |
-| Hélice : effets du givre | aucune |
-| Hélice : traînée en moulinet après panne moteur | aucune |
+| Hélice : vrillage de la pale | `mechanics-blade-twist` |
+| Hélice : effets du givre | `mechanics-ice-on-one-blade` |
+| Hélice : traînée en moulinet après panne moteur | `mechanics-propeller-as-a-brake` |
 | Hélice : couple de renversement | `mechanics-left-turning-tendency` |
 | Hélice : souffle hélicoïdal | `mechanics-left-turning-tendency` |
 | Hélice : traction dissymétrique | `mechanics-asymmetric-blade-effect`, `mechanics-left-turning-tendency` |
 | Vol horizontal stabilisé | `lift-four-forces`, `lift-slower-in-level` |
 | Montée stabilisée | `mechanics-climb-excess-power` |
-| Descente stabilisée au moteur | aucune |
+| Descente stabilisée au moteur | `mechanics-descent-same-power` |
 | Vol plané | `mechanics-glide-and-mass`, `mechanics-stretching-the-glide` |
 | Virage : inclinaison, facteur de charge, rayon, taux standard | `mechanics-turn-force`, `mechanics-level-turn-back-pressure`, `mechanics-turn-radius-and-speed`, `mechanics-forty-five-degree-turn`, `mechanics-standard-rate-bank`, `stall-sixty-degree-turn` |
 
@@ -334,7 +340,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Plan de vol OACI : forme et contenu | `planning-flight-plan-endurance`, `planning-people-on-board-unknown`, `planning-no-life-jackets-box`, `planning-abbreviated-flight-plan` |
 | Plan de vol OACI : dépôt | `procedures-domestic-flight-plan`, `procedures-crossing-a-border` |
 | Suivi de la route et du temps | `planning-flight-log`, `planning-late-at-checkpoint` |
-| Gestion du carburant en vol | `planning-higher-consumption`, `planning-reserve-at-risk`, `planning-headwind-costs-fuel` |
+| Gestion du carburant en vol | `planning-higher-consumption`, `planning-reserve-at-risk`, `planning-headwind-costs-fuel`, `instruments-fuel-flow-endurance` |
 | Modification du vol en cours de route | `planning-reserve-at-risk`, `planning-late-at-checkpoint`, `planning-higher-consumption`, `planning-diversion-fuel`, `planning-local-flight-reserve` |
 
 ## Connaissance de l’avion
@@ -344,35 +350,37 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Charges et contraintes sur la structure | `airframe-semi-monocoque` |
 | Voilure et empennage : construction | `airframe-ribs`, `airframe-spars` |
 | Fuselage : construction | `airframe-semi-monocoque`, `airframe-firewall` |
-| Portes, pare-brise et fenêtres | aucune |
-| Matériaux de structure | aucune |
-| Gouvernes : construction et vibrations aéroélastiques | aucune |
+| Portes, pare-brise et fenêtres | `airframe-door-hard-to-close` |
+| Matériaux de structure | `airframe-composite-fibres`, `airframe-composite-metal-mesh` |
+| Gouvernes : construction | `airframe-stabilator` |
+| Gouvernes : vibrations aéroélastiques | `stability-aileron-counterweight`, `stability-control-surface-flutter` |
 | Hydraulique : principes, circuit et pannes | `airframe-hydraulic-relief-valve` |
-| Hydraulique : fluides | aucune |
+| Hydraulique : fluides | `airframe-hydraulic-fluid-type` |
 | Train d’atterrissage : types | `airframe-nosewheel-advantage` |
-| Train rentrant | aucune |
-| Orientation de la roulette de nez | aucune |
-| Freins | `airframe-differential-braking`, `airframe-wheel-brakes-position`, `airframe-leaking-brake-line` |
+| Train rentrant | `airframe-retractable-gear-benefit`, `airframe-gear-on-weak-battery` |
+| Orientation de la roulette de nez | `airframe-nosewheel-steering`, `airframe-castering-nosewheel` |
+| Freins | `airframe-differential-braking`, `airframe-wheel-brakes-position`, `airframe-leaking-brake-line`, `airframe-castering-nosewheel` |
 | Roues et pneus | `airframe-tyre-inspection` |
 | Commandes de vol principales : pannes et blocages | `airframe-elevator-disconnected` |
 | Commandes secondaires : volets et compensateur | `airframe-elevator-disconnected` |
 | Antigivrage : Pitot | `instruments-pitot-ice` |
-| Antigivrage : pare-brise | aucune |
+| Antigivrage : pare-brise | `airframe-heated-windscreen-on-ground` |
 | Circuit d’essence : réservoirs, sélecteur, pompes, mise à l’air libre | `airframe-tank-vent`, `airframe-fuel-selector`, `airframe-low-wing-pump`, `airframe-one-tank-dry`, `airframe-tank-overflow` |
 | Circuit d’essence : eau, avitaillement et jaugeage | `airframe-water-in-sample`, `airframe-fill-after-flight`, `airframe-fuel-gauge-trust`, `airframe-bonding-before-refuelling` |
 | Courant continu, loi d’Ohm et puissance | `airframe-load-current` |
-| Courant alternatif | aucune |
-| Montages en série et en parallèle | aucune |
+| Courant alternatif : production | `airframe-alternator-diodes` |
+| Courant alternatif : tension, amplitude, phase et fréquence | aucune |
+| Montages en série et en parallèle | `airframe-battery-cells-in-series` |
 | Effets du champ magnétique dans un circuit | aucune |
-| Batterie : types, caractéristiques et limites | `airframe-alternator-voltage`, `airframe-alternator-failure` |
-| Chargeurs de batterie | aucune |
-| Électricité statique, déperditeurs et foudre | `airframe-bonding-before-refuelling` |
-| Production de courant et pannes | `airframe-alternator-role`, `airframe-alternator-failure`, `airframe-ammeter-discharge`, `airframe-ammeter-overcharge`, `airframe-alternator-or-generator`, `airframe-alternator-voltage` |
+| Batterie : types, caractéristiques et limites | `airframe-alternator-voltage`, `airframe-alternator-failure`, `airframe-battery-cells-in-series`, `airframe-discharged-battery-in-the-cold`, `airframe-battery-charger-choice`, `airframe-gear-on-weak-battery` |
+| Chargeurs de batterie | `airframe-battery-charger-choice` |
+| Électricité statique, déperditeurs et foudre | `airframe-bonding-before-refuelling`, `airframe-composite-metal-mesh` |
+| Production de courant et pannes | `airframe-alternator-role`, `airframe-alternator-failure`, `airframe-ammeter-discharge`, `airframe-ammeter-overcharge`, `airframe-alternator-or-generator`, `airframe-alternator-voltage`, `airframe-alternator-diodes` |
 | Disjoncteurs | `airframe-circuit-breaker` |
-| Interrupteurs et relais | aucune |
+| Interrupteurs et relais | `airframe-master-switch-off`, `airframe-starter-relay` |
 | Distribution et barre bus | `airframe-bus-bar` |
 | Moteurs à pistons : types et principes | `engine-four-strokes`, `engine-diesel-ignition` |
-| Moteurs à pistons : composants | aucune |
+| Moteurs à pistons : composants | `engine-crankshaft`, `engine-opposed-cylinders` |
 | Carburants : types et limites | `engine-fuel-colour`, `engine-substitute-fuel`, `engine-car-petrol`, `engine-detonation` |
 | Carburateur : fonctionnement | `engine-mixture-in-climb` |
 | Injection | `engine-injection-advantage` |
@@ -380,23 +388,24 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Admission d’air et air de secours | `engine-alternate-air` |
 | Refroidissement par air | `engine-air-cooling`, `engine-cowl-flaps` |
 | Lubrification | `engine-oil-role`, `engine-oil-pressure-at-start`, `engine-oil-pressure-and-temperature` |
-| Allumage | `engine-two-magnetos`, `engine-no-magneto-drop`, `engine-ignition-off-engine-runs`, `engine-propeller-by-hand` |
+| Allumage | `engine-two-magnetos`, `engine-no-magneto-drop`, `engine-ignition-off-engine-runs`, `engine-propeller-by-hand`, `airframe-master-switch-off` |
 | Mélange | `engine-mixture-in-climb`, `engine-exhaust-gas-temperature` |
 | Hélice : types et paramètres | `engine-climb-propeller`, `engine-propeller-nick` |
 | Hélice à vitesse constante et sa conduite | `engine-governor`, `engine-power-order`, `engine-ice-constant-speed` |
-| Performances du moteur et suralimentation | aucune |
+| Performances du moteur et suralimentation | `engine-turbocharger-drive`, `engine-critical-altitude` |
 | Conduite du moteur | `engine-power-order`, `engine-detonation`, `engine-cowl-flaps`, `engine-oil-pressure-and-temperature` |
-| Moteurs à turbine | aucune |
+| Moteurs à turbine | `engine-turbine-sections` |
 | Détection d’incendie | aucune |
-| Mesure de pression : capteurs | `instruments-remote-pressure-gauge` |
+| Mesure de pression : capteurs | `instruments-bourdon-tube`, `instruments-manifold-pressure-engine-off`, `instruments-remote-pressure-gauge` |
 | Mesure de température : capteurs | `engine-exhaust-gas-temperature` |
 | Jauge à essence | `airframe-fuel-gauge-trust` |
-| Débitmètre | aucune |
+| Débitmètre : emploi | `instruments-fuel-flow-endurance` |
+| Débitmètre : fonctionnement | aucune |
 | Transmetteur de position | aucune |
 | Couplemètre | `instruments-torquemeter` |
 | Tachymètre | `engine-tachometer` |
 | Pressions statique et dynamique : mesure et pannes | `instruments-pitot-feeds`, `instruments-pitot-ice`, `instruments-pitot-blocked-climb`, `instruments-static-blocked-airspeed`, `instruments-static-blocked-effect`, `instruments-alternate-static-error`, `instruments-static-blocked-descent` |
-| Température de l’air extérieur : mesure | aucune |
+| Température de l’air extérieur : mesure | `instruments-outside-air-thermometer` |
 | Altimètre : calages QNH, QFE et 1013,25 | `procedures-altimeter-on-qnh`, `procedures-qfe-in-the-circuit` |
 | Altimètre : hauteur et altitudes indiquée, vraie, pression et densité | `atmosphere-cold-air-true-altitude`, `atmosphere-pressure-altitude`, `performance-density-altitude` |
 | Altimètre : fonctionnement et erreurs | `instruments-static-blocked-effect`, `instruments-alternate-static-error` |
@@ -411,10 +420,10 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Horizon artificiel | `instruments-tumbled-horizon`, `instruments-vacuum-failure` |
 | Conservateur de cap | `instruments-gyro-reset`, `instruments-vacuum-failure` |
 | Modes de transmission : VHF, HF et satellite | `exchanges-vhf-range` |
-| Systèmes d’alerte et anticollision | aucune |
-| Avertisseur de décrochage | aucune |
-| Radioaltimètre | aucune |
-| Alerte de survitesse | aucune |
+| Systèmes d’alerte et anticollision | `instruments-empty-traffic-display` |
+| Avertisseur de décrochage | `instruments-stall-warning-forms`, `instruments-stall-warning-without-power` |
+| Radioaltimètre | `instruments-radio-altimeter` |
+| Alerte de survitesse | `instruments-striped-pointer` |
 | Écrans électroniques | `instruments-speed-tape` |
 
 ## Navigation
