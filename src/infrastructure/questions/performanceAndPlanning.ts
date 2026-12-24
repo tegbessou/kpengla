@@ -126,10 +126,10 @@ export const performanceAndPlanningQuestions = [
     },
     {
       id: 'loading-standard-or-actual-mass',
-      statement: 'Pour le centrage, vous avez une masse forfaitaire et la masse réelle d’un passager. Laquelle employez-vous ?',
+      statement: 'Vol privé en avion léger. Pour le centrage, vous connaissez la masse réelle d’un passager et une masse forfaitaire. Laquelle employez-vous ?',
       right: 'La masse réelle',
       wrong: ['La masse forfaitaire', 'La plus faible des deux', 'La moyenne des deux'],
-      explanation: 'Une masse forfaitaire est une valeur moyenne, utile quand on ne connaît pas la vraie. Avec peu d’occupants, l’écart peut vous mettre hors limites.',
+      explanation: 'Une masse forfaitaire sert quand on ne connaît pas la vraie. En transport commercial, l’exploitant peut employer des masses forfaitaires fixées par la réglementation.',
       references: ['FAA, Pilot’s Handbook, chap. 10'],
     },
   ]),
@@ -304,7 +304,7 @@ export const performanceAndPlanningQuestions = [
       right: 'La classe B',
       wrong: ['La classe A', 'La classe C', 'La classe D'],
       explanation: 'Elle réunit les avions à hélices de neuf sièges passagers au plus et de 5 700 kg au plus. Les avions à réaction à plusieurs moteurs sont en classe A.',
-      references: ['Règlement 965/2012, annexe I'],
+      references: ['Règlement 965/2012, article 2, point 2, et annexe I, point 93'],
     },
   ]),
   ...questionsOn('performance', 3, [

@@ -11,7 +11,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Point du programme | Questions |
 |---|---|
 | Notions de base et place des facteurs humains en aviation | `decision-human-factors-share` |
-| Devenir un pilote compétent | `decision-personal-minimums`, `decision-success-is-no-proof` |
+| Devenir un pilote compétent | `decision-personal-minimums`, `decision-success-is-no-proof`, `decision-judgement-can-be-taught` |
 | Atmosphère : composition et lois des gaz | `physiology-oxygen-share`, `physiology-ears-in-descent`, `physiology-sinus-block` |
 | Respiration et circulation : anatomie, besoin des tissus en oxygène | `physiology-hypoxia`, `physiology-blood-donation` |
 | Monoxyde de carbone : sources, effets, parades | `physiology-carbon-monoxide`, `physiology-exhaust-smell`, `physiology-smoker`, `health-co-after-landing` |
@@ -61,7 +61,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Éviter et gérer les erreurs au poste de pilotage | `decision-interrupted-checklist` |
 | Conscience du risque et de la situation | `decision-situational-awareness`, `decision-head-down`, `decision-fixation` |
 | Communication verbale et non verbale | `decision-non-verbal-communication`, `decision-check-understanding` |
-| Personnalité et attitudes : développement, influence du milieu | `decision-judgement-can-be-taught` |
+| Personnalité et attitudes : développement, influence du milieu | aucune |
 | Attitudes dangereuses | `decision-invulnerability`, `decision-impulsivity`, `decision-resignation`, `decision-anti-authority`, `decision-macho`, `decision-get-there-itis` |
 | Surcharge de travail | `decision-high-workload` |
 | Sous-charge de travail | `decision-quiet-cruise` |
@@ -392,7 +392,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Mesure de température : capteurs | `engine-exhaust-gas-temperature` |
 | Jauge à essence | `airframe-fuel-gauge-trust` |
 | Débitmètre | aucune |
-| Transmetteur de position | `instruments-remote-pressure-gauge` |
+| Transmetteur de position | aucune |
 | Couplemètre | `instruments-torquemeter` |
 | Tachymètre | `engine-tachometer` |
 | Pressions statique et dynamique : mesure et pannes | `instruments-pitot-feeds`, `instruments-pitot-ice`, `instruments-pitot-blocked-climb`, `instruments-static-blocked-airspeed`, `instruments-static-blocked-effect`, `instruments-alternate-static-error`, `instruments-static-blocked-descent` |

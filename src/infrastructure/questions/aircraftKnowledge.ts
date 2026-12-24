@@ -534,6 +534,14 @@ export const aircraftKnowledgeQuestions = [
       explanation: 'La disposition rappelle celle des instruments classiques. L’assiette est au centre et le cap en dessous. Repérez-vous au sol avant le premier vol.',
       references: ['FAA, Pilot’s Handbook, chap. 8'],
     },
+    {
+      id: 'instruments-torquemeter',
+      statement: 'Sur un avion à turbopropulseur, quel instrument indique la puissance transmise à l’arbre de l’hélice ?',
+      right: 'Le couplemètre',
+      wrong: ['Le tachymètre', 'Le débitmètre', 'L’ampèremètre'],
+      explanation: 'Il mesure le couple, c’est-à-dire l’effort de torsion sur l’arbre. Il est gradué en pourcentage, en unité de couple ou en pression.',
+      references: ['FAA, Pilot’s Handbook, chap. 7'],
+    },
   ]),
   ...questionsOn('instruments', 2, [
     {
@@ -583,14 +591,6 @@ export const aircraftKnowledgeQuestions = [
       wrong: ['Piquer pour reprendre de la vitesse', 'Réduire les gaz et sortir les volets', 'Ouvrir la statique de secours et cabrer'],
       explanation: 'L’entrée du Pitot est sans doute bouchée par la glace, le trou de drainage restant libre. Une assiette et une puissance connues donnent une vitesse connue. Quittez la zone de givrage et suivez le manuel de vol.',
       references: ['FAA, Pilot’s Handbook, chap. 8'],
-    },
-    {
-      id: 'instruments-torquemeter',
-      statement: 'Sur un avion à turbopropulseur, quel instrument indique la puissance transmise à l’arbre de l’hélice ?',
-      right: 'Le couplemètre',
-      wrong: ['Le tachymètre', 'Le débitmètre', 'L’ampèremètre'],
-      explanation: 'Il mesure le couple, c’est-à-dire l’effort de torsion sur l’arbre. Il est gradué en pourcentage, en unité de couple ou en pression.',
-      references: ['FAA, Pilot’s Handbook, chap. 7'],
     },
     {
       id: 'instruments-remote-pressure-gauge',
