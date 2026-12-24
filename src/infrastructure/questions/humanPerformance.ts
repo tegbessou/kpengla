@@ -131,7 +131,7 @@ export const humanPerformanceQuestions = [
     {
       id: 'senses-scan-by-sectors',
       statement: 'Quelle est la bonne méthode pour chercher les autres avions ?',
-      right: 'Avancer par petits secteurs, avec un arrêt',
+      right: 'Explorer par petits secteurs, avec un arrêt',
       wrong: ['Balayer le ciel d’un seul mouvement rapide', 'Fixer un point droit devant', 'Regarder surtout l’écran du GPS'],
       explanation: 'L’œil ne voit net que sur une zone étroite. Prenez des secteurs de 10° au plus, et restez au moins une seconde sur chacun.',
       references: ['FAA, AIM, chap. 8-1'],
@@ -167,7 +167,7 @@ export const humanPerformanceQuestions = [
       statement: 'Un avion reste au même endroit de votre pare-brise et grossit. Que faut-il comprendre ?',
       right: 'Il est sans doute en route de collision',
       wrong: ['Il s’éloigne', 'Il vole en parallèle, sans danger', 'Il va passer derrière vous'],
-      explanation: 'Manœuvrez tout de suite, et continuez à surveiller les autres avions.',
+      explanation: 'Un avion qui grossit sans se déplacer sur le pare-brise se rapproche de vous. Manœuvrez tout de suite, et continuez à surveiller les autres avions.',
       references: ['FAA, AIM, chap. 8-1'],
     },
     {

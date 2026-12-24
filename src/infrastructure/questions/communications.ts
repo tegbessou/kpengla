@@ -57,7 +57,7 @@ export const communicationsQuestions = [
       statement: 'Selon la règle générale, chiffre par chiffre, comment énoncez-vous la fréquence 121,500 ?',
       right: '« Unité deux unité décimale cinq »',
       wrong: ['« Unité deux unité décimale zéro cinq »', '« Unité deux unité cinq »', '« Unité deux unité décimale cinq zéro zéro »'],
-      explanation: 'On donne les six chiffres, sauf si les deux derniers sont des zéros : quatre suffisent alors. En français, l’énoncé courant est admis aussi.',
+      explanation: 'On donne les six chiffres, sauf si les deux derniers sont des zéros : quatre suffisent alors. En français, l’énoncé courant est admis aussi, si la liaison est bonne et sans ambiguïté.',
       references: ['SERA.14035 a) 6)', 'FRA.14035'],
     },
   ]),
