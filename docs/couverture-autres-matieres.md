@@ -191,25 +191,25 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Pressions statique, dynamique et totale | `lift-density-and-dynamic-pressure` |
 | Masse volumique | `lift-density-and-dynamic-pressure` |
 | Vitesse indiquée et vitesse vraie | `stall-at-altitude`, `instruments-true-airspeed` |
-| Lignes de courant, écoulement à deux et trois dimensions | aucune |
+| Lignes de courant, écoulement à deux et trois dimensions | `lift-air-around-the-tip` |
 | Résultante aérodynamique, portance, traînée | `lift-four-forces`, `lift-double-speed` |
 | Incidence | `lift-angle-of-attack` |
 | Profil : corde, cambrure, épaisseur relative | `lift-chord-line`, `lift-camber` |
 | Forme en plan : allongement | `lift-aspect-ratio` |
-| Forme en plan : emplanture, extrémité, aile effilée | aucune |
-| Écoulement sur le profil : lignes de courant et point d’arrêt | aucune |
+| Forme en plan : emplanture, extrémité, aile effilée | `lift-tapered-wing` |
+| Écoulement sur le profil : lignes de courant et point d’arrêt | `lift-stagnation-point` |
 | Répartition des pressions | `lift-upper-surface-pressure` |
 | Centre de poussée | `lift-centre-of-pressure` |
 | Décollement aux fortes incidences et courbe de portance | `lift-top-of-the-lift-curve`, `stall-cause` |
 | Coefficient et formule de portance | `lift-double-speed`, `lift-slower-in-level`, `lift-density-and-dynamic-pressure` |
 | Coefficient et formule de traînée | `lift-parasite-drag` |
-| Écoulement en envergure, tourbillons marginaux, déflexion | `lift-wake-behind-heavy` |
+| Écoulement en envergure, tourbillons marginaux, déflexion | `lift-wake-behind-heavy`, `lift-air-around-the-tip` |
 | Turbulence de sillage : causes et durée | `lift-wake-behind-heavy`, `shear-wake-origin` |
 | Traînée induite | `lift-induced-drag`, `lift-ground-effect` |
 | Traînée parasite : pression, frottement, interférence | `lift-interference-drag`, `lift-parasite-drag` |
 | Traînée totale selon la vitesse | `lift-minimum-drag`, `lift-induced-drag`, `lift-parasite-drag` |
 | Effet de sol | `lift-ground-effect`, `lift-floating-in-ground-effect` |
-| Couche limite laminaire et turbulente, transition | aucune |
+| Couche limite laminaire et turbulente, transition | `lift-boundary-layer` |
 | Décrochage : décollement et effets sur portance, traînée et tangage | `stall-cause` |
 | Décrochage : vibrations et emploi des commandes | `stall-warning-signs`, `stall-ailerons-in-a-spin` |
 | Vitesse de décrochage : centrage | `stall-forward-centre-of-gravity` |
@@ -222,7 +222,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Sortie de décrochage | `stall-first-action` |
 | Décrochage au moteur | `stall-power-on-stall` |
 | Décrochage en virage, en montée et en descente | `stall-base-to-final` |
-| Décrochage d’un avion à empennage en T | aucune |
+| Décrochage d’un avion à empennage en T | `stall-deep-stall` |
 | Vrille : développement, reconnaissance, sortie | `stall-spin-condition`, `stall-spin-recovery`, `stall-spin-height-loss`, `stall-ailerons-in-a-spin`, `stall-base-to-final` |
 | Décrochage avec du givre | `stall-ice-lowers-critical-angle` |
 | Volets : effets et types | `stall-flaps-effect`, `stability-fowler-flap`, `stability-flaps-and-pitch` |
@@ -230,37 +230,37 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Dispositifs de bord d’attaque | `stability-leading-edge-slot` |
 | Contamination de l’aile : givre, neige, gelée blanche | `stall-ice-lowers-critical-angle`, `hazards-frost-on-wing` |
 | Contamination de l’aile : pluie | aucune |
-| Contamination : effets sur les gouvernes et les volets | aucune |
+| Contamination : effets sur les gouvernes et les volets | `stall-ice-and-control` |
 | Équilibre en vol horizontal | `lift-four-forces` |
-| Moyens d’équilibrage : aile, empennage, canard, lest | aucune |
+| Moyens d’équilibrage : aile, empennage, canard, lest | `stability-canard` |
 | Stabilité statique et dynamique | `stability-static-stability` |
 | Centrage : limites et effets sur la stabilité | `stability-aft-centre-of-gravity`, `stability-forward-centre-of-gravity` |
 | Stabilité latérale et directionnelle | `stability-dihedral` |
 | Virage engagé | `stability-spiral-dive-recovery`, `stability-spiral-dive-recognition` |
-| Les trois axes | `stability-three-axes` |
+| Les trois axes | `stability-three-axes`, `stability-rudder-axis` |
 | Commande de tangage | `stability-elevator` |
-| Commande de lacet | aucune |
+| Commande de lacet | `stability-rudder-axis` |
 | Commande de roulis | `stability-three-axes` |
 | Lacet inverse | `stability-adverse-yaw` |
-| Moyens de réduire le lacet inverse : ailerons Frise et différentiels | aucune |
-| Compensation aérodynamique : tabs et servo-tabs | aucune |
-| Équilibrage des masses des gouvernes | aucune |
+| Moyens de réduire le lacet inverse : ailerons Frise et différentiels | `stability-differential-ailerons`, `stability-frise-aileron` |
+| Compensation aérodynamique : tabs et servo-tabs | `stability-balance-tab`, `stability-antiservo-tab` |
+| Équilibrage des masses des gouvernes | `stability-aileron-counterweight`, `stability-control-surface-flutter` |
 | Compensateur | `stability-trim-purpose` |
-| Limites : flottement aéroélastique | aucune |
+| Limites : flottement aéroélastique | `stability-control-surface-flutter` |
 | Limites : VFE | `instruments-white-arc` |
 | Limites : VNO et VNE | `mechanics-never-exceed`, `instruments-yellow-arc` |
 | Domaine de manœuvre : facteur de charge, VA, catégories | `mechanics-flight-envelope`, `mechanics-load-factor`, `mechanics-manoeuvring-speed`, `mechanics-beyond-the-limit-load` |
 | Domaine de rafale | `mechanics-faster-in-gusts` |
 | Hélice : du couple moteur à la traction, pas | `mechanics-propeller-blade`, `engine-climb-propeller` |
-| Hélice : vrillage de la pale | aucune |
-| Hélice : effets du givre | aucune |
-| Hélice : traînée en moulinet après panne moteur | aucune |
+| Hélice : vrillage de la pale | `mechanics-blade-twist` |
+| Hélice : effets du givre | `mechanics-ice-on-one-blade` |
+| Hélice : traînée en moulinet après panne moteur | `mechanics-propeller-as-a-brake` |
 | Hélice : couple de renversement | `mechanics-left-turning-tendency` |
 | Hélice : souffle hélicoïdal | `mechanics-left-turning-tendency` |
 | Hélice : traction dissymétrique | `mechanics-asymmetric-blade-effect`, `mechanics-left-turning-tendency` |
 | Vol horizontal stabilisé | `lift-four-forces`, `lift-slower-in-level` |
 | Montée stabilisée | `mechanics-climb-excess-power` |
-| Descente stabilisée au moteur | aucune |
+| Descente stabilisée au moteur | `mechanics-descent-same-power` |
 | Vol plané | `mechanics-glide-and-mass`, `mechanics-stretching-the-glide` |
 | Virage : inclinaison, facteur de charge, rayon, taux standard | `mechanics-turn-force`, `mechanics-level-turn-back-pressure`, `mechanics-turn-radius-and-speed`, `mechanics-forty-five-degree-turn`, `mechanics-standard-rate-bank`, `stall-sixty-degree-turn` |
 
@@ -346,7 +346,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Fuselage : construction | `airframe-semi-monocoque`, `airframe-firewall` |
 | Portes, pare-brise et fenêtres | aucune |
 | Matériaux de structure | aucune |
-| Gouvernes : construction et vibrations aéroélastiques | aucune |
+| Gouvernes : construction et vibrations aéroélastiques | `stability-aileron-counterweight`, `stability-control-surface-flutter` |
 | Hydraulique : principes, circuit et pannes | `airframe-hydraulic-relief-valve` |
 | Hydraulique : fluides | aucune |
 | Train d’atterrissage : types | `airframe-nosewheel-advantage` |
@@ -362,10 +362,10 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Circuit d’essence : eau, avitaillement et jaugeage | `airframe-water-in-sample`, `airframe-fill-after-flight`, `airframe-fuel-gauge-trust`, `airframe-bonding-before-refuelling` |
 | Courant continu, loi d’Ohm et puissance | `airframe-load-current` |
 | Courant alternatif | aucune |
-| Montages en série et en parallèle | aucune |
+| Montages en série et en parallèle | `airframe-battery-cells-in-series` |
 | Effets du champ magnétique dans un circuit | aucune |
-| Batterie : types, caractéristiques et limites | `airframe-alternator-voltage`, `airframe-alternator-failure` |
-| Chargeurs de batterie | aucune |
+| Batterie : types, caractéristiques et limites | `airframe-alternator-voltage`, `airframe-alternator-failure`, `airframe-battery-cells-in-series`, `airframe-discharged-battery-in-the-cold`, `airframe-battery-charger-choice` |
+| Chargeurs de batterie | `airframe-battery-charger-choice` |
 | Électricité statique, déperditeurs et foudre | `airframe-bonding-before-refuelling` |
 | Production de courant et pannes | `airframe-alternator-role`, `airframe-alternator-failure`, `airframe-ammeter-discharge`, `airframe-ammeter-overcharge`, `airframe-alternator-or-generator`, `airframe-alternator-voltage` |
 | Disjoncteurs | `airframe-circuit-breaker` |
@@ -388,7 +388,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Conduite du moteur | `engine-power-order`, `engine-detonation`, `engine-cowl-flaps`, `engine-oil-pressure-and-temperature` |
 | Moteurs à turbine | aucune |
 | Détection d’incendie | aucune |
-| Mesure de pression : capteurs | aucune |
+| Mesure de pression : capteurs | `instruments-bourdon-tube` |
 | Mesure de température : capteurs | `engine-exhaust-gas-temperature` |
 | Jauge à essence | `airframe-fuel-gauge-trust` |
 | Débitmètre | aucune |
@@ -413,8 +413,8 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Modes de transmission : VHF, HF et satellite | `exchanges-vhf-range` |
 | Systèmes d’alerte et anticollision | aucune |
 | Avertisseur de décrochage | aucune |
-| Radioaltimètre | aucune |
-| Alerte de survitesse | aucune |
+| Radioaltimètre | `instruments-radio-altimeter` |
+| Alerte de survitesse | `instruments-striped-pointer` |
 | Écrans électroniques | `instruments-speed-tape` |
 
 ## Navigation

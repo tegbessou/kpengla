@@ -78,6 +78,8 @@ describe('Question bank', () => {
     ['FAA, AIM, chap. 4-5', 'chap4_section_5'],
     ['Cessna 172RG, manuel de vol, feux', '3-6.html'],
     ['Cessna 172RG, manuel de vol, atterrissage forcé', '3-4.html'],
+    ['FAA, Airframe Handbook, chap. 9', 'FAA-H-8083-31B'],
+    ['FAA, Instrument Flying Handbook, chap. 5', 'FAA-H-8083-15B'],
     ['FAA, SAFO 09013', 'SAFO09013'],
     ['AMC1 NCO.OP.125(b), texte de l’autorité britannique', 'regulatorylibrary.caa.co.uk'],
     ['FAA, AIM, chap. 8-1', 'chap8_section_1'],
