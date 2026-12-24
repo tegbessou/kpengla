@@ -100,6 +100,22 @@ export const proceduresQuestions = [
       explanation: 'Réserver ce mot évite qu’un pilote croie, à tort, être autorisé à décoller. Avant l’autorisation, on parle de « départ ».',
       references: ['SERA.14045 c)', 'FRA.14045 c)'],
     },
+    {
+      id: 'procedures-transponder-all-flight',
+      statement: 'En VFR avec un transpondeur en état de marche, quand devez-vous le faire fonctionner ?',
+      right: 'Pendant tout le vol',
+      wrong: ['En espace contrôlé seulement', 'À la demande du contrôle seulement', 'Au-dessus de 3 000 ft seulement'],
+      explanation: 'La règle vaut même là où aucun radar ne vous interroge. Les aéronefs sans alimentation électrique suffisante, comme certains planeurs, en sont dispensés hors des espaces où le transpondeur est obligatoire.',
+      references: ['SERA.13001 a) et c)'],
+    },
+    {
+      id: 'procedures-qfe-on-the-ground',
+      statement: 'Vous êtes au parking d’un aérodrome situé à 900 ft d’altitude. Qu’indique votre altimètre calé sur le QFE de cet aérodrome ?',
+      right: 'Environ 0 ft',
+      wrong: ['Environ 900 ft', 'Environ 1 800 ft', 'Environ 1 013 ft'],
+      explanation: 'Calé sur le QFE, l’altimètre indique la hauteur au-dessus de l’aérodrome. Sur le QNH, il indiquerait l’altitude, soit 900 ft.',
+      references: ['GM1 article 2 (84)', 'SERA.8015 eb)'],
+    },
   ]),
   ...questionsOn('procedures', 2, [
     {
@@ -222,6 +238,30 @@ export const proceduresQuestions = [
       explanation: 'Avec le QNH, l’altimètre indique une altitude : au sol, celle du terrain. Il indiquerait 0 avec le QFE, calage de la pression du terrain.',
       references: ['SERA, article 2, définitions 39 et 84'],
     },
+    {
+      id: 'procedures-qfe-in-the-circuit',
+      statement: 'L’aérodrome est à 600 ft d’altitude. Vous tournez dans le circuit à 1 600 ft sur le QNH, puis vous calez l’altimètre sur le QFE. Qu’indique-t-il à peu près ?',
+      right: '1 000 ft',
+      wrong: ['600 ft', '1 600 ft', '2 200 ft'],
+      explanation: 'Le QFE donne une hauteur au-dessus de l’aérodrome : 1 600 − 600. En l’annonçant, parlez de hauteur et non d’altitude.',
+      references: ['GM1 article 2 (84)', 'SERA.8015 eb)'],
+    },
+    {
+      id: 'procedures-transponder-standby',
+      statement: 'Le contrôleur vous dit « Transpondeur standby ». Que faites-vous ?',
+      right: 'Vous suspendez l’émission du transpondeur',
+      wrong: ['Vous gardez le code et attendez son rappel', 'Vous affichez le code 7000', 'Vous appuyez sur la touche IDENT'],
+      explanation: 'La coupure est momentanée : il vous dira quand reprendre. Employé seul, « Standby » veut dire « Attendez que je vous rappelle ».',
+      references: ['FRA.APPENDICE 6, 2.3.8'],
+    },
+    {
+      id: 'procedures-recycle-transponder',
+      statement: 'Le contrôleur vous dit « Recyclez transpondeur 4512 ». Que faites-vous ?',
+      right: 'Vous affichez de nouveau le code 4512',
+      wrong: ['Vous quittez le code 4512 pour 7000', 'Vous arrêtez le transpondeur jusqu’à l’atterrissage', 'Vous appuyez sur IDENT sans toucher au code'],
+      explanation: 'Le code reçu au sol diffère sans doute de celui qui vous est assigné. Répondez « Je recycle 4512 ».',
+      references: ['FRA.APPENDICE 6, 2.3.4', 'SERA.13005 c)'],
+    },
   ]),
   ...questionsOn('procedures', 3, [
     {
@@ -327,6 +367,14 @@ export const proceduresQuestions = [
       wrong: ['« Roger »', '« Wilco »', '« Standby », puis plus rien'],
       explanation: '« Roger » dit seulement que le message est reçu, sans répondre à la question. Une question qui attend oui ou non se traite par « Affirm » ou « Négatif ».',
       references: ['GM6 SERA.14045'],
+    },
+    {
+      id: 'procedures-stop-altitude-reporting',
+      statement: 'Le contrôleur vous dit « Arrêtez transpondeur Charlie, indication erronée ». Que devez-vous couper ?',
+      right: 'La transmission de l’altitude seulement',
+      wrong: ['Le transpondeur en entier', 'L’altimètre de bord seulement', 'La radio et le transpondeur'],
+      explanation: 'Le mode C transmet l’altitude-pression. Votre code reste émis, et le contrôle garde ainsi votre position.',
+      references: ['FRA.APPENDICE 6, 2.3.13'],
     },
   ]),
 ]

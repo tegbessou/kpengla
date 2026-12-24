@@ -156,6 +156,14 @@ export const airspaceQuestions = [
       explanation: 'Le VFR spécial se fait de jour, sauf autorisation contraire. La France ne l’a accordée de nuit qu’aux hélicoptères, sous conditions.',
       references: ['SERA.5010 a)', 'FRA.5010 a)'],
     },
+    {
+      id: 'airspace-afis-role',
+      statement: 'Un agent AFIS vous donne la piste en service et le trafic connu. Peut-il lui-même vous autoriser à atterrir ?',
+      right: 'Non, il informe mais ne contrôle pas',
+      wrong: ['Oui, comme une tour de contrôle', 'Oui, si vous avez déposé un plan de vol', 'Non, il ne s’adresse qu’aux vols IFR'],
+      explanation: 'L’AFIS est le service d’information de vol d’aérodrome. À vous d’assurer l’espacement et de décider. Il peut seulement relayer une clairance venue d’un organisme de contrôle.',
+      references: ['SERA.9005 d)', 'FRA.APPENDICE 6, 1.2.5'],
+    },
   ]),
   ...questionsOn('airspace', 3, [
     {
