@@ -114,7 +114,7 @@ export const proceduresQuestions = [
       right: 'Environ 0 ft',
       wrong: ['Environ 900 ft', 'Environ 1 800 ft', 'Environ 1 013 ft'],
       explanation: 'Calé sur le QFE, l’altimètre indique la hauteur au-dessus de l’aérodrome. Sur le QNH, il indiquerait l’altitude, soit 900 ft.',
-      references: ['GM1 article 2 (84)', 'SERA.8015 eb)'],
+      references: ['SERA, GM1 article 2 (84)', 'SERA.8015 eb)'],
     },
   ]),
   ...questionsOn('procedures', 2, [
@@ -244,7 +244,7 @@ export const proceduresQuestions = [
       right: '1 000 ft',
       wrong: ['600 ft', '1 600 ft', '2 200 ft'],
       explanation: 'Le QFE donne une hauteur au-dessus de l’aérodrome : 1 600 − 600. En l’annonçant, parlez de hauteur et non d’altitude.',
-      references: ['GM1 article 2 (84)', 'SERA.8015 eb)'],
+      references: ['SERA, GM1 article 2 (84)', 'SERA.8015 eb)'],
     },
     {
       id: 'procedures-transponder-standby',
