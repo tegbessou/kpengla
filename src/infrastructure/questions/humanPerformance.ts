@@ -708,7 +708,7 @@ export const humanPerformanceQuestions = [
       right: 'L’attitude se modifie, la personnalité très peu',
       wrong: ['La personnalité se modifie, l’attitude très peu', 'L’attitude est innée, la personnalité s’apprend', 'La personnalité n’influence jamais les décisions'],
       explanation: 'La personnalité se fixe très tôt et résiste au changement. L’attitude est une disposition à réagir d’une certaine façon, que la formation peut faire évoluer.',
-      references: ['FAA, AC 60-22, § 5'],
+      references: ['FAA, AC 60-22, § 5, définitions b et g'],
     },
   ]),
   ...questionsOn('decision', 3, [

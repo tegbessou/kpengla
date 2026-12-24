@@ -36,7 +36,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Hygiène et forme personnelles | `health-fitness-check` |
 | Rythmes biologiques : perturbations, symptômes, gestion | `health-body-clock-daylight`, `health-jet-lag-direction` |
 | Sommeil | `health-sleep-duration`, `health-acute-fatigue`, `health-sleep-apnoea` |
-| Affections courantes : rhume, grippe, troubles digestifs | `physiology-ears-in-descent`, `physiology-sinus-block` |
+| Affections courantes : rhume, grippe, troubles digestifs | `physiology-ears-in-descent`, `physiology-sinus-block`, `health-meal-before-flight` |
 | Gaz enfermés, barotraumatisme et plongée | `physiology-ear-equalising`, `physiology-ears-in-descent`, `physiology-sinus-block`, `health-scuba-diving` |
 | Obésité | `health-sleep-apnoea` |
 | Hygiène alimentaire | `health-meal-before-flight` |
@@ -123,7 +123,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Front stationnaire | `fronts-stationary-front` |
 | Déplacement des fronts et cycle de vie d’une perturbation | `fronts-front-speed` |
 | Évolution des éléments au passage d’une perturbation | `fronts-cold-front-passage`, `fronts-warm-front-passage` |
-| Anticyclones, dorsales et subsidence | `fronts-high-pressure`, `fronts-winter-high` |
+| Anticyclones, dorsales et subsidence | `fronts-high-pressure`, `fronts-winter-high`, `fronts-cold-high-aloft` |
 | Dépressions thermiques | `fronts-continental-summer-low` |
 | Dépressions orographiques et polaires | `fronts-lee-low`, `fronts-polar-low` |
 | Thalwegs | `fronts-trough` |
@@ -208,9 +208,9 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Décollement aux fortes incidences et courbe de portance | `lift-top-of-the-lift-curve`, `stall-cause` |
 | Coefficient et formule de portance | `lift-double-speed`, `lift-slower-in-level`, `lift-density-and-dynamic-pressure` |
 | Coefficient et formule de traînée | `lift-parasite-drag` |
-| Écoulement en envergure, tourbillons marginaux, déflexion | `lift-wake-behind-heavy`, `lift-air-around-the-tip` |
+| Écoulement en envergure, tourbillons marginaux, déflexion | `lift-wake-behind-heavy`, `lift-air-around-the-tip`, `lift-infinite-wing` |
 | Turbulence de sillage : causes et durée | `lift-wake-behind-heavy`, `shear-wake-origin` |
-| Traînée induite | `lift-induced-drag`, `lift-ground-effect` |
+| Traînée induite | `lift-induced-drag`, `lift-ground-effect`, `lift-infinite-wing` |
 | Traînée parasite : pression, frottement, interférence | `lift-interference-drag`, `lift-parasite-drag` |
 | Traînée totale selon la vitesse | `lift-minimum-drag`, `lift-induced-drag`, `lift-parasite-drag` |
 | Effet de sol | `lift-ground-effect`, `lift-floating-in-ground-effect` |
@@ -236,7 +236,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Dispositifs de bord d’attaque | `stability-leading-edge-slot` |
 | Contamination de l’aile : givre, neige, gelée blanche | `stall-ice-lowers-critical-angle`, `hazards-frost-on-wing` |
 | Contamination de l’aile : pluie | `stall-heavy-rain` |
-| Contamination : effets sur les gouvernes | `stall-ice-and-control` |
+| Contamination : effets sur les gouvernes | `stall-ice-and-control`, `stall-iced-tailplane-recovery` |
 | Contamination : sortie des volets, empennage givré | `stall-iced-tailplane-flaps`, `stall-iced-tailplane-recovery` |
 | Contamination : effets sur les volets eux-mêmes | aucune |
 | Équilibre en vol horizontal | `lift-four-forces` |

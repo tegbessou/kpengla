@@ -406,10 +406,10 @@ export const principlesOfFlightQuestions = [
     },
     {
       id: 'stall-iced-tailplane-flaps',
-      statement: 'Votre empennage horizontal, qui porte vers le bas, est givré. En finale, vous sortez les volets et l’avion pique brutalement. Quelle est la cause la plus probable ?',
-      right: 'L’empennage a décroché',
-      wrong: ['L’aile a décroché la première', 'Le centre de gravité a avancé', 'Les volets ont calé l’hélice'],
-      explanation: 'Les volets augmentent l’incidence négative de l’empennage, qui décroche plus tôt avec du givre. Sa force vers le bas disparaît et le nez tombe. Le décrochage peut survenir au-dessous de VFE.',
+      statement: 'Pourquoi la sortie des volets peut-elle faire décrocher un empennage givré, qui porte vers le bas ?',
+      right: 'Elle augmente son incidence négative',
+      wrong: ['Elle réduit son incidence négative', 'Elle recule le centre de gravité', 'Elle diminue sa surface portante'],
+      explanation: 'Avec du givre, l’empennage décroche plus tôt. Sa force vers le bas chute et le nez tombe. Le décrochage peut survenir au-dessous de VFE.',
       references: ['FAA, Instrument Flying Handbook, p. 4-15 et 4-16'],
     },
     {
@@ -417,7 +417,7 @@ export const principlesOfFlightQuestions = [
       statement: 'Conditions givrantes : juste après la sortie d’un cran de volets, l’avion pique de lui-même et la profondeur perd son efficacité. Quelle est la première action ?',
       right: 'Rentrer ce cran et tirer sur le manche',
       wrong: ['Sortir le cran suivant et pousser sur le manche', 'Garder les volets et accélérer en piqué', 'Garder les volets et relâcher le manche'],
-      explanation: 'Ces signes sont ceux d’un empennage givré qui décroche. On revient au braquage précédent, on cabre avec mesure et on adapte vitesse et puissance. C’est l’inverse d’un décrochage de l’aile, où l’on réduit l’incidence. Le manuel de vol prime.',
+      explanation: 'Ces signes sont ceux d’un empennage givré qui décroche. On revient au braquage précédent, on cabre avec mesure, puis on prend la vitesse qui convient à ce braquage. Garder les volets et accélérer aggrave le décrochage. C’est l’inverse d’un décrochage de l’aile, où l’on réduit l’incidence. Le manuel de vol prime.',
       references: ['FAA, Instrument Flying Handbook, p. 4-16'],
     },
   ]),

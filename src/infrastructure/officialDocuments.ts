@@ -92,7 +92,7 @@ const DOCUMENTS: readonly { readonly citedAs: RegExp; readonly url: string }[] =
     url: 'https://www.faa.gov/sites/faa.gov/files/2022-10/AC60-22part1.pdf',
   },
   {
-    citedAs: /^Cours de météorologie, mixing ratio$/,
+    citedAs: /^Cours de météorologie, tpub\.com, p\. 1-24$/,
     url: 'https://www.tpub.com/weather2/1-24.htm',
   },
   {
