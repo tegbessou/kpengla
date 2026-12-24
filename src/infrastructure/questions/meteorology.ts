@@ -611,7 +611,7 @@ export const meteorologyQuestions = [
       statement: 'Votre route traverse un col barométrique, entre deux anticyclones et deux dépressions. Quel vent y trouve-t-on en général ?',
       right: 'Un vent faible, de direction mal définie',
       wrong: ['Un vent fort, parallèle à la ligne des anticyclones', 'Un vent fort, dirigé d’une dépression vers l’autre', 'Un vent modéré, toujours d’ouest'],
-      explanation: 'Ne le confondez pas avec un col de montagne, où le vent peut s’accélérer.',
+      explanation: 'Un col barométrique est une zone de pression, pas un col de montagne.',
       references: ['Météo-France, Guide aviation 2024, p. 29'],
     },
   ]),
