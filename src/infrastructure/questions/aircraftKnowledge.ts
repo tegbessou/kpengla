@@ -447,7 +447,7 @@ export const aircraftKnowledgeQuestions = [
       statement: 'Pourquoi le compas magnétique devient-il inutilisable près d’un pôle magnétique ?',
       right: 'La part horizontale du champ y est trop faible',
       wrong: ['Le champ magnétique y est nul', 'Le froid y fige le liquide du compas', 'La déclinaison y est toujours nulle'],
-      explanation: 'Le champ plonge vers le sol de plus en plus fort en approchant du pôle. Cette inclinaison cause aussi les erreurs du compas en virage et en accélération.',
+      explanation: 'Plus on approche du pôle, plus le champ s’incline par rapport au sol. Cette inclinaison cause aussi les erreurs du compas en virage et en accélération.',
       references: ['FAA, Pilot’s Handbook, chap. 8'],
     },
   ]),

@@ -360,7 +360,7 @@ export const navigationQuestions = [
       right: 'Du 360° pour 20 kt',
       wrong: ['Du 180° pour 20 kt', 'Du 360° pour 80 kt', 'Du 090° pour 20 kt'],
       explanation: 'Cap et route sont égaux : il n’y a pas de dérive, donc pas de vent de travers. L’écart entre vitesse propre et vitesse sol donne le vent de face.',
-      references: ['FAA, Pilot’s Handbook, chap. 16'],
+      references: ['FAA, Pilot’s Handbook, chap. 16', 'Triangle des vitesses : méthode usuelle de calcul'],
     },
   ]),
   ...questionsOn('dead-reckoning', 3, [
