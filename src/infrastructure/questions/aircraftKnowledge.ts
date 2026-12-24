@@ -442,5 +442,13 @@ export const aircraftKnowledgeQuestions = [
       explanation: 'La pression enfermée est trop faible pour cette hauteur. L’altimètre reste, lui, figé à 5 000 ft. Ouvrez la statique de secours, si l’avion en a une.',
       references: ['FAA, Pilot’s Handbook, chap. 8'],
     },
+    {
+      id: 'instruments-compass-near-the-pole',
+      statement: 'Pourquoi le compas magnétique devient-il inutilisable près d’un pôle magnétique ?',
+      right: 'La part horizontale du champ y est trop faible',
+      wrong: ['Le champ magnétique y est nul', 'Le froid y fige le liquide du compas', 'La déclinaison y est toujours nulle'],
+      explanation: 'Plus on approche du pôle, plus le champ s’incline par rapport au sol. Cette inclinaison cause aussi les erreurs du compas en virage et en accélération.',
+      references: ['FAA, Pilot’s Handbook, chap. 8'],
+    },
   ]),
 ]
