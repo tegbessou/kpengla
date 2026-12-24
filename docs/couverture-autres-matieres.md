@@ -23,7 +23,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Vision : anatomie, champ visuel, vision centrale et périphérique | `senses-central-vision`, `senses-night-off-centre` |
 | Vision binoculaire et monoculaire, indices de distance | `senses-one-eye-distance-cue` |
 | Vision de nuit | `senses-dark-adaptation`, `senses-night-off-centre`, `senses-autokinesis`, `senses-black-hole` |
-| Balayage visuel et veille extérieure | `senses-scan-by-sectors`, `senses-collision-course`, `senses-inside-outside-time`, `senses-empty-field`, `decision-head-down` |
+| Balayage visuel et veille extérieure | `senses-scan-by-sectors`, `senses-collision-course`, `senses-inside-outside-time`, `senses-empty-field`, `decision-head-down`, `instruments-empty-traffic-display` |
 | Défauts de la vision | `senses-colour-vision-limit`, `licences-first-glasses` |
 | Audition : anatomie | aucune |
 | Audition : dangers du vol et perte d’audition | aucune |
@@ -220,7 +220,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Vitesse de décrochage : masse et charge alaire | `stall-heavier` |
 | Vitesse de décrochage : facteur de charge | `stall-sixty-degree-turn`, `stall-high-speed-stall`, `mechanics-forty-five-degree-turn` |
 | Décrochage en envergure : forme en plan, vrillage, ailerons | `stall-root-stalls-first` |
-| Avertissement de décrochage et marge de vitesse | `stall-warning-signs`, `stall-final-approach-speed` |
+| Avertissement de décrochage et marge de vitesse | `stall-warning-signs`, `stall-final-approach-speed`, `instruments-stall-warning-forms`, `instruments-stall-warning-without-power` |
 | Sortie de décrochage | `stall-first-action` |
 | Décrochage au moteur | `stall-power-on-stall` |
 | Décrochage en virage, en montée et en descente | `stall-base-to-final` |
@@ -337,7 +337,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Plan de vol OACI : forme et contenu | `planning-flight-plan-endurance`, `planning-people-on-board-unknown`, `planning-no-life-jackets-box`, `planning-abbreviated-flight-plan` |
 | Plan de vol OACI : dépôt | `procedures-domestic-flight-plan`, `procedures-crossing-a-border` |
 | Suivi de la route et du temps | `planning-flight-log`, `planning-late-at-checkpoint` |
-| Gestion du carburant en vol | `planning-higher-consumption`, `planning-reserve-at-risk`, `planning-headwind-costs-fuel` |
+| Gestion du carburant en vol | `planning-higher-consumption`, `planning-reserve-at-risk`, `planning-headwind-costs-fuel`, `instruments-fuel-flow-endurance` |
 | Modification du vol en cours de route | `planning-reserve-at-risk`, `planning-late-at-checkpoint`, `planning-higher-consumption`, `planning-diversion-fuel`, `planning-local-flight-reserve` |
 
 ## Connaissance de l’avion
@@ -347,35 +347,37 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Charges et contraintes sur la structure | `airframe-semi-monocoque` |
 | Voilure et empennage : construction | `airframe-ribs`, `airframe-spars` |
 | Fuselage : construction | `airframe-semi-monocoque`, `airframe-firewall` |
-| Portes, pare-brise et fenêtres | aucune |
-| Matériaux de structure | aucune |
-| Gouvernes : construction et vibrations aéroélastiques | `stability-aileron-counterweight`, `stability-control-surface-flutter` |
+| Portes, pare-brise et fenêtres | `airframe-door-hard-to-close` |
+| Matériaux de structure | `airframe-composite-fibres`, `airframe-composite-metal-mesh` |
+| Gouvernes : construction | `airframe-stabilator` |
+| Gouvernes : vibrations aéroélastiques | `stability-aileron-counterweight`, `stability-control-surface-flutter` |
 | Hydraulique : principes, circuit et pannes | `airframe-hydraulic-relief-valve` |
-| Hydraulique : fluides | aucune |
+| Hydraulique : fluides | `airframe-hydraulic-fluid-type` |
 | Train d’atterrissage : types | `airframe-nosewheel-advantage` |
-| Train rentrant | aucune |
-| Orientation de la roulette de nez | aucune |
-| Freins | `airframe-differential-braking`, `airframe-wheel-brakes-position`, `airframe-leaking-brake-line` |
+| Train rentrant | `airframe-retractable-gear-benefit`, `airframe-gear-on-weak-battery` |
+| Orientation de la roulette de nez | `airframe-nosewheel-steering`, `airframe-castering-nosewheel` |
+| Freins | `airframe-differential-braking`, `airframe-wheel-brakes-position`, `airframe-leaking-brake-line`, `airframe-castering-nosewheel` |
 | Roues et pneus | `airframe-tyre-inspection` |
 | Commandes de vol principales : pannes et blocages | `airframe-elevator-disconnected` |
 | Commandes secondaires : volets et compensateur | `airframe-elevator-disconnected` |
 | Antigivrage : Pitot | `instruments-pitot-ice` |
-| Antigivrage : pare-brise | aucune |
+| Antigivrage : pare-brise | `airframe-heated-windscreen-on-ground` |
 | Circuit d’essence : réservoirs, sélecteur, pompes, mise à l’air libre | `airframe-tank-vent`, `airframe-fuel-selector`, `airframe-low-wing-pump`, `airframe-one-tank-dry`, `airframe-tank-overflow` |
 | Circuit d’essence : eau, avitaillement et jaugeage | `airframe-water-in-sample`, `airframe-fill-after-flight`, `airframe-fuel-gauge-trust`, `airframe-bonding-before-refuelling` |
 | Courant continu, loi d’Ohm et puissance | `airframe-load-current` |
-| Courant alternatif | aucune |
+| Courant alternatif : production | `airframe-alternator-diodes` |
+| Courant alternatif : tension, amplitude, phase et fréquence | aucune |
 | Montages en série et en parallèle | `airframe-battery-cells-in-series` |
 | Effets du champ magnétique dans un circuit | aucune |
-| Batterie : types, caractéristiques et limites | `airframe-alternator-voltage`, `airframe-alternator-failure`, `airframe-battery-cells-in-series`, `airframe-discharged-battery-in-the-cold`, `airframe-battery-charger-choice` |
+| Batterie : types, caractéristiques et limites | `airframe-alternator-voltage`, `airframe-alternator-failure`, `airframe-battery-cells-in-series`, `airframe-discharged-battery-in-the-cold`, `airframe-battery-charger-choice`, `airframe-gear-on-weak-battery` |
 | Chargeurs de batterie | `airframe-battery-charger-choice` |
-| Électricité statique, déperditeurs et foudre | `airframe-bonding-before-refuelling` |
-| Production de courant et pannes | `airframe-alternator-role`, `airframe-alternator-failure`, `airframe-ammeter-discharge`, `airframe-ammeter-overcharge`, `airframe-alternator-or-generator`, `airframe-alternator-voltage` |
+| Électricité statique, déperditeurs et foudre | `airframe-bonding-before-refuelling`, `airframe-composite-metal-mesh` |
+| Production de courant et pannes | `airframe-alternator-role`, `airframe-alternator-failure`, `airframe-ammeter-discharge`, `airframe-ammeter-overcharge`, `airframe-alternator-or-generator`, `airframe-alternator-voltage`, `airframe-alternator-diodes` |
 | Disjoncteurs | `airframe-circuit-breaker` |
-| Interrupteurs et relais | aucune |
+| Interrupteurs et relais | `airframe-master-switch-off`, `airframe-starter-relay` |
 | Distribution et barre bus | `airframe-bus-bar` |
 | Moteurs à pistons : types et principes | `engine-four-strokes`, `engine-diesel-ignition` |
-| Moteurs à pistons : composants | aucune |
+| Moteurs à pistons : composants | `engine-crankshaft`, `engine-opposed-cylinders` |
 | Carburants : types et limites | `engine-fuel-colour`, `engine-substitute-fuel`, `engine-car-petrol`, `engine-detonation` |
 | Carburateur : fonctionnement | `engine-mixture-in-climb` |
 | Injection | `engine-injection-advantage` |
@@ -383,23 +385,24 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Admission d’air et air de secours | `engine-alternate-air` |
 | Refroidissement par air | `engine-air-cooling`, `engine-cowl-flaps` |
 | Lubrification | `engine-oil-role`, `engine-oil-pressure-at-start`, `engine-oil-pressure-and-temperature` |
-| Allumage | `engine-two-magnetos`, `engine-no-magneto-drop`, `engine-ignition-off-engine-runs`, `engine-propeller-by-hand` |
+| Allumage | `engine-two-magnetos`, `engine-no-magneto-drop`, `engine-ignition-off-engine-runs`, `engine-propeller-by-hand`, `airframe-master-switch-off` |
 | Mélange | `engine-mixture-in-climb`, `engine-exhaust-gas-temperature` |
 | Hélice : types et paramètres | `engine-climb-propeller`, `engine-propeller-nick` |
 | Hélice à vitesse constante et sa conduite | `engine-governor`, `engine-power-order`, `engine-ice-constant-speed` |
-| Performances du moteur et suralimentation | aucune |
+| Performances du moteur et suralimentation | `engine-turbocharger-drive`, `engine-critical-altitude` |
 | Conduite du moteur | `engine-power-order`, `engine-detonation`, `engine-cowl-flaps`, `engine-oil-pressure-and-temperature` |
-| Moteurs à turbine | aucune |
+| Moteurs à turbine | `engine-turbine-sections` |
 | Détection d’incendie | aucune |
-| Mesure de pression : capteurs | `instruments-bourdon-tube` |
+| Mesure de pression : capteurs | `instruments-bourdon-tube`, `instruments-manifold-pressure-engine-off` |
 | Mesure de température : capteurs | `engine-exhaust-gas-temperature` |
 | Jauge à essence | `airframe-fuel-gauge-trust` |
-| Débitmètre | aucune |
+| Débitmètre : emploi | `instruments-fuel-flow-endurance` |
+| Débitmètre : fonctionnement | aucune |
 | Transmetteur de position | aucune |
 | Couplemètre | aucune |
 | Tachymètre | `engine-tachometer` |
 | Pressions statique et dynamique : mesure et pannes | `instruments-pitot-feeds`, `instruments-pitot-ice`, `instruments-pitot-blocked-climb`, `instruments-static-blocked-airspeed`, `instruments-static-blocked-effect`, `instruments-alternate-static-error`, `instruments-static-blocked-descent` |
-| Température de l’air extérieur : mesure | aucune |
+| Température de l’air extérieur : mesure | `instruments-outside-air-thermometer` |
 | Altimètre : calages QNH, QFE et 1013,25 | `procedures-altimeter-on-qnh`, `procedures-qfe-in-the-circuit` |
 | Altimètre : hauteur et altitudes indiquée, vraie, pression et densité | `atmosphere-cold-air-true-altitude`, `atmosphere-pressure-altitude`, `performance-density-altitude` |
 | Altimètre : fonctionnement et erreurs | `instruments-static-blocked-effect`, `instruments-alternate-static-error` |
@@ -414,8 +417,8 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Horizon artificiel | `instruments-tumbled-horizon`, `instruments-vacuum-failure` |
 | Conservateur de cap | `instruments-gyro-reset`, `instruments-vacuum-failure` |
 | Modes de transmission : VHF, HF et satellite | `exchanges-vhf-range` |
-| Systèmes d’alerte et anticollision | aucune |
-| Avertisseur de décrochage | aucune |
+| Systèmes d’alerte et anticollision | `instruments-empty-traffic-display` |
+| Avertisseur de décrochage | `instruments-stall-warning-forms`, `instruments-stall-warning-without-power` |
 | Radioaltimètre | `instruments-radio-altimeter` |
 | Alerte de survitesse | `instruments-striped-pointer` |
 | Écrans électroniques | `instruments-speed-tape` |
