@@ -344,35 +344,35 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Charges et contraintes sur la structure | `airframe-semi-monocoque` |
 | Voilure et empennage : construction | `airframe-ribs`, `airframe-spars` |
 | Fuselage : construction | `airframe-semi-monocoque`, `airframe-firewall` |
-| Portes, pare-brise et fenêtres | aucune |
-| Matériaux de structure | aucune |
-| Gouvernes : construction et vibrations aéroélastiques | aucune |
+| Portes, pare-brise et fenêtres | `airframe-door-hard-to-close` |
+| Matériaux de structure | `airframe-composite-fibres`, `airframe-composite-metal-mesh` |
+| Gouvernes : construction et vibrations aéroélastiques | `airframe-stabilator` |
 | Hydraulique : principes, circuit et pannes | `airframe-hydraulic-relief-valve` |
-| Hydraulique : fluides | aucune |
+| Hydraulique : fluides | `airframe-hydraulic-fluid-type` |
 | Train d’atterrissage : types | `airframe-nosewheel-advantage` |
-| Train rentrant | aucune |
-| Orientation de la roulette de nez | aucune |
-| Freins | `airframe-differential-braking`, `airframe-wheel-brakes-position`, `airframe-leaking-brake-line` |
+| Train rentrant | `airframe-retractable-gear-benefit`, `airframe-gear-on-weak-battery` |
+| Orientation de la roulette de nez | `airframe-nosewheel-steering`, `airframe-castering-nosewheel` |
+| Freins | `airframe-differential-braking`, `airframe-wheel-brakes-position`, `airframe-leaking-brake-line`, `airframe-castering-nosewheel` |
 | Roues et pneus | `airframe-tyre-inspection` |
 | Commandes de vol principales : pannes et blocages | `airframe-elevator-disconnected` |
 | Commandes secondaires : volets et compensateur | `airframe-elevator-disconnected` |
 | Antigivrage : Pitot | `instruments-pitot-ice` |
-| Antigivrage : pare-brise | aucune |
+| Antigivrage : pare-brise | `airframe-heated-windscreen-on-ground` |
 | Circuit d’essence : réservoirs, sélecteur, pompes, mise à l’air libre | `airframe-tank-vent`, `airframe-fuel-selector`, `airframe-low-wing-pump`, `airframe-one-tank-dry`, `airframe-tank-overflow` |
 | Circuit d’essence : eau, avitaillement et jaugeage | `airframe-water-in-sample`, `airframe-fill-after-flight`, `airframe-fuel-gauge-trust`, `airframe-bonding-before-refuelling` |
 | Courant continu, loi d’Ohm et puissance | `airframe-load-current` |
-| Courant alternatif | aucune |
+| Courant alternatif | `airframe-alternator-current` |
 | Montages en série et en parallèle | aucune |
 | Effets du champ magnétique dans un circuit | aucune |
-| Batterie : types, caractéristiques et limites | `airframe-alternator-voltage`, `airframe-alternator-failure` |
+| Batterie : types, caractéristiques et limites | `airframe-alternator-voltage`, `airframe-alternator-failure`, `airframe-gear-on-weak-battery` |
 | Chargeurs de batterie | aucune |
-| Électricité statique, déperditeurs et foudre | `airframe-bonding-before-refuelling` |
-| Production de courant et pannes | `airframe-alternator-role`, `airframe-alternator-failure`, `airframe-ammeter-discharge`, `airframe-ammeter-overcharge`, `airframe-alternator-or-generator`, `airframe-alternator-voltage` |
+| Électricité statique, déperditeurs et foudre | `airframe-bonding-before-refuelling`, `airframe-composite-metal-mesh` |
+| Production de courant et pannes | `airframe-alternator-role`, `airframe-alternator-failure`, `airframe-ammeter-discharge`, `airframe-ammeter-overcharge`, `airframe-alternator-or-generator`, `airframe-alternator-voltage`, `airframe-alternator-current` |
 | Disjoncteurs | `airframe-circuit-breaker` |
-| Interrupteurs et relais | aucune |
+| Interrupteurs et relais | `airframe-master-switch-off`, `airframe-starter-relay` |
 | Distribution et barre bus | `airframe-bus-bar` |
 | Moteurs à pistons : types et principes | `engine-four-strokes`, `engine-diesel-ignition` |
-| Moteurs à pistons : composants | aucune |
+| Moteurs à pistons : composants | `engine-crankshaft`, `engine-opposed-cylinders` |
 | Carburants : types et limites | `engine-fuel-colour`, `engine-substitute-fuel`, `engine-car-petrol`, `engine-detonation` |
 | Carburateur : fonctionnement | `engine-mixture-in-climb` |
 | Injection | `engine-injection-advantage` |
@@ -380,23 +380,23 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Admission d’air et air de secours | `engine-alternate-air` |
 | Refroidissement par air | `engine-air-cooling`, `engine-cowl-flaps` |
 | Lubrification | `engine-oil-role`, `engine-oil-pressure-at-start`, `engine-oil-pressure-and-temperature` |
-| Allumage | `engine-two-magnetos`, `engine-no-magneto-drop`, `engine-ignition-off-engine-runs`, `engine-propeller-by-hand` |
+| Allumage | `engine-two-magnetos`, `engine-no-magneto-drop`, `engine-ignition-off-engine-runs`, `engine-propeller-by-hand`, `airframe-master-switch-off` |
 | Mélange | `engine-mixture-in-climb`, `engine-exhaust-gas-temperature` |
 | Hélice : types et paramètres | `engine-climb-propeller`, `engine-propeller-nick` |
 | Hélice à vitesse constante et sa conduite | `engine-governor`, `engine-power-order`, `engine-ice-constant-speed` |
-| Performances du moteur et suralimentation | aucune |
+| Performances du moteur et suralimentation | `engine-turbocharger-drive`, `engine-critical-altitude` |
 | Conduite du moteur | `engine-power-order`, `engine-detonation`, `engine-cowl-flaps`, `engine-oil-pressure-and-temperature` |
-| Moteurs à turbine | aucune |
+| Moteurs à turbine | `engine-turbine-sections` |
 | Détection d’incendie | aucune |
-| Mesure de pression : capteurs | aucune |
+| Mesure de pression : capteurs | `instruments-manifold-pressure-engine-off` |
 | Mesure de température : capteurs | `engine-exhaust-gas-temperature` |
 | Jauge à essence | `airframe-fuel-gauge-trust` |
-| Débitmètre | aucune |
+| Débitmètre | `instruments-fuel-flow-endurance` |
 | Transmetteur de position | aucune |
 | Couplemètre | aucune |
 | Tachymètre | `engine-tachometer` |
 | Pressions statique et dynamique : mesure et pannes | `instruments-pitot-feeds`, `instruments-pitot-ice`, `instruments-pitot-blocked-climb`, `instruments-static-blocked-airspeed`, `instruments-static-blocked-effect`, `instruments-alternate-static-error`, `instruments-static-blocked-descent` |
-| Température de l’air extérieur : mesure | aucune |
+| Température de l’air extérieur : mesure | `instruments-outside-air-thermometer` |
 | Altimètre : calages QNH, QFE et 1013,25 | `procedures-altimeter-on-qnh`, `procedures-qfe-in-the-circuit` |
 | Altimètre : hauteur et altitudes indiquée, vraie, pression et densité | `atmosphere-cold-air-true-altitude`, `atmosphere-pressure-altitude`, `performance-density-altitude` |
 | Altimètre : fonctionnement et erreurs | `instruments-static-blocked-effect`, `instruments-alternate-static-error` |
@@ -411,8 +411,8 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Horizon artificiel | `instruments-tumbled-horizon`, `instruments-vacuum-failure` |
 | Conservateur de cap | `instruments-gyro-reset`, `instruments-vacuum-failure` |
 | Modes de transmission : VHF, HF et satellite | `exchanges-vhf-range` |
-| Systèmes d’alerte et anticollision | aucune |
-| Avertisseur de décrochage | aucune |
+| Systèmes d’alerte et anticollision | `instruments-empty-traffic-display` |
+| Avertisseur de décrochage | `instruments-stall-warning-forms`, `instruments-stall-warning-without-power` |
 | Radioaltimètre | aucune |
 | Alerte de survitesse | aucune |
 | Écrans électroniques | `instruments-speed-tape` |
