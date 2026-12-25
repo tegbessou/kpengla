@@ -24,7 +24,7 @@ const OPEN_SUBJECTS: Subject[] = [
 ]
 const AIRCRAFT_REGISTRATION = /(?<!\p{L})F-(?:[A-Z]{4}|[A-Z]{2})(?!\p{L})/gu
 // Leur définition aiderait à répondre : elle attend l’explication.
-const EXPLAINED_AFTER_ANSWERING = ['PAN', 'AUTO', 'FM', 'FZFG', 'NCD', 'PROB', 'RVR', 'VRB', 'FUEL', 'ROGER', 'RMZ', 'TMZ', 'BKN', 'KT', 'SHRA', 'TEMPO', 'BECMG', 'CAVOK', 'MAYDAY', 'MINIMUM', 'PRIORITY', 'SIGMET', 'VNE', 'HZ', 'BR', 'FG', 'DZ', 'WINTEM', 'NOSIG', 'OCNL', 'CB', 'ISOL', 'FRQ', 'EMBD', 'STAP', 'AIRMET', 'AFIS', 'NIL', 'TWR', 'AVT', 'APP', 'ACC', 'FIC', 'HS', 'ETE', 'HR', 'TBN']
+const EXPLAINED_AFTER_ANSWERING = ['PAN', 'AUTO', 'FM', 'FZFG', 'NCD', 'PROB', 'RVR', 'VRB', 'FUEL', 'ROGER', 'RMZ', 'TMZ', 'BKN', 'KT', 'SHRA', 'TEMPO', 'BECMG', 'CAVOK', 'MAYDAY', 'MINIMUM', 'PRIORITY', 'SIGMET', 'VNE', 'HZ', 'BR', 'FG', 'DZ', 'WINTEM', 'NOSIG', 'OCNL', 'CB', 'ISOL', 'FRQ', 'EMBD', 'STAP', 'AIRMET', 'AFIS', 'NIL', 'TWR', 'AVT', 'APP', 'ACC', 'FIC', 'HS', 'ETE', 'HR', 'TBN', 'EST', 'SFC', 'NOTAMR', 'FEW', 'SCT', 'NSC', 'SW', 'BCFG', 'SPECI', 'COR', 'TS', 'SQL', 'TSGR', 'MOV', 'WKN', 'INTSF', 'STNR', 'NC', 'MT', 'OBSC', 'OBS', 'MOD', 'ICE', 'TL', 'AMD']
 
 function isExplainedAfterAnswering(word: string, question: Question): boolean {
   return EXPLAINED_AFTER_ANSWERING.includes(word) && question.explanation.includes(word)
@@ -71,6 +71,7 @@ describe('Question bank', () => {
     ['SIA, AIC A 06/25', '14940319'],
     ['OACI, annexe 4, § 17.8.2', 'icao_annex_4'],
     ['OACI, annexe 12, § 5.6.2', 'Annex-12'],
+    ['OACI, Doc 10066, appendice 3', '10066_cons_fr'],
     ['OACI, annexe 14, § 5.3.9.7', 'an14'],
     ['USGS, Map Projections', 'usgs.gov'],
     ['US Navy, P-203, projection Lambert', 'P-203'],

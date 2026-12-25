@@ -49,6 +49,8 @@ Trois fichiers accompagnent parfois le lot :
 - `src/infrastructure/glossary.ts` définit les sigles. Un sigle dont la définition donnerait la réponse va dans `EXPLAINED_AFTER_ANSWERING`, dans le même test, et figure dans l'explication.
 - `docs/couverture-droit-aerien.md` cite chaque question de droit aérien, `docs/couverture-autres-matieres.md` chacune des autres.
 
+Un message complet (METAR, TAF, SIGMET, NOTAM, ATIS…) va dans le champ `message`, `\n` entre ses lignes. Il est inventé sur le modèle officiel, avec un aérodrome fictif (`LFXX`).
+
 `npm run quality` doit passer avant la relecture.
 
 ## 4. Faire relire

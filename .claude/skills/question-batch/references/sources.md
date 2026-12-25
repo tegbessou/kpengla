@@ -10,6 +10,8 @@ Les textes extraits vivent dans `.sources/`, à la racine du dépôt et hors de 
 | `reglement-965-2012.txt` | Exploitation non commerciale | NCO |
 | `reglement-996-2010.txt` | Enquêtes sur les accidents | sécurité |
 | `amc1-nco-op-125-royaume-uni.html` | Réserve finale, version britannique | carburant |
+| `reglement-2017-373.txt` | Services de navigation aérienne | NOTAM (annexe VI, appendice 2), SNOWTAM, AIRMET (annexe V, appendice 5) |
+| `oaci-doc-10066.txt` | PANS-AIM de l'OACI, en français | imprimé NOTAM |
 | `oaci-annexe-3.txt` | Annexe 3 de l'OACI | messages météo |
 | `oaci-annexe-4.txt` | Annexe 4 de l'OACI, en français | carte au 1/500 000 |
 | `sia-recueil-cartographique.txt` | Recueil de critères cartographiques du SIA, 2022 | cartes VAC |

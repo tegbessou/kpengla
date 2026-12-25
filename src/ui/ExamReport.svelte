@@ -3,6 +3,7 @@
   import { annotate } from '../domain/glossary'
   import { glossary } from '../infrastructure/glossary'
   import ChartSymbol from './ChartSymbol.svelte'
+  import FullMessage from './FullMessage.svelte'
   import { SUBJECT_LABELS, THEME_LABELS } from './labels'
   import References from './References.svelte'
   import Vocabulary from './Vocabulary.svelte'
@@ -65,6 +66,7 @@
       <li>
         <p>{number}. {question.statement}</p>
         {#if question.symbol}<ChartSymbol symbol={question.symbol} />{/if}
+        {#if question.message}<FullMessage message={question.message} />{/if}
         {#if !right}<p class="given">Votre réponse : {given ?? 'aucune'}</p>{/if}
         <p class="expected">Bonne réponse : {expected}</p>
         <p>{question.explanation}</p>

@@ -5,6 +5,7 @@
   import type { Weather } from '../domain/weather'
   import { glossary } from '../infrastructure/glossary'
   import ChartSymbol from './ChartSymbol.svelte'
+  import FullMessage from './FullMessage.svelte'
   import { LEVEL_LABELS, THEME_LABELS } from './labels'
   import References from './References.svelte'
   import Scene from './Scene.svelte'
@@ -75,6 +76,7 @@
     <p class="theme">{THEME_LABELS[question.theme]}. Niveau {question.level} : {LEVEL_LABELS[question.level].toLowerCase()}</p>
     <h2 bind:this={questionHeading} tabindex="-1">
       {#if question.symbol}<ChartSymbol symbol={question.symbol} />{/if}
+      {#if question.message}<FullMessage message={question.message} />{/if}
       {#each statement as part}{part.text}{#if part.meaning && question.level === 1}<span class="meaning">{` (${part.meaning})`}</span>{/if}{/each}
     </h2>
 

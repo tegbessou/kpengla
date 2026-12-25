@@ -1,6 +1,7 @@
 <script lang="ts">
   import { EXAM_FORMATS, remainingSeconds, type Exam } from '../domain/exam'
   import ChartSymbol from './ChartSymbol.svelte'
+  import FullMessage from './FullMessage.svelte'
   import { SUBJECT_LABELS } from './labels'
 
   interface Props {
@@ -65,6 +66,7 @@
     <p class="position">Question {position + 1} sur {exam.questions.length}</p>
     <h2 bind:this={heading} tabindex="-1">
       {#if question.symbol}<ChartSymbol symbol={question.symbol} />{/if}
+      {#if question.message}<FullMessage message={question.message} />{/if}
       {question.statement}
     </h2>
 
