@@ -1077,7 +1077,7 @@ export const meteorologyQuestions = [
     },
     {
       id: 'reports-full-metar-local-time',
-      message: 'METAR LFXX 090600Z 09006KT 3000 BR SCT008 12/11 Q1021 BECMG 9999 NSC=',
+      message: 'METAR LFXX 090600Z 09006KT 3000 BR SCT008 12/11 Q1021 BECMG 9999 NSW NSC=',
       statement: 'Ce METAR date du mois de juillet, en métropole. Quelle heure légale était-il au moment de l’observation ?',
       right: '8 h',
       wrong: ['6 h', '7 h', '9 h'],
@@ -1086,11 +1086,11 @@ export const meteorologyQuestions = [
     },
     {
       id: 'reports-full-metar-near-saturation',
-      message: 'METAR LFXX 202000Z 00000KT 6000 NSC 09/08 Q1027=',
+      message: 'METAR LFXX 202000Z 00000KT 6000 NSC 13/12 Q1027=',
       statement: 'Quel groupe vous apprend que l’air est presque saturé ?',
-      right: '09/08',
+      right: '13/12',
       wrong: ['6000', 'NSC', 'Q1027'],
-      explanation: '09/08 donne la température, 9 °C, puis le point de rosée, 8 °C. Plus l’écart est faible, plus l’air est proche de la saturation. NSC indique seulement l’absence de nuage significatif.',
+      explanation: '13/12 donne la température, 13 °C, puis le point de rosée, 12 °C. Plus l’écart est faible, plus l’air est proche de la saturation. NSC indique seulement l’absence de nuage significatif.',
       references: ['Météo-France, Guide aviation 2024, p. 17', 'FAA, Pilot’s Handbook, chap. 12'],
     },
     {
@@ -1104,12 +1104,12 @@ export const meteorologyQuestions = [
     },
     {
       id: 'reports-full-speci-nature',
-      message: 'SPECI LFXX 171417Z 26022G38KT 2500 +TSRA BKN012CB 15/13 Q1007=',
+      message: 'SPECI LSXX 171417Z 26022G38KT 2500 +TSRA BKN012CB 15/13 Q1007=',
       statement: 'À quel type de message avez-vous affaire ?',
       right: 'Une observation spéciale',
       wrong: ['Une prévision spéciale pour les deux heures à venir', 'La correction d’un METAR erroné', 'Une observation faite par une station automatique'],
-      explanation: 'SPECI désigne un message d’observation spéciale, METAR un message régulier. Une correction porterait la mention COR et une station automatique la mention AUTO.',
-      references: ['Météo-France, Guide aviation 2024, p. 16'],
+      explanation: 'SPECI désigne un message d’observation spéciale, METAR un message régulier. Une correction porterait la mention COR et une station automatique la mention AUTO. La France ne produit plus de SPECI, mais vous pouvez en lire à l’étranger.',
+      references: ['Météo-France, Guide aviation 2024, p. 16 et 31'],
     },
     {
       id: 'reports-full-taf-lowest-ceiling',
@@ -1220,7 +1220,7 @@ export const meteorologyQuestions = [
       statement: 'L’aérodrome n’a qu’une piste, 09/27. Votre manuel de vol donne 15 kt de vent traversier maximal démontré. Que concluez-vous ?',
       right: 'Le vent moyen suffit à dépasser cette valeur',
       wrong: ['Seules les rafales dépassent cette valeur', 'Le vent est presque dans l’axe de la piste', 'Le vent traversier reste inférieur à 10 kt'],
-      explanation: 'Le vent vient du 190° et la piste est orientée 090°/270°, soit 80° d’écart. Presque tout le vent est traversier : environ 18 kt en moyenne et 31 kt en rafales.',
+      explanation: 'Le vent vient du 190° et la piste est orientée 090°/270°, soit 80° d’écart. Presque tout le vent est traversier : environ 18 kt en moyenne et 32 kt en rafales. Le METAR donne le vent par rapport au nord vrai, la piste est orientée par rapport au nord magnétique : ici, l’écart ne change pas la conclusion.',
       references: ['Météo-France, Guide aviation 2024, p. 16', 'Vent traversier : méthode usuelle de calcul'],
     },
     {
@@ -1265,7 +1265,7 @@ export const meteorologyQuestions = [
       statement: 'Vous pouvez choisir votre heure d’arrivée. Laquelle évite les averses et les orages prévus ?',
       right: '15 h UTC',
       wrong: ['16 h 30 UTC', '17 h UTC', '19 h UTC'],
-      explanation: 'FM181600 remplace toutes les conditions précédentes le 18 à partir de 16 h : rafales, fortes averses, plafond à 1 000 ft et cumulonimbus. De 18 h à 20 h s’ajoutent des orages forts avec grêle.',
+      explanation: 'FM181600 remplace toutes les conditions précédentes le 18 à partir de 16 h : rafales, fortes averses, plafond à 1 000 ft et cumulonimbus. De 18 h à 20 h s’ajoutent des orages avec forte grêle.',
       references: ['Météo-France, Guide aviation 2024, p. 20 et 21'],
     },
     {

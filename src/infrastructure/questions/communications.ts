@@ -216,7 +216,7 @@ export const communicationsQuestions = [
       statement: 'Vous écoutez cet ATIS. En finale pour la piste en service, d’où viendra le vent ?',
       right: 'De la droite, à 20° de l’axe',
       wrong: ['De la gauche, à 20° de l’axe', 'De la droite, à 70° de l’axe', 'De la gauche, à 70° de l’axe'],
-      explanation: 'En finale 27, vous volez au cap 270°. Un vent du 290° vient de 20° plus à droite. L’ATIS donne le vent en degrés magnétiques, comme l’orientation de la piste.',
+      explanation: 'En finale 27, votre trajectoire suit l’axe de piste, orienté au 270° environ. Un vent du 290° vient de 20° plus à droite. L’ATIS donne le vent en degrés magnétiques, comme l’orientation de la piste.',
       references: ['SERA.9010 b) 12)', 'Vent et piste : méthode usuelle de calcul'],
     },
   ]),

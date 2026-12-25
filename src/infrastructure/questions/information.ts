@@ -192,7 +192,7 @@ export const informationQuestions = [
     },
     {
       id: 'information-notam-start',
-      message: 'A1382/27 NOTAMN\nQ) LFMM/QFAXX/IV/NBO/A/000/999/4530N00500E005\nA) LFXX\nB) 2709030500 C) 2709101600\nE) AERODROME RESERVE AUX AERONEFS BASES',
+      message: 'A1382/27 NOTAMN\nQ) LFMM/QFALB/IV/NBO/A/000/999/4530N00500E005\nA) LFXX\nB) 2709030500 C) 2709101600\nE) AERODROME RESERVE AUX AERONEFS BASES',
       statement: 'Quand ce NOTAM entre-t-il en vigueur ?',
       right: 'Le 3 septembre 2027 à 5 h UTC',
       wrong: ['Le 3 septembre 2027 à 5 h, heure légale', 'Le 9 mars 2027 à 5 h UTC', 'Le 10 septembre 2027 à 16 h UTC'],
@@ -201,7 +201,7 @@ export const informationQuestions = [
     },
     {
       id: 'information-notam-estimated-end',
-      message: 'A0944/27 NOTAMN\nQ) LFMM/QFUXX/IV/NBO/A/000/999/4530N00500E005\nA) LFXX\nB) 2706120800 C) 2706301600 EST\nE) AVITAILLEMENT INDISPONIBLE',
+      message: 'A0944/27 NOTAMN\nQ) LFMM/QFUAU/IV/NBO/A/000/999/4530N00500E005\nA) LFXX\nB) 2706120800 C) 2706301600 EST\nE) AVITAILLEMENT INDISPONIBLE',
       statement: 'Que signifie EST à la fin de la case C ?',
       right: 'La date de fin est approximative',
       wrong: ['La date de fin est définitive', 'L’heure de fin est donnée en heure d’été', 'Seule la partie est de l’aérodrome est concernée'],
