@@ -210,6 +210,15 @@ export const communicationsQuestions = [
       explanation: 'Cet appel s’adresse à tous ceux qui peuvent l’entendre. Si chacun répondait, la fréquence serait saturée.',
       references: ['GM2 SERA.14001'],
     },
+    {
+      id: 'exchanges-atis-wind-side',
+      message: 'Ici Montlieu, information Charlie, enregistrée à 14 h 30 UTC.\nPiste en service 27.\nVent 290 degrés, 12 nœuds.\nVisibilité 8 kilomètres.\nNuages épars à 2 500 pieds.\nTempérature 16, point de rosée 11.\nQNH 1009.\nInformez dès le premier contact que vous avez reçu Charlie.',
+      statement: 'Vous écoutez cet ATIS. En finale pour la piste en service, d’où viendra le vent ?',
+      right: 'De la droite, à 20° de l’axe',
+      wrong: ['De la gauche, à 20° de l’axe', 'De la droite, à 70° de l’axe', 'De la gauche, à 70° de l’axe'],
+      explanation: 'En finale 27, votre trajectoire suit l’axe de piste, orienté au 270° environ. Un vent du 290° vient de 20° plus à droite. L’ATIS donne le vent en degrés magnétiques, comme l’orientation de la piste.',
+      references: ['SERA.9010 b) 12)', 'Vent et piste : méthode usuelle de calcul'],
+    },
   ]),
   ...questionsOn('exchanges', 3, [
     {
@@ -235,6 +244,15 @@ export const communicationsQuestions = [
       wrong: ['Une instruction de contrôle à un avion en vol', 'Un bulletin météorologique d’aérodrome', 'Un message sur les horaires d’un vol commercial'],
       explanation: 'Après la détresse et l’urgence viennent la radiogoniométrie, la sécurité des vols, la météorologie, puis la régularité des vols.',
       references: ['SERA.14005 a), tableau S14-1'],
+    },
+    {
+      id: 'exchanges-atis-outdated',
+      message: 'Ici Montlieu, information Charlie, enregistrée à 14 h 30 UTC.\nPiste en service 27.\nVent 290 degrés, 12 nœuds.\nVisibilité 8 kilomètres.\nNuages épars à 2 500 pieds.\nTempérature 16, point de rosée 11.\nQNH 1009.\nInformez dès le premier contact que vous avez reçu Charlie.',
+      statement: 'Vous annoncez à la tour avoir reçu Charlie, mais Delta l’a remplacée. Que doit faire la tour ?',
+      right: 'Vous donner les éléments à jour, ou vous inviter à réécouter l’ATIS',
+      wrong: ['Vous laisser poursuivre avec Charlie, valable une heure', 'Vous faire attendre hors de la zone jusqu’au prochain enregistrement', 'Vous demander de relire le message Charlie en entier'],
+      explanation: 'Quand un pilote accuse réception d’un ATIS qui n’est plus en vigueur, l’organisme lui communique sans délai les éléments à mettre à jour, ou l’invite à obtenir l’ATIS actualisé.',
+      references: ['SERA.9010 a) 4)'],
     },
   ]),
   ...questionsOn('distress', 1, [

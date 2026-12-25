@@ -153,6 +153,10 @@ const DOCUMENTS: readonly { readonly citedAs: RegExp; readonly url: string }[] =
     url: 'https://www.bazl.admin.ch/dam/fr/sd-web/CcuOn5AWypLl/icao_annex_4_aeronauticalcharts.pdf',
   },
   {
+    citedAs: /^OACI, Doc 10066/,
+    url: 'https://www.bazl.admin.ch/dam/fr/sd-web/a5B1dV8TNhUW/10066_cons_fr.pdf',
+  },
+  {
     citedAs: /^OACI, annexe 12/,
     url: 'https://ffac.ch/wp-content/uploads/2019/12/ICAO-Annex-12-Search-and-Rescue-9th-ed.-amd.-19-2024.pdf',
   },

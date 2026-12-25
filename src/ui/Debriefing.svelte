@@ -5,6 +5,7 @@
   import { subjectOf, THEMES_OF } from '../domain/question'
   import type { Weather } from '../domain/weather'
   import ChartSymbol from './ChartSymbol.svelte'
+  import FullMessage from './FullMessage.svelte'
   import { LEVEL_LABELS, THEME_LABELS } from './labels'
   import Scene from './Scene.svelte'
 
@@ -51,6 +52,7 @@
         <li>
           <p>{question.statement}</p>
           {#if question.symbol}<ChartSymbol symbol={question.symbol} />{/if}
+          {#if question.message}<FullMessage message={question.message} />{/if}
           <p><strong>{question.choices.find((choice) => choice.correct)?.text}</strong></p>
           <p class="why">{question.explanation}</p>
         </li>

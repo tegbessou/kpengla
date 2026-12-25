@@ -4,6 +4,7 @@ import type { Level, Question, Theme } from '../../domain/question'
 interface QuestionDraft {
   readonly id: string
   readonly symbol?: ChartSymbol
+  readonly message?: string
   readonly statement: string
   readonly right: string
   readonly wrong: readonly [string, string, string]

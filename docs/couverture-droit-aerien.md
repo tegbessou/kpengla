@@ -33,7 +33,7 @@ Une question figure sur chaque ligne qu'elle sert. Un test vérifie que chaque q
 | Annexe 11 et Doc 4444 : information de vol et alerte | `airspace-flight-information-service`, `information-atis-first-contact`, `safety-overdue-aircraft`, `safety-cleared-but-not-landed`, `safety-forced-landing-likely`, `airspace-afis-role` |
 | Annexe 11 et Doc 4444 : expressions conventionnelles | `procedures-roger`, `procedures-wilco`, `procedures-standby`, `procedures-roger-to-a-question`, `procedures-takeoff-word`, `procedures-readability` |
 | Annexe 11 et Doc 4444 : urgences et panne radio | `safety-distress-signal`, `safety-urgency-signal`, `safety-emergency-frequency`, `safety-minimum-fuel`, `procedures-vfr-radio-failure`, `procedures-radio-failure-in-circuit`, `safety-fuel-distress` |
-| Annexe 15 : AIP, NOTAM, AIRAC, AIC | `information-aip`, `information-airspace-section`, `information-airac-cycle`, `information-long-temporary-change`, `information-temporary-runway-closure` |
+| Annexe 15 : AIP, NOTAM, AIRAC, AIC | `information-aip`, `information-airspace-section`, `information-airac-cycle`, `information-long-temporary-change`, `information-temporary-runway-closure`, `information-notam-start`, `information-notam-estimated-end`, `information-notam-daily-closure`, `information-notam-inactive-hours`, `information-notam-replacement` |
 | Annexe 14 : définitions | `information-apron-area` |
 | Annexe 14 : distances déclarées | `information-toda`, `information-landing-distance-displaced` |
 | Annexe 14 : état de l’aire de mouvement et installations connexes | `information-runway-code-six`, `information-runway-code-order` |

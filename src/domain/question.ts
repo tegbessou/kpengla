@@ -75,6 +75,7 @@ export interface Question {
   readonly theme: Theme
   readonly level: Level
   readonly symbol?: ChartSymbol
+  readonly message?: string
   readonly statement: string
   readonly choices: readonly Choice[]
   readonly explanation: string

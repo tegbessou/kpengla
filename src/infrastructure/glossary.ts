@@ -14,6 +14,7 @@ export const glossary: Glossary = {
   DME: 'système radio de mesure de distance',
   ENR: 'en route',
   FAA: 'autorité américaine de l’aviation',
+  FIR: 'région d’information de vol',
   FL: 'niveau de vol, en centaines de pieds, altimètre calé sur 1013,2 hPa',
   FROM: 'depuis la station',
   GEN: 'généralités',

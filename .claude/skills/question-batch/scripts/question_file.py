@@ -19,6 +19,7 @@ class NewQuestion:
     explanation: str
     references: tuple[str, ...]
     symbol: str = ""
+    message: str = ""
 
     def reject_defects(self) -> None:
         if not self.id.startswith(f"{self.theme}-"):
@@ -26,7 +27,7 @@ class NewQuestion:
         if len(self.wrong) != 3:
             raise QuestionRejected(f"{self.id} : trois mauvaises réponses attendues")
 
-        texts = (self.statement, self.right, self.explanation, *self.wrong, *self.references)
+        texts = (self.statement, self.message, self.right, self.explanation, *self.wrong, *self.references)
         if any("'" in text for text in texts):
             raise QuestionRejected(f"{self.id} : apostrophe droite, écrire ’")
 
@@ -35,10 +36,13 @@ class NewQuestion:
 
     def as_typescript(self) -> str:
         symbol = f"      symbol: '{self.symbol}',\n" if self.symbol else ""
+        one_line_message = self.message.replace("\n", "\\n")
+        message = f"      message: '{one_line_message}',\n" if self.message else ""
         return (
             "    {\n"
             f"      id: '{self.id}',\n"
             f"{symbol}"
+            f"{message}"
             f"      statement: '{self.statement}',\n"
             f"      right: '{self.right}',\n"
             f"      wrong: [{_quoted(self.wrong)}],\n"

@@ -156,9 +156,9 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Cartes du temps significatif | `reports-temsi-visibility-class`, `reports-temsi-occasional-storms`, `reports-temsi-altitude`, `reports-temsi-fixed-time`, `reports-airmet-in-france` |
 | Cartes de surface | `wind-close-isobars`, `fronts-trough` |
 | Cartes de vent et température en altitude | `reports-winds-aloft-chart` |
-| Messages METAR et TAF | `reports-metar-or-taf`, `reports-metar-wind`, `reports-metar-9999`, `reports-metar-negative-temperature`, `reports-metar-qnh`, `reports-metar-variable-wind`, `reports-nosig`, `reports-bkn030`, `reports-taf-validity`, `reports-tempo`, `reports-becmg`, `reports-runway-visual-range`, `reports-from-group`, `reports-probability-group`, `reports-haze`, `reports-wind-reference`, `reports-cavok-cumulonimbus`, `reports-automatic-metar-and-storms` |
-| Diffusions radio météorologiques | `reports-automatic-parameters`, `information-atis-first-contact` |
-| Avertissements météorologiques | `reports-sigmet`, `reports-airmet-in-france` |
+| Messages METAR et TAF | `reports-metar-or-taf`, `reports-metar-wind`, `reports-metar-9999`, `reports-metar-negative-temperature`, `reports-metar-qnh`, `reports-metar-variable-wind`, `reports-nosig`, `reports-bkn030`, `reports-taf-validity`, `reports-tempo`, `reports-becmg`, `reports-runway-visual-range`, `reports-from-group`, `reports-probability-group`, `reports-haze`, `reports-wind-reference`, `reports-cavok-cumulonimbus`, `reports-automatic-metar-and-storms`, `reports-full-metar-ceiling`, `reports-full-metar-local-time`, `reports-full-metar-near-saturation`, `reports-full-metar-lowest-visibility`, `reports-full-speci-nature`, `reports-full-taf-lowest-ceiling`, `reports-full-metar-crosswind`, `reports-full-metar-trend`, `reports-full-metar-undescribed-storm`, `reports-full-taf-fog-clearing`, `reports-full-taf-after-validity`, `reports-full-taf-before-storms`, `reports-full-taf-contradicted` |
+| Diffusions radio météorologiques | `reports-automatic-parameters`, `information-atis-first-contact`, `exchanges-atis-wind-side`, `exchanges-atis-outdated` |
+| Avertissements météorologiques | `reports-sigmet`, `reports-airmet-in-france`, `reports-full-sigmet-embedded-storms`, `reports-full-sigmet-movement`, `reports-full-airmet-hidden-mountains`, `reports-full-airmet-icing-layer`, `reports-full-sigmet-concerns-flight` |
 | Système mondial de prévision et centres météorologiques | `reports-world-forecast-system` |
 
 ## Communications
@@ -334,7 +334,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Établissement du journal de navigation | `planning-flight-log` |
 | Carburant nécessaire et réserves | `planning-who-checks-fuel`, `planning-final-reserve`, `planning-day-reserve`, `planning-night-reserve`, `planning-local-flight-reserve`, `planning-fuel-required`, `planning-endurance` |
 | Carburant supplémentaire et aléas | `planning-legal-but-insufficient`, `planning-fuel-required`, `planning-diversion-fuel` |
-| AIP et NOTAM | `information-aip`, `information-temporary-runway-closure` |
+| AIP et NOTAM | `information-aip`, `information-temporary-runway-closure`, `information-notam-start`, `information-notam-estimated-end`, `information-notam-daily-closure`, `information-notam-inactive-hours`, `information-notam-replacement` |
 | Services et installations au sol | `planning-no-fuel-at-stopover` |
 | Aérodromes de départ, de destination et de dégagement | `planning-weather-study`, `planning-legal-but-insufficient` |
 | Routes et structure de l’espace aérien | `planning-abbreviated-flight-plan` |

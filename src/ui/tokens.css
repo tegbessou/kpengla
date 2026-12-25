@@ -29,6 +29,7 @@
 
   --font-body: 'Barlow', system-ui, sans-serif;
   --font-title: 'Barlow Condensed', 'Barlow', system-ui, sans-serif;
+  --font-message: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --radius: 6px;
   --touch: 48px;
 }
