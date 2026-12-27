@@ -5,13 +5,18 @@
 
   let { flight, onclose, onrestart }: { flight: RadioFlight; onclose: () => void; onrestart: () => void } = $props()
 
+  let heading = $state<HTMLElement>()
+
+  $effect(() => heading?.focus())
+
+  const complete = $derived(completeReplies(flight))
   const forgotten = $derived(forgottenKinds(flight))
   const incomplete = $derived(flight.replies.filter((reply) => reply.forgotten.length > 0))
 </script>
 
 <main>
-  <h1>De retour au parking</h1>
-  <p class="score">{completeReplies(flight)} réponses complètes sur {flight.replies.length}.</p>
+  <h1 bind:this={heading} tabindex="-1">De retour au parking</h1>
+  <p class="score">{complete} {complete > 1 ? 'réponses complètes' : 'réponse complète'} sur {flight.replies.length}.</p>
 
   {#if forgotten.length > 0}
     <section>
@@ -52,6 +57,7 @@
 <style>
   main { display: grid; gap: var(--space-4); max-width: 46rem; margin: 0 auto; padding: var(--space-4) var(--space-3) var(--space-5); }
   h1 { font: 600 clamp(2rem, 6vw, 3rem) / 1.1 var(--font-title); }
+  h1:focus { outline: none; box-shadow: none; }
   .score { font-size: var(--text-lead); }
   li { display: block; padding: var(--space-3) 0; border-bottom: 1px solid var(--line); }
   .situation, .source { color: var(--ink-soft); font-size: var(--text-small); }

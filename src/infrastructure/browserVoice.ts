@@ -1,22 +1,31 @@
 import type { Voice } from '../application/voice'
+import type { RadioLanguage } from '../domain/radioFlight'
 
-const LANGUAGE = 'fr-FR'
+const ACCENTS: Readonly<Record<RadioLanguage, string>> = { fr: 'fr-FR', en: 'en-GB' }
+const STOPPED_ON_PURPOSE: readonly SpeechSynthesisErrorCode[] = ['canceled', 'interrupted']
 
 export function browserVoice(synthesis: SpeechSynthesis | undefined): Voice | undefined {
   if (!synthesis) return undefined
 
-  return {
-    say(text) {
-      synthesis.cancel()
-      const utterance = new SpeechSynthesisUtterance(text)
-      utterance.lang = LANGUAGE
-      const frenchVoice = synthesis.getVoices().find((voice) => voice.lang.replace('_', '-') === LANGUAGE)
-      if (frenchVoice) utterance.voice = frenchVoice
-      synthesis.speak(utterance)
-    },
+  function hush() {
+    if (synthesis!.speaking || synthesis!.pending) synthesis!.cancel()
+  }
 
-    hush() {
-      synthesis.cancel()
+  return {
+    hush,
+
+    say(text, language, onfailure) {
+      hush()
+
+      const utterance = new SpeechSynthesisUtterance(text)
+      const accent = ACCENTS[language]
+      const localVoice = synthesis.getVoices().find((voice) => voice.lang.replace('_', '-') === accent)
+      utterance.lang = accent
+      if (localVoice) utterance.voice = localVoice
+      utterance.onerror = ({ error }) => {
+        if (!STOPPED_ON_PURPOSE.includes(error)) onfailure()
+      }
+      synthesis.speak(utterance)
     },
   }
 }

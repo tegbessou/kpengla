@@ -20,7 +20,7 @@ export interface RadioConditions {
   readonly arrivalEvent: ArrivalEvent
 }
 
-export type Pick = <T>(options: readonly T[]) => T
+export type Draw = <T>(options: readonly T[]) => T
 
 const LETTERS = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ']
 const LIGHT_AIRCRAFT_SERIES = ['B', 'G', 'H']
@@ -30,20 +30,27 @@ const WIND_SPEEDS = [4, 5, 6, 7, 8, 9, 10, 11, 12]
 const LOWEST_QNH = 995
 const HIGHEST_QNH = 1033
 const QNHS = Array.from({ length: HIGHEST_QNH - LOWEST_QNH + 1 }, (_, above) => LOWEST_QNH + above)
-const CRUISE_ALTITUDES = [3500, 4500, 5500]
+// SERA.5005 g) : au-dessus de 3 000 ft sol, le niveau dépend de la route suivie.
+const CRUISE_ALTITUDES: Readonly<Record<Runway, readonly number[]>> = { '04': [3500, 5500], '22': [3500, 4500] }
 
-export function drawConditions(pick: Pick): RadioConditions {
-  const runway = pick(RUNWAYS)
-  const registration = `F-${pick(LIGHT_AIRCRAFT_SERIES)}${pick(LETTERS)}${pick(LETTERS)}${pick(LETTERS)}`
+export function drawConditions(draw: Draw): RadioConditions {
+  const runway = draw(RUNWAYS)
+  const registration = `F-${draw(LIGHT_AIRCRAFT_SERIES)}${draw(LETTERS)}${draw(LETTERS)}${draw(LETTERS)}`
 
   return {
     registration,
-    information: pick(LETTERS),
+    information: draw(LETTERS),
     runway,
-    wind: { direction: Number(runway) * 10 + pick(ANGLES_FROM_RUNWAY), speed: pick(WIND_SPEEDS) },
-    qnh: pick(QNHS),
-    squawk: pick(SQUAWKS),
-    cruiseAltitude: pick(CRUISE_ALTITUDES),
-    arrivalEvent: pick(ARRIVAL_EVENTS),
+    wind: { direction: windDirection(runway, draw(ANGLES_FROM_RUNWAY)), speed: draw(WIND_SPEEDS) },
+    qnh: draw(QNHS),
+    squawk: draw(SQUAWKS),
+    cruiseAltitude: draw(CRUISE_ALTITUDES[runway]),
+    arrivalEvent: draw(ARRIVAL_EVENTS),
   }
+}
+
+function windDirection(runway: Runway, angle: number): number {
+  const direction = Number(runway) * 10 + angle
+
+  return direction === 0 ? 360 : direction
 }

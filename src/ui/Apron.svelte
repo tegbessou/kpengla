@@ -62,7 +62,7 @@
 <main>
   <section class="radio">
     <h2>Entraînement radio</h2>
-    <p class="detail exam-rules">
+    <p class="detail rule-text">
       Un vol local au départ du Versoud, du parking au parking. Vous écoutez, vous répondez à voix haute, puis vous vérifiez.
       Sans effet sur la météo ni sur le test en vol.
     </p>
@@ -107,7 +107,7 @@
   <div class="records">
     <section>
       <h2>Test en vol</h2>
-      <p class="detail exam-rules">
+      <p class="detail rule-text">
         {SUBJECT_LABELS[subject]} : {examFormat.questions} questions, {examFormat.minutes} minutes, {rightAnswersToPass(subject)}
         bonnes réponses pour réussir. Aucune aide.
       </p>
@@ -199,7 +199,7 @@
   .sky.unknown { border-style: dashed; }
   .detail, .empty { color: var(--ink-soft); font-size: var(--text-small); }
   .empty { margin-top: var(--space-3); }
-  .exam-rules { margin: var(--space-2) 0 var(--space-3); }
+  .rule-text { margin: var(--space-2) 0 var(--space-3); }
   .missing { margin: var(--space-2) 0 var(--space-3); padding-left: var(--space-3); list-style: disc; }
 
   table { width: 100%; margin-top: var(--space-2); border-collapse: collapse; font-variant-numeric: tabular-nums; }

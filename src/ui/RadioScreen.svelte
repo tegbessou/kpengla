@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Voice } from '../application/voice'
-  import { spoken, written } from '../domain/phrase'
+  import { spoken, written, type Phrase } from '../domain/phrase'
   import { assess, currentExchange, isOver, type RadioFlight, type ReadbackItem } from '../domain/radioFlight'
   import { READBACK_LABELS } from './labels'
   import RadioReport from './RadioReport.svelte'
@@ -21,6 +21,7 @@
   let remembered = $state.raw<readonly ReadbackItem[]>([])
   let situationHeading = $state<HTMLElement>()
   let replyHeading = $state<HTMLElement>()
+  let messageText = $state<HTMLElement>()
 
   const exchange = $derived(currentExchange(flight))
   const hearable = $derived(voice !== undefined)
@@ -30,10 +31,14 @@
     heading?.focus({ preventScroll: !replyShown })
   })
 
+  $effect(() => {
+    if (messageShown) messageText?.focus()
+  })
+
   $effect(() => () => voice?.hush())
 
-  function listen() {
-    if (exchange?.heard) voice?.say(spoken(exchange.heard))
+  function listenTo(message: Phrase) {
+    voice?.say(spoken(message), flight.language, () => (messageShown = true))
   }
 
   function showReply() {
@@ -68,10 +73,10 @@
     {#if exchange.heard}
       <div class="message">
         {#if hearable}
-          <button class="primary" onclick={listen}>Écouter le message</button>
+          <button class="primary" onclick={() => listenTo(exchange.heard!)}>Écouter le message</button>
         {/if}
         {#if messageShown || replyShown || !hearable}
-          <p class="text">{written(exchange.heard)}</p>
+          <p class="text" bind:this={messageText} tabindex="-1">{written(exchange.heard)}</p>
         {:else}
           <button class="quiet" onclick={() => (messageShown = true)}>Afficher le texte</button>
         {/if}
@@ -82,7 +87,7 @@
       <section>
         <h2 bind:this={replyHeading} tabindex="-1">Réponse attendue</h2>
         <p class="text">{written(exchange.reply)}</p>
-        {#if hearable}<button class="quiet" onclick={() => voice?.say(spoken(exchange.reply))}>Écouter la réponse</button>{/if}
+        {#if hearable}<button class="quiet" onclick={() => listenTo(exchange.reply)}>Écouter la réponse</button>{/if}
 
         <fieldset>
           <legend>Cochez ce que vous avez dit ou noté</legend>
@@ -101,7 +106,7 @@
         </button>
       </section>
     {:else}
-      <p class="prompt">{exchange.id === 'atis' ? 'Notez les informations utiles.' : 'Parlez à voix haute, comme au micro.'}</p>
+      <p class="prompt">{exchange.writtenDown ? 'Notez les informations utiles.' : 'Parlez à voix haute, comme au micro.'}</p>
       <button class="primary" onclick={showReply}>Voir la réponse attendue</button>
     {/if}
 
@@ -114,7 +119,7 @@
   .progress { width: 100%; padding-bottom: var(--space-3); border-bottom: 1px solid var(--line); }
   .progress strong { margin-right: var(--space-2); }
   h1 { font: 600 var(--text-lead) / 1.4 var(--font-body); text-wrap: pretty; }
-  h1:focus, h2:focus { outline: none; box-shadow: none; }
+  h1:focus, h2:focus, .text:focus { outline: none; box-shadow: none; }
 
   .message, section { display: grid; gap: var(--space-3); justify-items: start; width: 100%; }
   .text { width: 100%; padding: var(--space-3); border-left: 4px solid var(--emphasis); background: var(--surface); font-size: var(--text-lead); line-height: 1.4; }

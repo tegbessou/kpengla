@@ -1,6 +1,6 @@
 import { phrase, type Term } from '../../domain/phrase'
-import type { RadioConditions, Runway } from '../../domain/radioConditions'
-import type { RadioExchange, ReadbackItem, ReadbackKind } from '../../domain/radioFlight'
+import type { ArrivalEvent, RadioConditions, Runway } from '../../domain/radioConditions'
+import type { RadioExchange, RadioScenario, ReadbackItem, ReadbackKind } from '../../domain/radioFlight'
 import {
   altitude,
   callsign,
@@ -23,8 +23,22 @@ const DEPARTURE_END: Readonly<Record<Runway, Term>> = { '04': holdingPoint('E1')
 const POINT_AHEAD: Readonly<Record<Runway, Term>> = { '04': compassPoint('NE'), '22': compassPoint('SW') }
 const CIRCUIT: Readonly<Record<Runway, Term>> = { '04': plain('main gauche'), '22': plain('main droite') }
 
-export function leVersoudFlight(conditions: RadioConditions): RadioExchange[] {
-  return [...departure(conditions), ...withLyonInformation(conditions), ...arrival(conditions)]
+const DEPARTURE_PATH: Readonly<Record<Runway, string>> = {
+  '04': 'Montez au 036° jusqu’aux silos jaunes, au passage de l’Isère, puis revenez au 042°.',
+  '22': 'Montez au 242° jusqu’à la route, puis suivez le 222°.',
+}
+
+const BEFORE_LANDING: Readonly<Record<ArrivalEvent, string>> = {
+  none: 'Vous venez de rappeler finale.',
+  'extended-downwind': 'Vous avez tourné en base, puis rappelé finale.',
+  'go-around': 'Vous avez refait le circuit, rappelé vent arrière, puis finale.',
+}
+
+export function leVersoudFlight(conditions: RadioConditions): RadioScenario {
+  return {
+    language: 'fr',
+    exchanges: [...departure(conditions), ...withLyonInformation(conditions), ...arrival(conditions)],
+  }
 }
 
 function departure(conditions: RadioConditions): RadioExchange[] {
@@ -42,7 +56,8 @@ function departure(conditions: RadioConditions): RadioExchange[] {
         item('wind', blowing.written),
         item('qnh', setting.written),
       ],
-      note: 'Rien à répondre à l’ATIS : on le note. Sa lettre se donne au premier appel.',
+      note: 'Rien à répondre à l’ATIS : on le note. Sa lettre se donne au premier appel. Un ATIS réel donne aussi l’heure, les nuages, la température et le point de rosée.',
+      writtenDown: true,
     },
     {
       id: 'ground-first-call',
@@ -54,6 +69,7 @@ function departure(conditions: RadioConditions): RadioExchange[] {
         item('aircraft', 'DR400'),
         item('position', 'au parking'),
         item('information', `information ${information.written}`),
+        item('intentions', `vol local, sortie point ${point.written}`),
         item('intentions', 'demande roulage'),
       ],
       note: 'Premier contact : la station appelée d’abord, puis votre indicatif complet. Vous l’abrégez seulement quand le contrôleur l’a fait.',
@@ -132,7 +148,7 @@ function departure(conditions: RadioConditions): RadioExchange[] {
         item('report', `je rappelle point ${point.written}`),
         item('callsign', short.written),
       ],
-      note: 'Le vent est une information : inutile de le répéter.',
+      note: `Le vent est une information : inutile de le répéter. ${DEPARTURE_PATH[conditions.runway]}`,
     },
   ]
 }
@@ -162,11 +178,11 @@ function withLyonInformation(conditions: RadioConditions): RadioExchange[] {
         item('frequency', LYON_INFORMATION.written),
         item('callsign', short.written),
       ],
-      note: 'Près de Belledonne, de la Chartreuse et du Vercors, l’AIP prévient que le contact avec Lyon n’est pas garanti sous 8 000 ft.',
+      note: 'Près de Belledonne, de la Chartreuse et du Vercors, l’AIP prévient que le contact avec Lyon n’est pas garanti sous 8 000 ft. Sans réponse, revenez sur la fréquence précédente.',
     },
     {
       id: 'lyon-first-call',
-      situation: `Vous appelez Lyon. Vous êtes au-dessus de la vallée, près du point ${point.written}, à ${cruise.written}. Votre vol local dure 45 minutes, retour au Versoud.`,
+      situation: `Vous appelez Lyon. Vous êtes au-dessus de la vallée, près du point ${point.written}, à ${cruise.written}. Vous faites un vol local, avec retour au Versoud.`,
       reply: phrase`Lyon Information, ${full}, bonjour, DR400, vol local au départ et à destination du Versoud, proche du point ${point}, ${cruise}, demande information de vol`,
       items: [
         item('station', 'Lyon Information'),
@@ -189,7 +205,7 @@ function withLyonInformation(conditions: RadioConditions): RadioExchange[] {
         item('qnh', setting.written),
         item('callsign', short.written),
       ],
-      note: 'Le code et le calage se répètent toujours. Affichez-les après avoir répondu.',
+      note: 'Le code et le calage se répètent toujours.',
     },
     {
       id: 'traffic',
@@ -221,18 +237,18 @@ function arrival(conditions: RadioConditions): RadioExchange[] {
   const joining: RadioExchange[] = [
     {
       id: 'tower-return-call',
-      situation: `Vous avez réécouté l’ATIS : toujours l’information ${information.written}. Vous êtes au point ${point.written}, à ${ALTITUDE_LEAVING_THE_ZONE.written}.`,
-      reply: phrase`Le Versoud Tour, ${full}, bonjour, DR400, point ${point}, ${ALTITUDE_LEAVING_THE_ZONE}, information ${information}, pour atterrissage`,
+      situation: `Vous avez réécouté l’ATIS : toujours l’information ${information.written}. Vous approchez du point ${point.written}, à ${ALTITUDE_LEAVING_THE_ZONE.written}.`,
+      reply: phrase`Le Versoud Tour, ${full}, bonjour, DR400, proche du point ${point}, ${ALTITUDE_LEAVING_THE_ZONE}, information ${information}, pour atterrissage`,
       items: [
         item('station', 'Le Versoud Tour'),
         item('callsign', full.written),
         item('aircraft', 'DR400'),
-        item('position', `point ${point.written}`),
+        item('position', `proche du point ${point.written}`),
         item('position', ALTITUDE_LEAVING_THE_ZONE.written),
         item('information', `information ${information.written}`),
         item('intentions', 'pour atterrissage'),
       ],
-      note: 'Appelez avant d’entrer dans la zone à radio obligatoire (RMZ) du Versoud.',
+      note: 'L’appel se fait avant d’entrer dans la zone à radio obligatoire (RMZ). Au sud-ouest, elle commence juste après le point SW : n’attendez pas d’y être.',
     },
     {
       id: 'join-downwind',
@@ -279,7 +295,7 @@ function arrival(conditions: RadioConditions): RadioExchange[] {
   const landing: RadioExchange[] = [
     {
       id: 'landing',
-      situation: 'Vous avez annoncé la finale.',
+      situation: BEFORE_LANDING[conditions.arrivalEvent],
       heard: phrase`${short}, ${blowing}, piste ${runway} autorisé atterrissage`,
       reply: phrase`Piste ${runway} autorisé atterrissage, ${short}`,
       items: [
@@ -311,7 +327,15 @@ function arrival(conditions: RadioConditions): RadioExchange[] {
         item('position', 'piste dégagée'),
         item('intentions', 'demande roulage'),
       ],
-      note: 'Le vol radio se termine au parking. Coupez la radio avant le moteur, selon votre liste de vérifications.',
+      note: 'Dégagez la piste, arrêtez-vous et attendez la réponse avant de rouler.',
+    },
+    {
+      id: 'taxi-to-parking',
+      situation: 'Le Sol vous répond.',
+      heard: phrase`${short}, Le Versoud Sol, roulez jusqu’au parking`,
+      reply: phrase`Je roule jusqu’au parking, ${short}`,
+      items: [item('instruction', 'je roule jusqu’au parking'), item('callsign', short.written)],
+      note: 'Le vol est terminé quand l’avion est au parking, moteur coupé.',
     },
   ]
 
@@ -327,9 +351,26 @@ function eventOf(conditions: RadioConditions): RadioExchange[] {
         id: 'extended-downwind',
         situation: 'L’avion qui vous précède est plus lent que prévu.',
         heard: phrase`${short}, allongez vent arrière, je vous rappelle pour la base`,
-        reply: phrase`J’allonge vent arrière, ${short}`,
-        items: [item('instruction', 'j’allonge vent arrière'), item('callsign', short.written)],
+        reply: phrase`J’allonge vent arrière, j’attends votre rappel pour la base, ${short}`,
+        items: [
+          item('instruction', 'j’allonge vent arrière'),
+          item('holding', 'j’attends votre rappel'),
+          item('callsign', short.written),
+        ],
         note: 'Gardez l’altitude et la piste en vue. Si le relief ou un nuage vous gêne, dites « impossible » et la raison.',
+      },
+      {
+        id: 'turn-base',
+        situation: 'L’avion qui vous précède est en courte finale.',
+        heard: phrase`${short}, tournez en base, rappelez finale piste ${runway}`,
+        reply: phrase`Je tourne en base, je rappelle finale piste ${runway}, ${short}`,
+        items: [
+          item('instruction', 'je tourne en base'),
+          item('report', 'je rappelle finale'),
+          item('runway', `piste ${runway.written}`),
+          item('callsign', short.written),
+        ],
+        note: 'On vous a demandé d’attendre : vous ne tournez en base qu’à ce signal.',
       },
     ]
   }

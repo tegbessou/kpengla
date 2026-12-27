@@ -22,6 +22,8 @@ export interface ReadbackItem {
   readonly said: string
 }
 
+export type RadioLanguage = 'fr' | 'en'
+
 export interface RadioExchange {
   readonly id: string
   readonly situation: string
@@ -29,6 +31,12 @@ export interface RadioExchange {
   readonly reply: Phrase
   readonly items: readonly ReadbackItem[]
   readonly note: string
+  readonly writtenDown?: boolean
+}
+
+export interface RadioScenario {
+  readonly language: RadioLanguage
+  readonly exchanges: readonly RadioExchange[]
 }
 
 interface AssessedReply {
@@ -36,8 +44,7 @@ interface AssessedReply {
   readonly forgotten: readonly ReadbackItem[]
 }
 
-export interface RadioFlight {
-  readonly exchanges: readonly RadioExchange[]
+export interface RadioFlight extends RadioScenario {
   readonly replies: readonly AssessedReply[]
 }
 
@@ -47,10 +54,10 @@ export interface ForgottenKind {
   readonly expected: number
 }
 
-export function startRadioFlight(exchanges: readonly RadioExchange[]): RadioFlight {
-  if (exchanges.length === 0) throw new Error('A radio flight needs at least one exchange')
+export function startRadioFlight(scenario: RadioScenario): RadioFlight {
+  if (scenario.exchanges.length === 0) throw new Error('A radio flight needs at least one exchange')
 
-  return { exchanges, replies: [] }
+  return { ...scenario, replies: [] }
 }
 
 export function currentExchange(flight: RadioFlight): RadioExchange | undefined {
@@ -82,7 +89,11 @@ export function forgottenKinds(flight: RadioFlight): ForgottenKind[] {
 
   return [...kinds]
     .map((kind) => ({ kind, forgotten: countOf(kind, forgottenItems), expected: countOf(kind, expectedItems) }))
-    .sort((one, other) => other.forgotten - one.forgotten)
+    .sort((one, other) => shareForgotten(other) - shareForgotten(one))
+}
+
+function shareForgotten({ forgotten, expected }: ForgottenKind): number {
+  return forgotten / expected
 }
 
 function countOf(kind: ReadbackKind, items: readonly ReadbackItem[]): number {

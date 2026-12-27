@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Voice } from './application/voice'
   import { answerExam, handInExam, isExamOverdue, startExam } from './application/mockExam'
+  import { beginRadioFlight } from './application/radioTraining'
   import { answerQuestion, beginFlight, type Progress, type ProgressRepository } from './application/revision'
   import type { Exam } from './domain/exam'
   import { examReadiness, isExamOpen, isSubjectOpen } from './domain/examBriefing'
@@ -8,11 +9,11 @@
   import { nextLeg, type Leg } from './domain/logbook'
   import type { Mastery } from './domain/mastery'
   import { drawConditions } from './domain/radioConditions'
-  import { startRadioFlight, type RadioFlight } from './domain/radioFlight'
+  import type { RadioFlight } from './domain/radioFlight'
   import { questionsOf, subjectOf, SUBJECTS, type Subject, type Theme } from './domain/question'
   import { weatherOver } from './domain/weather'
   import { questionBank } from './infrastructure/questionBank'
-  import { randomPick } from './infrastructure/randomPick'
+  import { randomDraw } from './infrastructure/randomDraw'
   import { leVersoudFlight } from './infrastructure/radio/leVersoudFlight'
   import { randomShuffle } from './infrastructure/randomShuffle'
   import Apron from './ui/Apron.svelte'
@@ -123,7 +124,9 @@
   }
 
   function takeTheMicrophone() {
-    radioFlight = startRadioFlight(leVersoudFlight(drawConditions(randomPick)))
+    if (progress.ongoingExam) return backToApron()
+
+    radioFlight = beginRadioFlight(progress, leVersoudFlight(drawConditions(randomDraw)))
     window.scrollTo({ top: 0 })
   }
 
