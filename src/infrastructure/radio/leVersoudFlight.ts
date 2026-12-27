@@ -24,8 +24,8 @@ const POINT_AHEAD: Readonly<Record<Runway, Term>> = { '04': compassPoint('NE'), 
 const CIRCUIT: Readonly<Record<Runway, Term>> = { '04': plain('main gauche'), '22': plain('main droite') }
 
 const DEPARTURE_PATH: Readonly<Record<Runway, string>> = {
-  '04': 'Montez au 036° jusqu’aux silos jaunes, au passage de l’Isère, puis revenez au 042°.',
-  '22': 'Montez au 242° jusqu’à la route, puis suivez le 222°.',
+  '04': 'La procédure antibruit publiée : en bout de piste, montez au 036° jusqu’aux silos jaunes, au passage de l’Isère, puis revenez au 042°.',
+  '22': 'La procédure antibruit publiée : montez au 242° jusqu’à la route, puis suivez le 222°.',
 }
 
 const BEFORE_LANDING: Readonly<Record<ArrivalEvent, string>> = {

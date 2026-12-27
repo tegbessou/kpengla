@@ -2,12 +2,14 @@ import type { Voice } from '../application/voice'
 import type { RadioLanguage } from '../domain/radioFlight'
 
 const ACCENTS: Readonly<Record<RadioLanguage, string>> = { fr: 'fr-FR', en: 'en-GB' }
-const STOPPED_ON_PURPOSE: readonly SpeechSynthesisErrorCode[] = ['canceled', 'interrupted']
 
 export function browserVoice(synthesis: SpeechSynthesis | undefined): Voice | undefined {
   if (!synthesis) return undefined
 
+  let current: SpeechSynthesisUtterance | undefined
+
   function hush() {
+    current = undefined
     if (synthesis!.speaking || synthesis!.pending) synthesis!.cancel()
   }
 
@@ -22,9 +24,11 @@ export function browserVoice(synthesis: SpeechSynthesis | undefined): Voice | un
       const localVoice = synthesis.getVoices().find((voice) => voice.lang.replace('_', '-') === accent)
       utterance.lang = accent
       if (localVoice) utterance.voice = localVoice
-      utterance.onerror = ({ error }) => {
-        if (!STOPPED_ON_PURPOSE.includes(error)) onfailure()
+      utterance.onerror = () => {
+        if (utterance === current) onfailure()
       }
+
+      current = utterance
       synthesis.speak(utterance)
     },
   }

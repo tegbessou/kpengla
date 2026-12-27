@@ -37,8 +37,8 @@
 
   $effect(() => () => voice?.hush())
 
-  function listenTo(message: Phrase) {
-    voice?.say(spoken(message), flight.language, () => (messageShown = true))
+  function listenTo(message: Phrase, onfailure: () => void) {
+    voice?.say(spoken(message), flight.language, onfailure)
   }
 
   function showReply() {
@@ -73,7 +73,7 @@
     {#if exchange.heard}
       <div class="message">
         {#if hearable}
-          <button class="primary" onclick={() => listenTo(exchange.heard!)}>Écouter le message</button>
+          <button class="primary" onclick={() => listenTo(exchange.heard!, () => (messageShown = true))}>Écouter le message</button>
         {/if}
         {#if messageShown || replyShown || !hearable}
           <p class="text" bind:this={messageText} tabindex="-1">{written(exchange.heard)}</p>
@@ -87,7 +87,7 @@
       <section>
         <h2 bind:this={replyHeading} tabindex="-1">Réponse attendue</h2>
         <p class="text">{written(exchange.reply)}</p>
-        {#if hearable}<button class="quiet" onclick={() => listenTo(exchange.reply)}>Écouter la réponse</button>{/if}
+        {#if hearable}<button class="quiet" onclick={() => listenTo(exchange.reply, () => {})}>Écouter la réponse</button>{/if}
 
         <fieldset>
           <legend>Cochez ce que vous avez dit ou noté</legend>
