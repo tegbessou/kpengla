@@ -1,4 +1,5 @@
 import type { Level, Subject, Theme } from '../domain/question'
+import type { ReadbackKind } from '../domain/radioFlight'
 import type { Weather } from '../domain/weather'
 
 export const SUBJECT_LABELS: Record<Subject, string> = {
@@ -63,4 +64,22 @@ export const WEATHER_LABELS: Record<Weather, string> = {
   clear: 'Beau temps',
   cloudy: 'Ça se couvre',
   overcast: 'Couvert, à réviser',
+}
+
+export const READBACK_LABELS: Record<ReadbackKind, string> = {
+  station: 'Station',
+  callsign: 'Indicatif',
+  aircraft: 'Type d’avion',
+  position: 'Position ou altitude',
+  information: 'Information ATIS',
+  intentions: 'Intentions ou demande',
+  runway: 'Piste',
+  holding: 'Attente',
+  clearance: 'Clairance',
+  qnh: 'Calage',
+  wind: 'Vent',
+  frequency: 'Fréquence',
+  squawk: 'Transpondeur',
+  report: 'Compte rendu à faire',
+  instruction: 'Instruction ou réponse',
 }
