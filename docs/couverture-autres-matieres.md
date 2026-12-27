@@ -103,7 +103,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Changements d’état et chaleur latente | `atmosphere-condensation-heat` |
 | Transformations adiabatiques et stabilité | `atmosphere-conditional-instability`, `atmosphere-absolute-instability`, `wind-foehn` |
 | Formation des nuages | `clouds-base-height`, `clouds-upslope-fog`, `clouds-cumulus` |
-| Types et classification des nuages | `clouds-cumulus`, `clouds-middle-level`, `clouds-nimbostratus` |
+| Types et classification des nuages | `clouds-cumulus`, `clouds-middle-level`, `clouds-nimbostratus`, `clouds-abbreviation-ns`, `clouds-abbreviation-cs`, `clouds-abbreviation-ac`, `clouds-abbreviation-sc`, `clouds-abbreviation-tcu`, `clouds-nimbus-meaning`, `clouds-cirrus-look`, `clouds-high-level-abbreviations`, `clouds-halo`, `clouds-castellanus`, `clouds-ground-glass-sun`, `clouds-altostratus-thickens`, `clouds-cumulus-becomes-cumulonimbus`, `clouds-cumulonimbus-hazards`, `clouds-towering-cumulus-hazards`, `clouds-fair-weather-cumulus`, `clouds-least-turbulent` |
 | Effet des inversions sur les nuages | `clouds-spreading-under-inversion` |
 | Brouillard, brume, brume sèche : généralités | `clouds-fog-visibility`, `reports-haze`, `clouds-fog-dissipation` |
 | Brouillard de rayonnement | `clouds-radiation-fog`, `clouds-evening-spread`, `clouds-valley-fog`, `clouds-fog-dissipation` |
@@ -112,7 +112,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Brouillard frontal | `clouds-frontal-fog` |
 | Brouillard de pente | `clouds-upslope-fog` |
 | Formation des précipitations | `clouds-droplets-merge`, `clouds-ice-crystals-grow` |
-| Types de précipitations et nuages associés | `clouds-drizzle`, `clouds-showers`, `clouds-nimbostratus`, `hazards-freezing-rain` |
+| Types de précipitations et nuages associés | `clouds-drizzle`, `clouds-showers`, `clouds-nimbostratus`, `hazards-freezing-rain`, `clouds-virga`, `clouds-precipitation-pairs` |
 | Masses d’air : classification et régions sources | `atmosphere-tropical-maritime` |
 | Masses d’air : modifications | `atmosphere-maritime-air-mass` |
 | Front chaud | `fronts-warm-front-sequence`, `fronts-warm-front-visibility`, `fronts-warm-front-passage`, `fronts-unstable-warm-front` |
@@ -132,7 +132,7 @@ Le texte extrait du programme a perdu les colonnes qui distinguent avion et hél
 | Situation anticyclonique | `fronts-winter-high`, `fronts-high-pressure` |
 | Marais barométrique | `wind-flat-pressure-field`, `fronts-pressure-col` |
 | Vents locaux et temps associé (foehn) | `wind-foehn` |
-| Givrage : conditions | `hazards-icing-conditions`, `hazards-freezing-rain`, `hazards-carburettor-ice-in-summer` |
+| Givrage : conditions | `hazards-icing-conditions`, `hazards-freezing-rain`, `hazards-carburettor-ice-in-summer`, `clouds-nimbostratus-icing`, `clouds-cirrus-no-icing`, `clouds-altostratus-hazards`, `clouds-stratocumulus-icing-level`, `clouds-icing-layer-shape` |
 | Givrage : types | `hazards-clear-ice`, `hazards-clear-ice-danger`, `hazards-frost-on-wing` |
 | Givrage : dangers et évitement | `hazards-leaving-icing`, `hazards-clear-ice-danger`, `hazards-frost-on-wing` |
 | Turbulence : effets et évitement | `hazards-speed-in-severe-turbulence`, `hazards-smooth-air-above-cumulus`, `hazards-lee-side-rotor` |

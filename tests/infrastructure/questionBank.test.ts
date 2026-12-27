@@ -24,7 +24,7 @@ const OPEN_SUBJECTS: Subject[] = [
 ]
 const AIRCRAFT_REGISTRATION = /(?<!\p{L})F-(?:[A-Z]{4}|[A-Z]{2})(?!\p{L})/gu
 // Leur définition aiderait à répondre : elle attend l’explication.
-const EXPLAINED_AFTER_ANSWERING = ['PAN', 'AUTO', 'FM', 'FZFG', 'NCD', 'PROB', 'RVR', 'VRB', 'FUEL', 'ROGER', 'RMZ', 'TMZ', 'BKN', 'KT', 'SHRA', 'TEMPO', 'BECMG', 'CAVOK', 'MAYDAY', 'MINIMUM', 'PRIORITY', 'SIGMET', 'VNE', 'HZ', 'BR', 'FG', 'DZ', 'WINTEM', 'NOSIG', 'OCNL', 'CB', 'ISOL', 'FRQ', 'EMBD', 'STAP', 'AIRMET', 'AFIS', 'NIL', 'TWR', 'AVT', 'APP', 'ACC', 'FIC', 'HS', 'ETE', 'HR', 'TBN', 'EST', 'SFC', 'NOTAMR', 'FEW', 'SCT', 'NSC', 'SW', 'BCFG', 'SPECI', 'COR', 'TS', 'SQL', 'TSGR', 'MOV', 'WKN', 'INTSF', 'STNR', 'NC', 'MT', 'OBSC', 'OBS', 'MOD', 'ICE', 'TL', 'AMD']
+const EXPLAINED_AFTER_ANSWERING = ['PAN', 'AUTO', 'FM', 'FZFG', 'NCD', 'PROB', 'RVR', 'VRB', 'FUEL', 'ROGER', 'RMZ', 'TMZ', 'BKN', 'KT', 'SHRA', 'TEMPO', 'BECMG', 'CAVOK', 'MAYDAY', 'MINIMUM', 'PRIORITY', 'SIGMET', 'VNE', 'HZ', 'BR', 'FG', 'DZ', 'WINTEM', 'NOSIG', 'OCNL', 'CB', 'ISOL', 'FRQ', 'EMBD', 'STAP', 'AIRMET', 'AFIS', 'NIL', 'TWR', 'AVT', 'APP', 'ACC', 'FIC', 'HS', 'ETE', 'HR', 'TBN', 'EST', 'SFC', 'NOTAMR', 'FEW', 'SCT', 'NSC', 'SW', 'BCFG', 'SPECI', 'COR', 'TS', 'SQL', 'TSGR', 'MOV', 'WKN', 'INTSF', 'STNR', 'NC', 'MT', 'OBSC', 'OBS', 'MOD', 'ICE', 'TL', 'AMD', 'TCU']
 
 function isExplainedAfterAnswering(word: string, question: Question): boolean {
   return EXPLAINED_AFTER_ANSWERING.includes(word) && question.explanation.includes(word)
