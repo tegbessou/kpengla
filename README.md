@@ -14,6 +14,8 @@ npm run build && npm run preview
 - `src/infrastructure` : banque de questions et stockage du navigateur.
 - `src/ui` : écrans Svelte.
 
+L'entraînement radio joue un vol local au départ de LFLG. Les fréquences, les pistes et les points viennent de l'AIP du SIA en vigueur au 24 décembre 2026 (carte VAC de LFLG, ENR 2.2) et se mettent à jour à la main dans `src/infrastructure/radio`.
+
 La progression vit dans le navigateur : elle ne se synchronise pas entre appareils.
 
 Chaque question cite sa source. L'application ne remplace pas la documentation officielle en vigueur.

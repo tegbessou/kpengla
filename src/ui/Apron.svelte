@@ -25,9 +25,10 @@
     onsubject: (subject: Subject) => void
     ontakeoff: () => void
     onexam: () => void
+    onradio: () => void
   }
 
-  let { progress, leg, subjects, subjectWeather, weatherOf, readiness, onsubject, ontakeoff, onexam }: Props =
+  let { progress, leg, subjects, subjectWeather, weatherOf, readiness, onsubject, ontakeoff, onexam, onradio }: Props =
     $props()
 
   const subject = $derived(progress.subject)
@@ -59,6 +60,19 @@
 </header>
 
 <main>
+  <section class="radio">
+    <h2>Entraînement radio</h2>
+    <p class="detail exam-rules">
+      Un vol local au départ du Versoud, du parking au parking. Vous écoutez, vous répondez à voix haute, puis vous vérifiez.
+      Sans effet sur la météo ni sur le test en vol.
+    </p>
+    {#if progress.ongoingExam}
+      <p>L’entraînement reprendra après l’examen.</p>
+    {:else}
+      <button class="primary" onclick={onradio}>Prendre le micro</button>
+    {/if}
+  </section>
+
   <fieldset class="subjects" disabled={progress.ongoingExam !== undefined}>
     <legend>Choisissez une matière</legend>
     {#if progress.ongoingExam}<p class="detail blocked">La matière est bloquée pendant l’examen.</p>{/if}
@@ -175,6 +189,7 @@
   label input { position: absolute; opacity: 0; }
   label strong, label small { display: block; line-height: 1.3; }
   label small { color: var(--ink-soft); font-size: var(--text-small); }
+  .radio { grid-column: 1 / -1; }
   .records { display: grid; align-content: start; gap: var(--space-5); }
   .themes li { display: grid; grid-template-columns: 40px 1fr; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--line); }
   .sky { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--ink); }

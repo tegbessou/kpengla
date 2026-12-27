@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { Voice } from './application/voice'
   import { answerExam, handInExam, isExamOverdue, startExam } from './application/mockExam'
   import { answerQuestion, beginFlight, type Progress, type ProgressRepository } from './application/revision'
   import type { Exam } from './domain/exam'
@@ -6,15 +7,20 @@
   import type { Flight } from './domain/flight'
   import { nextLeg, type Leg } from './domain/logbook'
   import type { Mastery } from './domain/mastery'
+  import { drawConditions } from './domain/radioConditions'
+  import { startRadioFlight, type RadioFlight } from './domain/radioFlight'
   import { questionsOf, subjectOf, SUBJECTS, type Subject, type Theme } from './domain/question'
   import { weatherOver } from './domain/weather'
   import { questionBank } from './infrastructure/questionBank'
+  import { randomPick } from './infrastructure/randomPick'
+  import { leVersoudFlight } from './infrastructure/radio/leVersoudFlight'
   import { randomShuffle } from './infrastructure/randomShuffle'
   import Apron from './ui/Apron.svelte'
   import Debriefing from './ui/Debriefing.svelte'
   import ExamReport from './ui/ExamReport.svelte'
   import ExamScreen from './ui/ExamScreen.svelte'
   import FlightScreen from './ui/FlightScreen.svelte'
+  import RadioScreen from './ui/RadioScreen.svelte'
 
   interface Outing {
     flight: Flight
@@ -22,7 +28,7 @@
     masteryAtTakeOff: Mastery
   }
 
-  let { repository }: { repository: ProgressRepository } = $props()
+  let { repository, voice }: { repository: ProgressRepository; voice: Voice | undefined } = $props()
 
   // svelte-ignore state_referenced_locally
   let progress = $state.raw(repository.load())
@@ -30,6 +36,7 @@
   let debriefing = $state(false)
   let sittingExam = $state(false)
   let handedInExam = $state.raw<Exam>()
+  let radioFlight = $state.raw<RadioFlight>()
   let now = $state.raw(new Date())
 
   const leg = $derived(nextLeg(progress.logbook))
@@ -115,6 +122,11 @@
     record(step.progress)
   }
 
+  function takeTheMicrophone() {
+    radioFlight = startRadioFlight(leVersoudFlight(drawConditions(randomPick)))
+    window.scrollTo({ top: 0 })
+  }
+
   function debrief() {
     debriefing = true
     window.scrollTo({ top: 0 })
@@ -125,6 +137,7 @@
     debriefing = false
     sittingExam = false
     handedInExam = undefined
+    radioFlight = undefined
     window.scrollTo({ top: 0 })
   }
 </script>
@@ -136,6 +149,10 @@
   <ExamReport exam={handedInExam} onclose={backToApron} />
 {:else if sittingExam && progress.ongoingExam}
   <ExamScreen exam={progress.ongoingExam} {now} onanswer={answerInExam} onhandin={handIn} onleave={backToApron} />
+{:else if radioFlight}
+  {#key radioFlight}
+    <RadioScreen flight={radioFlight} {voice} onleave={backToApron} onrestart={takeTheMicrophone} />
+  {/key}
 {:else if !outing}
   <Apron
     {progress}
@@ -147,6 +164,7 @@
     onsubject={chooseSubject}
     ontakeoff={takeOff}
     onexam={goToExam}
+    onradio={takeTheMicrophone}
   />
 {:else if debriefing}
   <Debriefing {...outing} mastery={progress.mastery} weather={subjectWeather} onclose={backToApron} />
