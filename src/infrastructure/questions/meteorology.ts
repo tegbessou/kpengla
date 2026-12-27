@@ -574,7 +574,7 @@ export const meteorologyQuestions = [
       right: 'Le givrage',
       wrong: ['La grêle', 'La foudre', 'Une turbulence extrême'],
       explanation: 'Le nimbostratus est très étendu et peut contenir de l’eau surfondue. Il produit très peu de turbulence. Grêle et foudre viennent du cumulonimbus, qui peut toutefois être noyé dans la couche.',
-      references: ['FAA, Aviation Weather Handbook, annexe A'],
+      references: ['FAA, Aviation Weather Handbook, annexe A', 'FAA, Pilot’s Handbook, chap. 12'],
     },
     {
       id: 'clouds-towering-cumulus-hazards',
@@ -688,7 +688,7 @@ export const meteorologyQuestions = [
       right: 'Un givrage léger à modéré, avec peu de turbulence',
       wrong: ['Une forte turbulence, sans aucun givrage', 'Ni givrage ni turbulence, car tout y est gelé', 'De la grêle et une turbulence extrême'],
       explanation: 'Le givrage se produit dans les zones d’eau surfondue. Plus haut et plus froid, le nuage est surtout fait de cristaux de glace. Sans dégivrage, même un givrage léger impose de sortir du nuage.',
-      references: ['FAA, Aviation Weather Handbook, annexe A'],
+      references: ['FAA, Aviation Weather Handbook, annexe A', 'FAA, Aviation Weather Handbook, chap. 20'],
     },
     {
       id: 'clouds-stratocumulus-icing-level',
