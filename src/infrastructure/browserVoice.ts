@@ -3,7 +3,7 @@ import type { RadioLanguage } from '../domain/radioFlight'
 
 const ACCENTS: Readonly<Record<RadioLanguage, string>> = { fr: 'fr-FR', en: 'en-GB' }
 
-// Safari seulement, et absent des types de TypeScript.
+// Propre à WebKit, et absent des types de TypeScript.
 export interface AudioSession {
   type: string
 }
