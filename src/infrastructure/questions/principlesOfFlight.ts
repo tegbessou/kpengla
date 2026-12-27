@@ -467,7 +467,7 @@ export const principlesOfFlightQuestions = [
       statement: 'Quel mouvement commande directement la gouverne de direction ?',
       right: 'Le lacet',
       wrong: ['Le roulis', 'Le tangage', 'La montée'],
-      explanation: 'Le lacet est la rotation autour de l’axe vertical. La gouverne de direction se commande aux palonniers.',
+      explanation: 'Le lacet est la rotation autour de l’axe vertical. La gouverne de direction se commande au palonnier.',
       references: ['FAA, Pilot’s Handbook, chap. 6'],
     },
   ]),

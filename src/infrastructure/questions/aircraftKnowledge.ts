@@ -319,7 +319,7 @@ export const aircraftKnowledgeQuestions = [
     {
       id: 'airframe-ac-phase',
       statement: 'Quand dit-on que deux tensions alternatives de même fréquence sont en phase ?',
-      right: 'Quand elles atteignent ensemble leurs maximums, dans le même sens',
+      right: 'Quand leurs maximums coïncident, dans le même sens',
       wrong: ['Quand elles ont la même valeur maximale', 'Quand l’une est maximale et l’autre minimale', 'Quand l’une suit l’autre d’un quart de cycle'],
       explanation: 'Elles passent par leurs maximums et leurs minimums au même moment et dans le même sens. Sinon, elles sont déphasées, et l’écart se donne en degrés.',
       references: ['FAA, Airframe Handbook, p. 9-10 et 9-11'],
@@ -337,7 +337,7 @@ export const aircraftKnowledgeQuestions = [
     {
       id: 'airframe-alternator-failure',
       statement: 'L’alternateur tombe en panne en croisière. Votre moteur est à magnétos. Quelle est la bonne conduite ?',
-      right: 'Couper le superflu et atterrir sur l’aérodrome adapté le plus proche',
+      right: 'Couper le non-essentiel et atterrir sur l’aérodrome adapté le plus proche',
       wrong: ['Atterrir aussitôt en campagne, car le moteur va s’arrêter', 'Ne rien changer, car la batterie alimente l’avion pendant tout le vol', 'Couper les magnétos pour économiser le courant'],
       explanation: 'Appliquez la procédure du manuel de vol. La batterie peut se vider en quelques minutes si la consommation est forte. Les magnétos sont indépendantes du circuit électrique. Une fois la batterie vide, vous perdrez en revanche radio, transpondeur et volets électriques. Un moteur à gestion électronique, lui, peut dépendre du courant de bord.',
       references: ['FAA, Pilot’s Handbook, chap. 7', 'FAA, Airplane Flying Handbook, chap. 18'],
@@ -535,7 +535,7 @@ export const aircraftKnowledgeQuestions = [
       statement: 'Avant une longue descente moteur réduit, par temps humide, pourquoi beaucoup de manuels demandent-ils le réchauffage du carburateur ?',
       right: 'Le givre peut se former sans signe à faible puissance',
       wrong: ['Le réchauffage augmente la puissance disponible', 'Le moteur risque de surchauffer en descente', 'Le réchauffage empêche le Pitot de givrer'],
-      explanation: 'On ne le découvrirait qu’en remettant les gaz. Mettez-le à fond avant de réduire, et gardez-le pendant la descente, selon le manuel de vol.',
+      explanation: 'On ne le découvrirait qu’en remettant les gaz. Mettez le réchauffage à fond avant de réduire, et gardez-le pendant la descente, selon le manuel de vol.',
       references: ['FAA, Pilot’s Handbook, chap. 7'],
     },
     {
@@ -814,7 +814,7 @@ export const aircraftKnowledgeQuestions = [
       right: 'Garder assiette et puissance, et mettre le réchauffage Pitot',
       wrong: ['Piquer pour reprendre de la vitesse', 'Réduire les gaz et sortir les volets', 'Ouvrir la statique de secours et cabrer'],
       explanation: 'L’entrée du Pitot est sans doute bouchée par la glace, le trou de drainage restant libre. Une assiette et une puissance connues donnent une vitesse connue. Quittez la zone de givrage et suivez le manuel de vol.',
-      references: ['FAA, Pilot’s Handbook, chap. 8', 'FAA, Instrument Flying Handbook, chap. 4'],
+      references: ['FAA, Pilot’s Handbook, chap. 8', 'FAA, Instrument Flying Handbook, p. 4-6'],
     },
     {
       id: 'instruments-striped-pointer',
@@ -896,7 +896,7 @@ export const aircraftKnowledgeQuestions = [
       right: 'Il indique une vitesse de plus en plus élevée',
       wrong: ['Il indique une vitesse de plus en plus faible', 'Il tombe à zéro et y reste', 'Il reste juste, seul l’altimètre se fige'],
       explanation: 'La pression enfermée ne change plus, alors que la pression statique baisse. Le piège : cabrer pour « ralentir » mène au décrochage. Tenez une assiette et une puissance connues, et mettez le réchauffage Pitot selon le manuel de vol. Si seul le tube est bouché et le drainage libre, l’indication tombe à zéro.',
-      references: ['FAA, Pilot’s Handbook, chap. 8', 'FAA, Instrument Flying Handbook, chap. 4'],
+      references: ['FAA, Pilot’s Handbook, chap. 8', 'FAA, Instrument Flying Handbook, p. 4-6'],
     },
     {
       id: 'instruments-static-blocked-airspeed',
