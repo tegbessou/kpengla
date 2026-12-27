@@ -80,6 +80,9 @@
         {:else}
           <button class="quiet" onclick={() => (messageShown = true)}>Afficher le texte</button>
         {/if}
+        {#if hearable && flight.replies.length === 0}
+          <p class="note">Rien entendu ? Sur iPhone, désactivez le mode silencieux et montez le volume.</p>
+        {/if}
       </div>
     {/if}
 

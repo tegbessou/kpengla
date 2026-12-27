@@ -18,7 +18,9 @@ function aSynthesis(voices: { lang: string }[] = []) {
     speak: (utterance: FakeUtterance) => spoken.push(utterance),
   }
 
-  return { spoken, synthesis, voice: browserVoice(synthesis as unknown as SpeechSynthesis)! }
+  const audioSession = { type: 'auto' }
+
+  return { spoken, audioSession, voice: browserVoice(synthesis as unknown as SpeechSynthesis, audioSession)! }
 }
 
 describe('Browser voice', () => {
@@ -28,6 +30,16 @@ describe('Browser voice', () => {
 
   it('is missing when the browser cannot speak', () => {
     expect(browserVoice(undefined)).toBeUndefined()
+  })
+
+  it('asks the phone to play it like music, even in silent mode, then gives the sound back', () => {
+    const { audioSession, voice } = aSynthesis()
+
+    voice.say('Bonjour', 'fr', () => {})
+    expect(audioSession.type).toBe('playback')
+
+    voice.hush()
+    expect(audioSession.type).toBe('auto')
   })
 
   it('speaks in the language of the flight, whichever way the device writes it', () => {

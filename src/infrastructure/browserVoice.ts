@@ -3,13 +3,19 @@ import type { RadioLanguage } from '../domain/radioFlight'
 
 const ACCENTS: Readonly<Record<RadioLanguage, string>> = { fr: 'fr-FR', en: 'en-GB' }
 
-export function browserVoice(synthesis: SpeechSynthesis | undefined): Voice | undefined {
+// Safari seulement, et absent des types de TypeScript.
+export interface AudioSession {
+  type: string
+}
+
+export function browserVoice(synthesis: SpeechSynthesis | undefined, audioSession?: AudioSession): Voice | undefined {
   if (!synthesis) return undefined
 
   let current: SpeechSynthesisUtterance | undefined
 
   function hush() {
     current = undefined
+    if (audioSession) audioSession.type = 'auto'
     if (synthesis!.speaking || synthesis!.pending) synthesis!.cancel()
   }
 
@@ -29,6 +35,7 @@ export function browserVoice(synthesis: SpeechSynthesis | undefined): Voice | un
       }
 
       current = utterance
+      if (audioSession) audioSession.type = 'playback'
       synthesis.speak(utterance)
     },
   }
