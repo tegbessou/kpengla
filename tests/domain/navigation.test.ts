@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { baseFactor, compassRose, flightMinutes, fuelFor, greatestDrift } from '../../src/domain/navigation'
+import { baseFactor, compassRose, flightMinutes, fuelFor } from '../../src/domain/navigation'
 
 describe('Navigation', () => {
   it('gives the minutes needed per nautical mile', () => {
@@ -12,11 +12,6 @@ describe('Navigation', () => {
 
   it('gives the fuel burnt in a time', () => {
     expect(fuelFor(15, 24)).toBe(6)
-  })
-
-  // Même exemple que la question dead-reckoning-drift-angle.
-  it('gives the drift of a full crosswind', () => {
-    expect(greatestDrift(20, 100)).toBe(12)
   })
 
   it.each([

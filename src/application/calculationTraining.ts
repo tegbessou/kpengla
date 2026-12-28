@@ -1,10 +1,10 @@
-import type { Aircraft } from '../domain/aircraft'
+import type { Fleet } from '../domain/aircraft'
 import { startSeries, type Calculation, type CalculationSeries } from '../domain/calculation'
 import type { Progress } from './revision'
 
-export interface AircraftRepository {
-  load(): Aircraft
-  save(aircraft: Aircraft): void
+export interface FleetRepository {
+  load(): Fleet
+  save(fleet: Fleet): void
 }
 
 export function beginCalculations(progress: Progress, calculations: readonly Calculation[]): CalculationSeries {

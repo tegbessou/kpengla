@@ -1,37 +1,44 @@
 <script lang="ts">
-  import { canCalculateWith, CONSUMPTIONS, CRUISE_SPEEDS, type Aircraft } from '../domain/aircraft'
+  import { canCalculateWith, CONSUMPTIONS, CRUISE_SPEEDS, type Aircraft, type Fleet } from '../domain/aircraft'
 
   interface Props {
-    aircraft: Aircraft
-    models: readonly Aircraft[]
-    onchoose: (aircraft: Aircraft) => void
+    fleet: Fleet
+    onchoose: (fleet: Fleet) => void
     onleave: () => void
   }
 
-  let { aircraft, models, onchoose, onleave }: Props = $props()
+  interface Draft {
+    name: string
+    cruiseSpeed: number | null
+    consumption: number | null
+  }
+
+  let { fleet, onchoose, onleave }: Props = $props()
 
   // svelte-ignore state_referenced_locally
-  let name = $state(aircraft.name)
+  let drafts = $state<Draft[]>(fleet.aircraft.map((aircraft) => ({ ...aircraft })))
   // svelte-ignore state_referenced_locally
-  let cruiseSpeed = $state<number | null>(aircraft.cruiseSpeed)
-  // svelte-ignore state_referenced_locally
-  let consumption = $state<number | null>(aircraft.consumption)
+  let chosen = $state(fleet.chosen)
   let heading = $state<HTMLElement>()
 
-  const chosen = $derived({ name, cruiseSpeed: cruiseSpeed ?? NaN, consumption: consumption ?? NaN })
-  const ready = $derived(canCalculateWith(chosen))
+  const draft = $derived(drafts.find(({ name }) => name === chosen)!)
 
   $effect(() => heading?.focus())
 
-  function take(model: Aircraft) {
-    name = model.name
-    cruiseSpeed = model.cruiseSpeed
-    consumption = model.consumption
+  function aircraftFrom({ name, cruiseSpeed, consumption }: Draft): Aircraft {
+    return { name, cruiseSpeed: cruiseSpeed ?? NaN, consumption: consumption ?? NaN }
   }
 
   function start(event: SubmitEvent) {
     event.preventDefault()
-    if (ready) onchoose(chosen)
+    if (!canCalculateWith(aircraftFrom(draft))) return
+
+    const aircraft = fleet.aircraft.map((known, index) => {
+      const corrected = aircraftFrom(drafts[index]!)
+
+      return canCalculateWith(corrected) ? corrected : known
+    })
+    onchoose({ aircraft, chosen })
   }
 </script>
 
@@ -41,30 +48,34 @@
   <form onsubmit={start}>
     <fieldset>
       <legend>Modèle</legend>
-      {#each models as model (model.name)}
-        <label class={{ chosen: model.name === name }}>
-          <input type="radio" name="aircraft" checked={model.name === name} onchange={() => take(model)} />
-          <span>{model.name}</span>
+      {#each drafts as { name } (name)}
+        <label class={{ chosen: name === chosen }}>
+          <input type="radio" name="aircraft" checked={name === chosen} onchange={() => (chosen = name)} />
+          <span>{name}</span>
         </label>
       {/each}
     </fieldset>
 
     <div class="figures">
       <label>
-        Vitesse de croisière (kt)
-        <input type="number" inputmode="numeric" min={CRUISE_SPEEDS.slowest} max={CRUISE_SPEEDS.fastest} required bind:value={cruiseSpeed} />
+        Vitesse propre en croisière (kt)
+        <input type="number" inputmode="numeric" min={CRUISE_SPEEDS.slowest} max={CRUISE_SPEEDS.fastest} required bind:value={draft.cruiseSpeed} />
       </label>
       <label>
         Consommation (L/h)
-        <input type="number" inputmode="decimal" step="any" min={CONSUMPTIONS.lowest} max={CONSUMPTIONS.highest} required bind:value={consumption} />
+        <input type="number" inputmode="decimal" step="any" min={CONSUMPTIONS.lowest} max={CONSUMPTIONS.highest} required bind:value={draft.consumption} />
       </label>
     </div>
 
-    <p>Calculez de tête : une réponse à 10 % près est acceptée, ou à 2° près pour une dérive ou un cap.</p>
+    <p>
+      Calculez de tête, une valeur approchée suffit. Pour l’essence, l’arrondi doit rester prudent : jamais moins que le
+      nécessaire.
+    </p>
 
     <p class="note">
-      Ces chiffres viennent du constructeur ou d’un aéroclub. Corrigez-les avec ceux de votre club : ils seront gardés sur cet
-      appareil. Pour un vrai vol, prenez ceux du manuel de vol de votre avion.
+      Chiffres du constructeur à 75 % de puissance et 8 000 ft pour le 120 et le 180, d’un aéroclub pour le 140B. Plus bas, votre
+      avion ira sans doute moins vite. Corrigez-les avec ceux de votre club : ils seront gardés pour chaque avion, sur cet
+      appareil. Pour un vrai vol, prenez ceux du manuel de vol.
     </p>
 
     <div class="actions">

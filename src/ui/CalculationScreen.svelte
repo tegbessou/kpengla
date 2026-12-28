@@ -5,7 +5,6 @@
     isAnsweredRight,
     isRight,
     isSeriesOver,
-    shownValue,
     submitAnswer,
     type CalculationSeries,
     type GivenValue,
@@ -27,8 +26,7 @@
   let series = $state.raw(starting)
   let correcting = $state(false)
   let typed = $state<(number | null)[]>([])
-  let startedAt = $state(Date.now())
-  let now = $state(Date.now())
+  let secondsWatched = $state(0)
   let formulasOpen = $state(true)
   let statementHeading = $state<HTMLElement>()
   let correctionHeading = $state<HTMLElement>()
@@ -36,12 +34,14 @@
   const answer = $derived(correcting ? series.answers.at(-1) : undefined)
   const calculation = $derived(answer?.calculation ?? currentCalculation(series))
   const position = $derived(correcting ? series.answers.length : series.answers.length + 1)
-  const seconds = $derived(answer?.seconds ?? Math.max(0, Math.round((now - startedAt) / 1000)))
+  const seconds = $derived(answer?.seconds ?? secondsWatched)
 
   $effect(() => {
     if (correcting) return
 
-    const clock = setInterval(() => (now = Date.now()), 1000)
+    const clock = setInterval(() => {
+      if (!document.hidden) secondsWatched += 1
+    }, 1000)
     return () => clearInterval(clock)
   })
 
@@ -58,7 +58,6 @@
   function correct() {
     if (!calculation) return
 
-    now = Date.now()
     const given = calculation.asked.map((_, index): GivenValue => typed[index] ?? undefined)
     series = submitAnswer(series, given, seconds)
     correcting = true
@@ -67,8 +66,7 @@
   function carryOn() {
     correcting = false
     typed = []
-    startedAt = Date.now()
-    now = startedAt
+    secondsWatched = 0
     window.scrollTo({ top: 0 })
   }
 
@@ -111,9 +109,9 @@
         <dl>
           {#each calculation.asked as asked, index (asked.label)}
             <div class={isRight(asked, answer.given[index]) ? 'right' : 'wrong'}>
-              <dt>{asked.label}</dt>
+              <dt>{asked.label} : {isRight(asked, answer.given[index]) ? 'juste' : 'à corriger'}</dt>
               <dd>
-                <strong>Environ {shownValue(asked)}{symbolOf(asked.unit)}</strong>
+                <strong>Environ {asked.expected}{symbolOf(asked.unit)}</strong>
                 {wordingOf(answer.given[index], asked.unit)}
               </dd>
             </div>

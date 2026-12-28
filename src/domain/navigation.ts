@@ -10,10 +10,6 @@ export function fuelFor(minutes: number, consumption: number): number {
   return (minutes * consumption) / 60
 }
 
-export function greatestDrift(windSpeed: number, airspeed: number): number {
-  return windSpeed * baseFactor(airspeed)
-}
-
 export function compassRose(angle: number): number {
   const direction = ((angle % 360) + 360) % 360
 

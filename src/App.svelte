@@ -1,10 +1,10 @@
 <script lang="ts">
   import type { Voice } from './application/voice'
   import { answerExam, handInExam, isExamOverdue, startExam } from './application/mockExam'
-  import { beginCalculations, type AircraftRepository } from './application/calculationTraining'
+  import { beginCalculations, type FleetRepository } from './application/calculationTraining'
   import { beginRadioFlight } from './application/radioTraining'
   import { answerQuestion, beginFlight, type Progress, type ProgressRepository } from './application/revision'
-  import type { Aircraft } from './domain/aircraft'
+  import { chosenAircraft, type Fleet } from './domain/aircraft'
   import type { CalculationSeries } from './domain/calculation'
   import type { Exam } from './domain/exam'
   import { examReadiness, isExamOpen, isSubjectOpen } from './domain/examBriefing'
@@ -15,7 +15,6 @@
   import type { RadioFlight } from './domain/radioFlight'
   import { questionsOf, subjectOf, SUBJECTS, type Subject, type Theme } from './domain/question'
   import { weatherOver } from './domain/weather'
-  import { AIRCRAFT } from './infrastructure/aircraft'
   import { navigationCalculations } from './infrastructure/calculations/navigationCalculations'
   import { questionBank } from './infrastructure/questionBank'
   import { randomDraw } from './infrastructure/randomDraw'
@@ -38,11 +37,11 @@
 
   interface Props {
     repository: ProgressRepository
-    aircraftRepository: AircraftRepository
+    fleetRepository: FleetRepository
     voice: Voice | undefined
   }
 
-  let { repository, aircraftRepository, voice }: Props = $props()
+  let { repository, fleetRepository, voice }: Props = $props()
 
   // svelte-ignore state_referenced_locally
   let progress = $state.raw(repository.load())
@@ -52,7 +51,7 @@
   let handedInExam = $state.raw<Exam>()
   let radioFlight = $state.raw<RadioFlight>()
   // svelte-ignore state_referenced_locally
-  let aircraft = $state.raw(aircraftRepository.load())
+  let fleet = $state.raw(fleetRepository.load())
   let choosingAircraft = $state(false)
   let calculations = $state.raw<CalculationSeries>()
   let now = $state.raw(new Date())
@@ -152,13 +151,13 @@
     window.scrollTo({ top: 0 })
   }
 
-  function calculateWith(chosen: Aircraft) {
+  function calculateWith(chosen: Fleet) {
     if (progress.ongoingExam) return backToApron()
 
-    aircraft = chosen
-    aircraftRepository.save(chosen)
+    fleet = chosen
+    fleetRepository.save(chosen)
     choosingAircraft = false
-    calculations = beginCalculations(progress, navigationCalculations(chosen, randomDraw, randomShuffle))
+    calculations = beginCalculations(progress, navigationCalculations(chosenAircraft(chosen), randomDraw, randomShuffle))
     window.scrollTo({ top: 0 })
   }
 
@@ -191,10 +190,10 @@
     <RadioScreen flight={radioFlight} {voice} onleave={backToApron} onrestart={takeTheMicrophone} />
   {/key}
 {:else if choosingAircraft}
-  <AircraftChoice {aircraft} models={AIRCRAFT} onchoose={calculateWith} onleave={backToApron} />
+  <AircraftChoice {fleet} onchoose={calculateWith} onleave={backToApron} />
 {:else if calculations}
   {#key calculations}
-    <CalculationScreen series={calculations} {aircraft} onleave={backToApron} onrestart={() => calculateWith(aircraft)} />
+    <CalculationScreen series={calculations} aircraft={chosenAircraft(fleet)} onleave={backToApron} onrestart={() => calculateWith(fleet)} />
   {/key}
 {:else if !outing}
   <Apron

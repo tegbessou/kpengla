@@ -6,7 +6,8 @@ export interface AskedValue {
   readonly label: string
   readonly unit: Unit
   readonly expected: number
-  readonly tolerance: number
+  readonly below: number
+  readonly above: number
 }
 
 export interface Calculation {
@@ -36,19 +37,12 @@ export interface MissedKind {
   readonly asked: number
 }
 
-export function isRight({ unit, expected, tolerance }: AskedValue, given: GivenValue): boolean {
+export function isRight({ unit, expected, below, above }: AskedValue, given: GivenValue): boolean {
   if (given === undefined) return false
 
-  const gap = Math.abs(given - expected)
-  const shortestGap = unit === '°' ? Math.min(gap, Math.abs(360 - gap)) : gap
+  const gap = unit === '°' ? shortestTurn(expected, given) : given - expected
 
-  return shortestGap <= tolerance
-}
-
-export function shownValue({ unit, expected }: AskedValue): string {
-  const step = unit === 'L' ? 0.5 : 1
-
-  return (Math.round(expected / step) * step).toLocaleString('fr-FR')
+  return gap >= -below && gap <= above
 }
 
 export function isAnsweredRight({ calculation, given }: CalculationAnswer): boolean {
@@ -97,6 +91,10 @@ export function averageSeconds(series: CalculationSeries): number {
   const total = series.answers.reduce((sum, answer) => sum + answer.seconds, 0)
 
   return Math.round(total / series.answers.length)
+}
+
+function shortestTurn(from: number, to: number): number {
+  return ((to - from + 540) % 360) - 180
 }
 
 function countOf(kind: CalculationKind, answers: readonly CalculationAnswer[]): number {

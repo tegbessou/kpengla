@@ -6,7 +6,6 @@ import {
   isSeriesOver,
   missedKinds,
   rightCalculations,
-  shownValue,
   startSeries,
   submitAnswer,
   type AskedValue,
@@ -14,8 +13,8 @@ import {
   type CalculationKind,
 } from '../../src/domain/calculation'
 
-const TIME: AskedValue = { label: 'Temps', unit: 'min', expected: 20.4, tolerance: 2 }
-const HEADING: AskedValue = { label: 'Cap', unit: '°', expected: 359, tolerance: 2 }
+const TIME: AskedValue = { label: 'Temps', unit: 'min', expected: 20, below: 2, above: 1 }
+const HEADING: AskedValue = { label: 'Cap', unit: '°', expected: 359, below: 2, above: 2 }
 
 function aCalculation(kind: CalculationKind = 'leg-time', asked = [TIME]): Calculation {
   return { kind, statement: 'Combien ?', asked, formulas: [], method: [] }
@@ -23,23 +22,18 @@ function aCalculation(kind: CalculationKind = 'leg-time', asked = [TIME]): Calcu
 
 describe('Asked value', () => {
   it.each([
-    [19, true],
-    [22, true],
-    [18, false],
-    [23, false],
-  ])('answers %i to 20.4 give or take 2: %s', (given, right) => {
+    [18, true],
+    [21, true],
+    [17, false],
+    [22, false],
+  ])('answers %i to 20, two below or one above: %s', (given, right) => {
     expect(isRight(TIME, given)).toBe(right)
   })
 
   it('accepts a heading across north', () => {
     expect(isRight(HEADING, 1)).toBe(true)
     expect(isRight(HEADING, 4)).toBe(false)
-  })
-
-  it('is shown the way a pilot would say it', () => {
-    expect(shownValue(TIME)).toBe('20')
-    expect(shownValue({ ...TIME, unit: 'L', expected: 12.5 })).toBe('12,5')
-    expect(shownValue({ ...HEADING, expected: 360 })).toBe('360')
+    expect(isRight({ ...HEADING, expected: 1 }, 359)).toBe(true)
   })
 
   it('refuses a missing answer', () => {

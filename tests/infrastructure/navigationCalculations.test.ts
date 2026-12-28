@@ -1,13 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import type { Aircraft } from '../../src/domain/aircraft'
-import { isRight, shownValue, type Calculation, type CalculationKind } from '../../src/domain/calculation'
+import { isRight, type Calculation, type CalculationKind } from '../../src/domain/calculation'
 import type { Draw } from '../../src/domain/radioConditions'
 import { AIRCRAFT } from '../../src/infrastructure/aircraft'
 import { navigationCalculations } from '../../src/infrastructure/calculations/navigationCalculations'
 
-const SLOWEST: Aircraft = { name: 'Lent', cruiseSpeed: 60, consumption: 10 }
-const FASTEST: Aircraft = { name: 'Rapide', cruiseSpeed: 200, consumption: 80 }
-const EVERY_AIRCRAFT = [...AIRCRAFT, SLOWEST, FASTEST]
+const EVERY_AIRCRAFT: readonly Aircraft[] = [
+  ...AIRCRAFT,
+  { name: 'Corrigé', cruiseSpeed: 105, consumption: 25.5 },
+  { name: 'Lent', cruiseSpeed: 60, consumption: 10 },
+  { name: 'Rapide', cruiseSpeed: 200, consumption: 80 },
+]
 
 function repeatableDraw(): Draw {
   let seed = 1
@@ -25,21 +28,52 @@ const manyCalculations = EVERY_AIRCRAFT.flatMap((aircraft) =>
   ),
 )
 
+type Drawn = (typeof manyCalculations)[number]
+
 function numbersIn(text: string): number[] {
-  return [...text.matchAll(/\d+(?:,\d+)?/g)].map(([figures]) => Number(figures.replace(',', '.')))
+  return [...text.matchAll(/\d+(?:,\d+)?/g)].map(([figures]) => numberOf(figures))
+}
+
+function numberOf(figures: string): number {
+  return Number(figures.replace(',', '.'))
 }
 
 function ofKind(kind: CalculationKind) {
   return manyCalculations.filter(({ calculation }) => calculation.kind === kind)
 }
 
-function shorten(calculation: Calculation) {
-  return { statement: calculation.statement, asked: calculation.asked }
+function shorten({ calculation }: Drawn) {
+  return { statement: calculation.statement, asked: calculation.asked, method: calculation.method }
 }
 
-// Facteur de base arrondi à 0,05 près, comme de tête.
+// Les réponses que `solve` trouve et que l’exercice refuse.
+function refusedBy(kind: CalculationKind, solve: (numbers: number[], drawn: Drawn) => number[]) {
+  return ofKind(kind)
+    .filter((drawn) => {
+      const found = solve(numbersIn(drawn.calculation.statement), drawn)
+      return drawn.calculation.asked.some((asked, index) => !isRight(asked, found[index]))
+    })
+    .map(shorten)
+}
+
+// Les tirages où l’erreur que commet `blunder` passe pour juste.
+function fooledBy(kind: CalculationKind, blunder: (numbers: number[], drawn: Drawn) => number) {
+  return ofKind(kind)
+    .filter((drawn) => isRight(drawn.calculation.asked[0]!, blunder(numbersIn(drawn.calculation.statement), drawn)))
+    .map(shorten)
+}
+
+// Facteur de base arrondi à 0,05 près, comme le conseille le rappel.
 function mentalBaseFactor({ cruiseSpeed }: Aircraft): number {
   return Math.round(60 / cruiseSpeed / 0.05) * 0.05
+}
+
+function headwindSign({ calculation }: Drawn): number {
+  return calculation.statement.includes('de face') ? -1 : 1
+}
+
+function isFromTheRight(route: number, windFrom: number): boolean {
+  return (windFrom - route + 360) % 360 < 180
 }
 
 const MENTAL_SINES: Readonly<Record<number, number>> = { 30: 0.5, 45: 0.7, 60: 0.9, 90: 1 }
@@ -59,124 +93,188 @@ describe('Navigation calculations', () => {
     expect(silent).toEqual([])
   })
 
-  it('never asks for an absurd value', () => {
+  it('only expects whole and sensible values', () => {
     const absurd = manyCalculations
       .flatMap(({ calculation }) => calculation.asked)
-      .filter(({ expected }) => !Number.isFinite(expected) || expected <= 0 || expected > 360)
+      .filter(({ expected }) => !Number.isInteger(expected) || expected <= 0 || expected > 360)
 
     expect(absurd).toEqual([])
   })
 
-  it('ends its method on the very figures it expects', () => {
+  it('accepts the very figures it shows', () => {
+    const refused = manyCalculations.filter(({ calculation }) =>
+      calculation.asked.some((asked) => !isRight(asked, asked.expected)),
+    )
+
+    expect(refused.map(shorten)).toEqual([])
+  })
+
+  it('ends its method on the figures it expects', () => {
     const contradicting = manyCalculations.filter(({ calculation }) => {
       const figures = numbersIn(calculation.method.join(' '))
-      return calculation.asked.some((asked) => !figures.includes(Number(shownValue(asked).replace(',', '.'))))
+      return calculation.asked.some((asked) => !figures.includes(asked.expected))
     })
 
-    expect(contradicting.map(({ calculation }) => shorten(calculation))).toEqual([])
+    expect(contradicting.map(shorten)).toEqual([])
   })
 
-  it('keeps the first part within a plausible wind', () => {
-    const implausible = ofKind('estimate').filter(({ calculation }) => {
-      const [, planned, taken] = numbersIn(calculation.statement)
-      return taken! / planned! < 0.7 || taken! / planned! > 1.35
-    })
+  it('only writes operations that give the result shown', () => {
+    const operation = /(\d+(?:,\d+)?(?: [×÷+−] \d+(?:,\d+)?)+) [≈=] (\d+(?:,\d+)?)/g
+    const lines = manyCalculations.flatMap(({ calculation }) => calculation.method).map((line) => line.replaceAll('°', ''))
+    const wrong = lines.filter((line) =>
+      [...line.matchAll(operation)].some(([, written, shown]) => {
+        const [first, ...steps] = written!.split(/ (?=[×÷+−])/)
+        const exact = steps.reduce((total, step) => {
+          const by = numberOf(step.slice(2))
+          if (step.startsWith('×')) return total * by
+          if (step.startsWith('÷')) return total / by
+          return step.startsWith('+') ? total + by : total - by
+        }, numberOf(first!))
+        const decimals = shown!.split(',')[1]?.length ?? 0
+        const unit = 10 ** -decimals
+        const gap = numberOf(shown!) - exact
+        const isHeading = line.includes('Le vent vient de')
+        if (isHeading) return Math.abs(gap) % 360 !== 0
+        return line.includes('supérieur') ? gap < -1e-9 || gap >= unit : Math.abs(gap) > unit / 2 + 1e-9
+      }),
+    )
 
-    expect(implausible.map(({ calculation }) => shorten(calculation))).toEqual([])
+    expect([...new Set(wrong)]).toEqual([])
+    expect(lines.filter((line) => line.match(operation)).length).toBeGreaterThan(manyCalculations.length)
   })
 
-  it('accepts the time found with the base factor', () => {
-    const refused = ofKind('leg-time').filter(({ aircraft, calculation }) => {
-      const [distance] = numbersIn(calculation.statement)
-      return !isRight(calculation.asked[0]!, Math.round(distance! * mentalBaseFactor(aircraft)))
-    })
+  it('writes decimals the French way', () => {
+    const lines = manyCalculations.flatMap(({ calculation }) => [calculation.statement, ...calculation.method])
 
-    expect(refused.map(({ calculation }) => shorten(calculation))).toEqual([])
+    expect(lines.filter((line) => /\d\.\d/.test(line))).toEqual([])
   })
 
-  it('accepts the time found from the ground speed', () => {
-    const refused = ofKind('ground-speed').filter(({ aircraft, calculation }) => {
-      const [distance, wind] = numbersIn(calculation.statement)
-      const sign = calculation.statement.includes('de face') ? -1 : 1
-      return !isRight(calculation.asked[0]!, Math.round((distance! * 60) / (aircraft.cruiseSpeed + sign * wind!)))
+  describe('time without wind', () => {
+    it('accepts the mental base factor', () => {
+      expect(refusedBy('leg-time', ([distance], { aircraft }) => [Math.round(distance! * mentalBaseFactor(aircraft))])).toEqual([])
     })
-
-    expect(refused.map(({ calculation }) => shorten(calculation))).toEqual([])
   })
 
-  it('accepts the drift and the heading found with the greatest drift', () => {
-    const refused = ofKind('drift').filter(({ aircraft, calculation }) => {
-      const [route, windFrom, wind] = numbersIn(calculation.statement)
-      const fromTheRight = (windFrom! - route! + 360) % 360
-      const angle = Math.min(fromTheRight, 360 - fromTheRight)
-      const drift = Math.round(wind! * mentalBaseFactor(aircraft) * MENTAL_SINES[angle]!)
-      const heading = fromTheRight < 180 ? route! + drift : route! - drift
-      return !isRight(calculation.asked[0]!, drift) || !isRight(calculation.asked[1]!, heading)
+  describe('time with wind', () => {
+    it('accepts the ground speed', () => {
+      const solve = ([distance, wind]: number[], drawn: Drawn) => [
+        Math.round((distance! * 60) / (drawn.aircraft.cruiseSpeed + headwindSign(drawn) * wind!)),
+      ]
+
+      expect(refusedBy('ground-speed', solve)).toEqual([])
     })
 
-    expect(refused.map(({ calculation }) => shorten(calculation))).toEqual([])
+    it('is not fooled by a forgotten wind, nor by one taken the wrong way', () => {
+      const forgotten = ([distance]: number[], { aircraft }: Drawn) => Math.round((distance! * 60) / aircraft.cruiseSpeed)
+      const reversed = ([distance, wind]: number[], drawn: Drawn) =>
+        Math.round((distance! * 60) / (drawn.aircraft.cruiseSpeed - headwindSign(drawn) * wind!))
+
+      expect(fooledBy('ground-speed', forgotten)).toEqual([])
+      expect(fooledBy('ground-speed', reversed)).toEqual([])
+    })
   })
 
-  it('accepts the exact drift given by trigonometry', () => {
-    const refused = ofKind('drift').filter(({ aircraft, calculation }) => {
-      const [route, windFrom, wind] = numbersIn(calculation.statement)
-      const crosswind = wind! * Math.sin(((windFrom! - route!) * Math.PI) / 180)
-      const drift = (Math.asin(crosswind / aircraft.cruiseSpeed) * 180) / Math.PI
-      return !isRight(calculation.asked[0]!, Math.abs(drift)) || !isRight(calculation.asked[1]!, route! + drift)
+  describe('drift', () => {
+    it('accepts the greatest drift worked out mentally', () => {
+      const solve = ([route, windFrom, wind]: number[], { aircraft }: Drawn) => {
+        const angle = Math.min(Math.abs(windFrom! - route!), 360 - Math.abs(windFrom! - route!))
+        const drift = Math.round(wind! * mentalBaseFactor(aircraft) * MENTAL_SINES[angle]!)
+        return [drift, isFromTheRight(route!, windFrom!) ? route! + drift : route! - drift]
+      }
+
+      expect(refusedBy('drift', solve)).toEqual([])
     })
 
-    expect(refused.map(({ calculation }) => shorten(calculation))).toEqual([])
+    it('accepts the exact trigonometry', () => {
+      const solve = ([route, windFrom, wind]: number[], { aircraft }: Drawn) => {
+        const crosswind = wind! * Math.sin(((windFrom! - route!) * Math.PI) / 180)
+        const drift = (Math.asin(crosswind / aircraft.cruiseSpeed) * 180) / Math.PI
+        return [Math.abs(drift), route! + drift]
+      }
+
+      expect(refusedBy('drift', solve)).toEqual([])
+    })
   })
 
-  it('accepts the exact diversion time, ground speed lost to the crosswind included', () => {
-    const refused = ofKind('diversion').filter(({ aircraft, calculation }) => {
-      const [distance, , , wind] = numbersIn(calculation.statement)
-      return !isRight(calculation.asked[1]!, (distance! * 60) / Math.sqrt(aircraft.cruiseSpeed ** 2 - wind! ** 2))
+  describe('estimate', () => {
+    it('accepts the proportion', () => {
+      expect(refusedBy('estimate', ([flown, , taken, left]) => [Math.round((taken! * left!) / flown!)])).toEqual([])
     })
 
-    expect(refused.map(({ calculation }) => shorten(calculation))).toEqual([])
+    it('is not fooled by the planned time, nor by a delay carried over unchanged', () => {
+      const plannedTime = ([flown, planned, , left]: number[]) => Math.round((planned! * left!) / flown!)
+      const sameDelay = (numbers: number[]) => plannedTime(numbers) + numbers[2]! - numbers[1]!
+
+      expect(fooledBy('estimate', plannedTime)).toEqual([])
+      expect(fooledBy('estimate', sameDelay)).toEqual([])
+    })
+
+    it('stays within a plausible wind', () => {
+      const implausible = ofKind('estimate').filter(({ calculation }) => {
+        const [, planned, taken] = numbersIn(calculation.statement)
+        return taken! / planned! < 0.7 || taken! / planned! > 1.35
+      })
+
+      expect(implausible.map(shorten)).toEqual([])
+    })
   })
 
-  it('accepts the time left found in proportion of the first part', () => {
-    const refused = ofKind('estimate').filter(({ calculation }) => {
-      const [flown, , taken, left] = numbersIn(calculation.statement)
-      return !isRight(calculation.asked[0]!, Math.round((taken! * left!) / flown!))
+  describe('fuel on arrival', () => {
+    it('accepts the burn worked out mentally, and says when the reserve is at risk', () => {
+      const solve = ([onBoard, minutes]: number[], { aircraft }: Drawn) => [
+        onBoard! - Math.round((minutes! * aircraft.consumption) / 60),
+        Math.ceil(aircraft.consumption / 2),
+      ]
+      const wronglyWarned = ofKind('fuel').filter(({ aircraft, calculation }) => {
+        const [onBoard, minutes] = numbersIn(calculation.statement)
+        const isAtRisk = onBoard! - (minutes! * aircraft.consumption) / 60 < aircraft.consumption / 2
+        return calculation.method.join(' ').includes('entameriez') !== isAtRisk
+      })
+
+      expect(refusedBy('fuel', solve)).toEqual([])
+      expect(wronglyWarned.map(shorten)).toEqual([])
     })
 
-    expect(refused.map(({ calculation }) => shorten(calculation))).toEqual([])
+    it('refuses a reserve below thirty minutes, and more than a litre too many on arrival', () => {
+      const imprudent = ofKind('fuel').filter(({ aircraft, calculation }) => {
+        const [onBoard, minutes] = numbersIn(calculation.statement)
+        const left = onBoard! - (minutes! * aircraft.consumption) / 60
+        return isRight(calculation.asked[0]!, left + 1.1) || isRight(calculation.asked[1]!, aircraft.consumption / 2 - 0.1)
+      })
+
+      expect(imprudent.map(shorten)).toEqual([])
+    })
   })
 
-  it('never lets the first part be flown in no time, nor on time', () => {
-    const useless = ofKind('estimate').filter(({ calculation }) => {
-      const [, planned, taken] = numbersIn(calculation.statement)
-      return taken! < 2 || taken === planned
+  describe('diversion', () => {
+    it('accepts a diversion worked out step by step, rounded on the safe side', () => {
+      const solve = ([distance, route, windFrom, wind]: number[], { aircraft }: Drawn) => {
+        const factor = Math.ceil(60 / aircraft.cruiseSpeed / 0.05 - 1e-9) * 0.05
+        const drift = Math.round(wind! * mentalBaseFactor(aircraft))
+        const minutes = Math.round(distance! * factor)
+        const heading = isFromTheRight(route!, windFrom!) ? route! + drift : route! - drift
+        return [heading, minutes, Math.ceil((minutes * aircraft.consumption) / 60)]
+      }
+
+      expect(refusedBy('diversion', solve)).toEqual([])
     })
 
-    expect(useless).toEqual([])
-  })
+    it('refuses less fuel than the diversion burns', () => {
+      const imprudent = ofKind('diversion').filter(({ aircraft, calculation }) => {
+        const [distance] = numbersIn(calculation.statement)
+        return isRight(calculation.asked[2]!, (distance! * aircraft.consumption) / aircraft.cruiseSpeed - 0.1)
+      })
 
-  it('accepts the fuel left found from the burn, and says when the reserve is at risk', () => {
-    const refused = ofKind('fuel').filter(({ aircraft, calculation }) => {
-      const [onBoard, minutes] = numbersIn(calculation.statement)
-      const left = Math.round(onBoard! - (minutes! * aircraft.consumption) / 60)
-      const reserve = Math.round(aircraft.consumption / 2)
-      const warned = calculation.method.join(' ').includes('entameriez')
-      return !isRight(calculation.asked[0]!, left) || !isRight(calculation.asked[1]!, reserve) || warned !== left < reserve
+      expect(imprudent.map(shorten)).toEqual([])
     })
 
-    expect(refused.map(({ calculation }) => shorten(calculation))).toEqual([])
-  })
+    it('neglects a crosswind that hardly slows the aircraft down', () => {
+      const slowed = ofKind('diversion').filter(({ aircraft, calculation }) => {
+        const [distance, , , wind] = numbersIn(calculation.statement)
+        return !isRight(calculation.asked[1]!, (distance! * 60) / Math.sqrt(aircraft.cruiseSpeed ** 2 - wind! ** 2))
+      })
 
-  it('accepts a diversion worked out step by step', () => {
-    const refused = ofKind('diversion').filter(({ aircraft, calculation }) => {
-      const [distance, route, windFrom, wind] = numbersIn(calculation.statement)
-      const drift = Math.round(wind! * mentalBaseFactor(aircraft))
-      const fromTheRight = (windFrom! - route! + 360) % 360 < 180
-      const minutes = Math.round(distance! * mentalBaseFactor(aircraft))
-      const given = [fromTheRight ? route! + drift : route! - drift, minutes, Math.round((minutes * aircraft.consumption) / 60)]
-      return calculation.asked.some((asked, index) => !isRight(asked, given[index]))
+      expect(slowed.map(shorten)).toEqual([])
     })
-
-    expect(refused.map(({ calculation }) => shorten(calculation))).toEqual([])
   })
 })
