@@ -16,6 +16,8 @@
   import { questionsOf, subjectOf, SUBJECTS, type Subject, type Theme } from './domain/question'
   import { weatherOver } from './domain/weather'
   import { navigationCalculations } from './infrastructure/calculations/navigationCalculations'
+  import { drawFuelExercise } from './infrastructure/fuel/fuelExercise'
+  import { FUEL_RATES } from './infrastructure/fuel/fuelRates'
   import { questionBank } from './infrastructure/questionBank'
   import { randomDraw } from './infrastructure/randomDraw'
   import { leVersoudFlight } from './infrastructure/radio/leVersoudFlight'
@@ -27,6 +29,7 @@
   import ExamReport from './ui/ExamReport.svelte'
   import ExamScreen from './ui/ExamScreen.svelte'
   import FlightScreen from './ui/FlightScreen.svelte'
+  import FuelPlanScreen from './ui/FuelPlanScreen.svelte'
   import RadioScreen from './ui/RadioScreen.svelte'
 
   interface Outing {
@@ -54,6 +57,7 @@
   let fleet = $state.raw(fleetRepository.load())
   let choosingAircraft = $state(false)
   let calculations = $state.raw<CalculationSeries>()
+  let planningFuel = $state(false)
   let now = $state.raw(new Date())
 
   const leg = $derived(nextLeg(progress.logbook))
@@ -161,6 +165,11 @@
     window.scrollTo({ top: 0 })
   }
 
+  function planFuel() {
+    planningFuel = true
+    window.scrollTo({ top: 0 })
+  }
+
   function debrief() {
     debriefing = true
     window.scrollTo({ top: 0 })
@@ -174,6 +183,7 @@
     radioFlight = undefined
     choosingAircraft = false
     calculations = undefined
+    planningFuel = false
     window.scrollTo({ top: 0 })
   }
 </script>
@@ -189,6 +199,8 @@
   {#key radioFlight}
     <RadioScreen flight={radioFlight} {voice} onleave={backToApron} onrestart={takeTheMicrophone} />
   {/key}
+{:else if planningFuel && !examUnderWay}
+  <FuelPlanScreen models={FUEL_RATES} draw={(rates) => drawFuelExercise(rates, randomDraw)} onleave={backToApron} />
 {:else if choosingAircraft}
   <AircraftChoice {fleet} onchoose={calculateWith} onleave={backToApron} />
 {:else if calculations}
@@ -208,6 +220,7 @@
     onexam={goToExam}
     onradio={takeTheMicrophone}
     oncalculate={chooseAircraft}
+    onfuelplan={planFuel}
   />
 {:else if debriefing}
   <Debriefing {...outing} mastery={progress.mastery} weather={subjectWeather} onclose={backToApron} />
