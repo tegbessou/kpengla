@@ -7,6 +7,7 @@ import { questionsNumbered } from '../domain/fixtures'
 
 const PLAN: NavigationPlan = {
   title: '',
+  warning: '',
   language: 'fr',
   steps: [{ id: 'one', phase: 'flight', title: '', type: 'decision', decision: { situation: '', options: [], lesson: '' } }],
 }

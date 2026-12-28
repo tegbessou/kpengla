@@ -45,6 +45,17 @@ export function countRightLines({ sections }: FuelExercise, filled: FilledLines)
   return sections.flatMap((section) => section.lines).filter((line) => isRightLine(line, filled)).length
 }
 
+export function mistakesIn(
+  exercise: FuelExercise,
+  filled: FilledLines,
+  taken: DepartureDecision | undefined,
+): string[] {
+  const wrongLines = exercise.sections.flatMap((section) => section.lines).filter((line) => !isRightLine(line, filled))
+  const lineMistakes = wrongLines.map(({ asked, method }) => `${asked.label} : ${asked.expected} L. ${method}`)
+
+  return isRightDecision(exercise, taken) ? lineMistakes : [...lineMistakes, exercise.decision.why]
+}
+
 export function isRightDecision({ decision }: FuelExercise, taken: DepartureDecision | undefined): boolean {
   return taken === (decision.mayDepart ? 'go' : 'stay')
 }

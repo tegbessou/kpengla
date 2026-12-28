@@ -53,7 +53,7 @@
     {#key exercise}
       <FuelSheet {exercise} {rates} doneLabel="Un autre vol" ondone={takeAFlight} />
     {/key}
-    <button class="quiet leave" onclick={onleave}>Retour au terrain</button>
+    <button class="quiet leave" onclick={onleave}>Quitter l’entraînement</button>
   {/if}
 </main>
 

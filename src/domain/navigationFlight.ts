@@ -29,12 +29,23 @@ export type NavigationStep = {
 
 export interface NavigationPlan {
   readonly title: string
+  readonly warning: string
   readonly language: RadioLanguage
   readonly steps: readonly NavigationStep[]
 }
 
+export interface StepOutcome {
+  readonly succeeded: boolean
+  readonly mistakes: readonly string[]
+}
+
 export interface NavigationFlight extends NavigationPlan {
-  readonly outcomes: readonly boolean[]
+  readonly outcomes: readonly StepOutcome[]
+}
+
+export interface StepToReview {
+  readonly step: NavigationStep
+  readonly mistakes: readonly string[]
 }
 
 export function beginNavigation(plan: NavigationPlan): NavigationFlight {
@@ -51,18 +62,22 @@ export function isNavigationOver(flight: NavigationFlight): boolean {
   return currentStep(flight) === undefined
 }
 
-export function completeStep(flight: NavigationFlight, succeeded: boolean): NavigationFlight {
+export function completeStep(
+  flight: NavigationFlight,
+  succeeded: boolean,
+  mistakes: readonly string[] = [],
+): NavigationFlight {
   if (isNavigationOver(flight)) throw new Error('This navigation is over')
 
-  return { ...flight, outcomes: [...flight.outcomes, succeeded] }
+  return { ...flight, outcomes: [...flight.outcomes, { succeeded, mistakes }] }
 }
 
 export function successesIn(flight: NavigationFlight, phase: NavigationPhase): { succeeded: number; total: number } {
   const outcomes = flight.outcomes.filter((_, index) => flight.steps[index]!.phase === phase)
 
-  return { succeeded: outcomes.filter(Boolean).length, total: outcomes.length }
+  return { succeeded: outcomes.filter((outcome) => outcome.succeeded).length, total: outcomes.length }
 }
 
-export function stepsToReview(flight: NavigationFlight): NavigationStep[] {
-  return flight.steps.filter((_, index) => flight.outcomes[index] === false)
+export function stepsToReview({ steps, outcomes }: NavigationFlight): StepToReview[] {
+  return outcomes.flatMap(({ succeeded, mistakes }, index) => (succeeded ? [] : [{ step: steps[index]!, mistakes }]))
 }

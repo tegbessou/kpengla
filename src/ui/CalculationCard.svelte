@@ -14,11 +14,12 @@
     calculation: Calculation
     formulasOpen: boolean
     doneLabel: string
+    describedBy?: string
     onanswer: (given: readonly GivenValue[]) => void
     ondone: () => void
   }
 
-  let { calculation, formulasOpen = $bindable(), doneLabel, onanswer, ondone }: Props = $props()
+  let { calculation, formulasOpen = $bindable(), doneLabel, describedBy, onanswer, ondone }: Props = $props()
 
   let typed = $state<(number | null)[]>([])
   let given = $state.raw<readonly GivenValue[]>()
@@ -58,7 +59,7 @@
 
 <div class="card">
   <p class="kind">{CALCULATION_LABELS[calculation.kind]}</p>
-  <h1 bind:this={statementHeading} tabindex="-1">{calculation.statement}</h1>
+  <h1 bind:this={statementHeading} tabindex="-1" aria-describedby={describedBy}>{calculation.statement}</h1>
 
   <details bind:open={formulasOpen}>
     <summary>Rappel des formules</summary>

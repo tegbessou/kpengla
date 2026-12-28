@@ -13,7 +13,7 @@ function aStep(id: string, phase: NavigationStep['phase'] = 'flight'): Navigatio
   return { id, phase, title: id, type: 'decision', decision: { situation: '', options: [], lesson: '' } }
 }
 
-const PLAN = { title: 'Le Versoud → Valence', language: 'fr' as const }
+const PLAN = { title: 'Le Versoud → Valence', language: 'fr' as const, warning: '' }
 
 describe('Navigation flight', () => {
   it('goes through every step, then ends', () => {
@@ -34,10 +34,11 @@ describe('Navigation flight', () => {
 
   it('tells what went well in each phase, and what to review', () => {
     const steps = [aStep('heading', 'preparation'), aStep('fuel', 'preparation'), aStep('take-off')]
-    const flight = [true, false, true].reduce(completeStep, beginNavigation({ ...PLAN, steps }))
+    const prepared = completeStep(completeStep(beginNavigation({ ...PLAN, steps }), true), false, ['Trajet : 13 L'])
+    const flight = completeStep(prepared, true)
 
     expect(successesIn(flight, 'preparation')).toEqual({ succeeded: 1, total: 2 })
     expect(successesIn(flight, 'flight')).toEqual({ succeeded: 1, total: 1 })
-    expect(stepsToReview(flight).map((step) => step.id)).toEqual(['fuel'])
+    expect(stepsToReview(flight)).toEqual([{ step: steps[1], mistakes: ['Trajet : 13 L'] }])
   })
 })

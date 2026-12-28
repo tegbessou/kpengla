@@ -5,7 +5,7 @@ import type { NavigationStep } from '../../src/domain/navigationFlight'
 import { written } from '../../src/domain/phrase'
 import type { Draw } from '../../src/domain/radioConditions'
 import { AIRCRAFT } from '../../src/infrastructure/aircraft'
-import { FUEL_RATES } from '../../src/infrastructure/fuel/fuelRates'
+import { FUEL_RATES, ratesOf } from '../../src/infrastructure/fuel/fuelRates'
 import { valenceNavigation } from '../../src/infrastructure/navigation/valenceNavigation'
 import { figuresLeftToTheVoice, itemsNeverSaid, mandatoryReadbacksLeftOut } from './radioRules'
 
@@ -22,7 +22,7 @@ const draw = repeatableDraw()
 const keepOrder = <T>(items: readonly T[]) => [...items]
 
 function navigationWith(aircraft: Aircraft) {
-  return valenceNavigation({ aircraft, rates: FUEL_RATES[0]! }, draw, keepOrder)
+  return valenceNavigation(aircraft, draw, keepOrder)
 }
 
 const navigations = Array.from({ length: 400 }, () => navigationWith(AIRCRAFT[0]!))
@@ -96,7 +96,7 @@ describe('Navigation to Valence', () => {
     expect(lost).toEqual([])
   })
 
-  it('accepts the exact heading and the exact times', () => {
+  it('accepts the exact heading', () => {
     const wrong = ofType('calculation').filter(({ id, calculation }) => {
       if (id !== 'heading') return false
       const [route, from, speed] = [...calculation.statement.matchAll(/\d+/g)].map(Number)
@@ -127,12 +127,49 @@ describe('Navigation to Valence', () => {
     expect(fooled).toEqual([])
   })
 
+  it('plans the fuel at the consumption the pilot entered', () => {
+    const thirsty = navigationWith({ name: '', cruiseSpeed: 116, consumption: 40 }).steps.find((step) => step.type === 'fuel')!
+
+    expect(ratesOf(AIRCRAFT[0]!)).toEqual(FUEL_RATES[0])
+    expect(thirsty.type === 'fuel' && thirsty.rates.cruise).toBe(0.67)
+  })
+
+  it('leaves Grenoble high enough above the town, the relief and P 14', () => {
+    const SOUTH_WEST_ELEVATION = 719
+    const HEIGHT_OVER_A_LARGE_TOWN = 4921
+    const altitudes = steps
+      .filter((step) => ['to-lyon', 'lyon-first-call', 'below-lyon'].includes(step.id))
+      .flatMap((step) => [...`${textOf(step)} ${step.type === 'radio' ? step.exchange.situation : ''}`.matchAll(/(\d{4}) pieds/g)])
+      .map(([, feet]) => Number(feet))
+
+    expect(altitudes.length).toBeGreaterThan(0)
+    expect(Math.min(...altitudes)).toBeGreaterThanOrEqual(SOUTH_WEST_ELEVATION + HEIGHT_OVER_A_LARGE_TOWN)
+  })
+
+  it('lands into the wind that blows aloft', () => {
+    const contrary = navigations.filter(({ steps }) => {
+      const heading = steps.find((step) => step.id === 'heading')!
+      const parameters = steps.find((step) => step.id === 'valence-parameters')
+      if (heading.type !== 'calculation' || !parameters) return false
+      const [, aloft] = [...heading.calculation.statement.matchAll(/\d+/g)].map(Number)
+      return /piste 19/.test(textOf(parameters)) !== (aloft! > 90 && aloft! < 270)
+    })
+
+    expect(contrary).toEqual([])
+  })
+
+  it('does not give the good decision away with a « sans » in the bad ones', () => {
+    const wrongOnes = ofType('decision').flatMap(({ decision }) => decision.options.filter((option) => !option.right))
+
+    expect(wrongOnes.filter(({ text }) => /\bsans\b/.test(text))).toEqual([])
+  })
+
   it('suits every aircraft the pilot may enter', () => {
     const speeds = Array.from({ length: 29 }, (_, index) => 60 + index * 5)
 
     expect(() =>
       speeds.forEach((cruiseSpeed) => {
-        for (let flight = 0; flight < 10; flight++) navigationWith({ name: '', cruiseSpeed, consumption: 25 })
+        for (const consumption of [10, 25.5, 80]) navigationWith({ name: '', cruiseSpeed, consumption })
       }),
     ).not.toThrow()
   })

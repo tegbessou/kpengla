@@ -177,7 +177,7 @@
   }
 
   // La navigation se fait sur le DR400-120, le DR420 de la fiche carburant.
-  const navigationAircraft = $derived({ aircraft: fleet.aircraft[0]!, rates: FUEL_RATES[0]! })
+  const navigationAircraft = $derived(fleet.aircraft[0]!)
 
   function navigate() {
     if (progress.ongoingExam) return backToApron()
@@ -220,7 +220,7 @@
   {#key navigation}
     <NavigationScreen
       flight={navigation}
-      aircraft={navigationAircraft.aircraft}
+      aircraft={navigationAircraft}
       {voice}
       onleave={backToApron}
       onrestart={navigate}

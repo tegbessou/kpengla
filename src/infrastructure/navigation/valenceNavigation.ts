@@ -1,6 +1,5 @@
 import type { Aircraft } from '../../domain/aircraft'
 import type { Shuffle } from '../../domain/briefing'
-import type { AircraftRates } from '../../domain/fuelPlan'
 import { flightMinutes } from '../../domain/navigation'
 import type { Decision, NavigationPlan, NavigationStep } from '../../domain/navigationFlight'
 import { phrase } from '../../domain/phrase'
@@ -15,6 +14,7 @@ import {
   type Checkpoint,
 } from '../calculations/navigationCalculations'
 import { fuelExerciseFor } from '../fuel/fuelExercise'
+import { ratesOf } from '../fuel/fuelRates'
 import {
   altitude,
   callsign,
@@ -28,11 +28,12 @@ import {
   wind,
 } from '../radio/frenchRadio'
 
-// Distances et routes calculées entre les points de l’AIP du 24 décembre 2026. Vinay et Saint-Marcellin sont approchés.
+// Distances et routes calculées entre les points de l’AIP du 24 décembre 2026. Vinay est approché, SM est le point
+// de compte rendu de Saint-Marcellin sur la carte VAC de Grenoble Alpes-Isère.
 const WHOLE_ROUTE = 50
 const VOREPPE_TO_VINAY_TRACK = 236
 const VOREPPE_TO_SAINT_MARCELLIN = 16
-const SAINT_MARCELLIN_TO_VALENCE = 21
+const SAINT_MARCELLIN_TO_VALENCE = 20
 const CHATUZANGE_TO_GRENOBLE_ALPES_ISERE = 23
 const VALENCE_TO_GRENOBLE_ALPES_ISERE = 31
 const CLIMB_AND_DESCENT_MINUTES = 4
@@ -47,8 +48,7 @@ const WINDS_ALOFT = [
   { windDirection: 330, angle: 90, share: 1, fromTheRight: true },
 ]
 const WIND_SPEEDS_ALOFT = [15, 20]
-// Tous les vents tirés ont une composante de face, ou presque : le retard est la seule surprise plausible.
-const DELAYS_AT_SAINT_MARCELLIN = [2, 3, 4]
+const DELAYS_AT_SAINT_MARCELLIN = [2, 3]
 const LATEST = 1.4
 const SHORTEST_ALTERNATIVE_MINUTES = 15
 
@@ -57,43 +57,65 @@ const LYON_NORTH = frequency('135.530')
 const LYON_SOUTH = frequency('135.200')
 const VALENCE = frequency('120.105')
 
-const VALENCE_RUNWAYS = [
-  { runway: '01', circuit: 'main droite', winds: [360, 10, 20, 350] },
-  { runway: '19', circuit: 'main gauche', winds: [180, 190, 200, 170] },
-]
+const NORTHERLY_ARRIVAL = { runway: '01', circuit: 'main droite', winds: [360, 10, 20, 350] }
+const SOUTHERLY_ARRIVAL = { runway: '19', circuit: 'main gauche', winds: [180, 190, 200, 170] }
 
-export interface PilotAircraft {
-  readonly aircraft: Aircraft
-  readonly rates: AircraftRates
-}
+type Arrival = typeof NORTHERLY_ARRIVAL
+type WindAloft = (typeof WINDS_ALOFT)[number] & { readonly wind: number }
 
-export function valenceNavigation({ aircraft, rates }: PilotAircraft, draw: Draw, shuffle: Shuffle): NavigationPlan {
+const WARNING =
+  'Ce trajet sert à s’entraîner, pas à préparer un vrai vol. La sortie de Grenoble se fixe avec votre instructeur : trajectoire dans la vallée, altitude au-dessus de la ville et de la zone P 14. Sur la carte du jour, regardez aussi la zone R 220 A au nord de l’Isère, et les NOTAM.'
+
+export function valenceNavigation(aircraft: Aircraft, draw: Draw, shuffle: Shuffle): NavigationPlan {
   const conditions = drawConditions(draw)
   const landmarkMissed = draw([true, false])
   const valenceClosed = draw([true, false, false])
+  const aloft = draw(windsWorthCorrecting(aircraft))
+  const arrival = aloft.fromTheRight ? NORTHERLY_ARRIVAL : SOUTHERLY_ARRIVAL
 
   return {
     title: 'Le Versoud → Valence',
+    warning: WARNING,
     language: 'fr',
     steps: [
-      ...preparation(aircraft, rates, draw),
+      ...preparation(aircraft, aloft, draw, shuffle),
       ...towardsVoreppe(conditions, shuffle),
       ...(landmarkMissed ? [missedLandmark(shuffle)] : []),
       ...downTheIsere(conditions, aircraft, draw),
       ...(landmarkMissed ? [] : [lowVisibility(shuffle)]),
-      ...(valenceClosed ? toTheAlternate(conditions, aircraft, shuffle) : intoValence(conditions, draw, shuffle)),
+      ...(valenceClosed ? toTheAlternate(conditions, aircraft, shuffle) : intoValence(conditions, arrival, draw, shuffle)),
     ],
   }
 }
 
-function preparation(aircraft: Aircraft, rates: AircraftRates, draw: Draw): NavigationStep[] {
-  const { cruiseSpeed } = aircraft
+function windsWorthCorrecting({ cruiseSpeed }: Aircraft): WindAloft[] {
   const winds = WINDS_ALOFT.flatMap((aloft) => WIND_SPEEDS_ALOFT.map((speed) => ({ ...aloft, wind: speed })))
-  const aloft = draw(winds.filter(({ wind: speed, share }) => isWorthCorrecting(cruiseSpeed, speed, share)))
+
+  return winds.filter(({ wind: speed, share }) => isWorthCorrecting(cruiseSpeed, speed, share))
+}
+
+function preparation(aircraft: Aircraft, aloft: WindAloft, draw: Draw, shuffle: Shuffle): NavigationStep[] {
+  const { cruiseSpeed } = aircraft
+  const rates = ratesOf(aircraft)
   const alternativeMinutes = nextFiveMinutes(flightMinutes(VALENCE_TO_GRENOBLE_ALPES_ISERE, cruiseSpeed))
   const legWithoutWind = nextFiveMinutes(flightMinutes(WHOLE_ROUTE, cruiseSpeed) + CLIMB_AND_DESCENT_MINUTES)
 
   return [
+    {
+      ...decision('p14', 'La sortie de Grenoble', shuffle, {
+        situation:
+          'Sur la carte, la zone P 14 barre la vallée entre le point SW et Voreppe. Elle est interdite du sol à 4 000 ft. Qu’en faites-vous dans votre préparation ?',
+        right: 'Vous prévoyez d’être nettement au-dessus de 4 000 ft avant de vous en approcher',
+        wrong: [
+          'Vous prévoyez de la traverser à 3 000 ft, en prévenant la Tour',
+          'Vous choisissez un dimanche, car elle est alors inactive',
+          'Vous prévoyez de la contourner à 3 000 ft par le côté',
+        ],
+        lesson:
+          'La P 14 est interdite jour et nuit, tous les jours, et la vallée est trop étroite pour la contourner plus bas. Une grande agglomération se survole en plus à 1 500 m du sol, une moyenne à 1 000 m : la largeur se lit sur la carte. Suivez la vallée et non la ligne droite, qui frôle le relief. Fixez trajectoire, altitude et lieu de montée avec votre instructeur.',
+      }),
+      phase: 'preparation',
+    },
     {
       id: 'heading',
       phase: 'preparation',
@@ -135,7 +157,7 @@ function preparation(aircraft: Aircraft, rates: AircraftRates, draw: Draw): Navi
 function towardsVoreppe(conditions: RadioConditions, shuffle: Shuffle): NavigationStep[] {
   const { full, short, information, runway, blowing, setting, squawk } = termsOf(conditions)
   const southWest = compassPoint('SW')
-  const cruise = altitude(4500)
+  const leavingAltitude = altitude(5700)
 
   return [
     radio('Premier appel', {
@@ -167,21 +189,9 @@ function towardsVoreppe(conditions: RadioConditions, shuffle: Shuffle): Navigati
       ],
       note: 'Notez votre heure de décollage : toutes vos estimées en dépendent.',
     }),
-    decision('p14', 'La zone interdite P 14', shuffle, {
-      situation:
-        'Vous approchez du point SW à 3 000 ft. Devant vous, sur la route de Voreppe, la zone P 14 est interdite du sol à 4 000 ft. Que faites-vous ?',
-      right: 'Vous montez au-dessus de 4 000 ft avant de vous en approcher, ou vous la contournez',
-      wrong: [
-        'Vous la traversez à 3 000 ft, en prévenant la Tour',
-        'Vous la traversez, car elle n’est active qu’en semaine',
-        'Vous passez dessous, à 1 500 ft',
-      ],
-      lesson:
-        'La P 14 est interdite jour et nuit, tous les jours. Une radio ou un transpondeur n’y changent rien. La vallée est étroite : l’altitude se prend avant, à l’écart du relief. La trajectoire de montée se voit avec votre instructeur.',
-    }),
     radio('Passage avec Lyon', {
       id: 'to-lyon',
-      situation: `Vous êtes à ${cruise.written}, au-dessus de la P 14. La Tour vous transfère.`,
+      situation: `Vous avez rappelé le point SW. Dans cet exercice, vous êtes à ${leavingAltitude.written} : assez haut pour la ville et pour la P 14, que vous n’avez pas encore atteinte. La Tour vous transfère.`,
       heard: phrase`${short}, contactez Lyon Information ${LYON_NORTH}, au revoir`,
       reply: phrase`Je contacte Lyon Information ${LYON_NORTH}, ${short}, au revoir`,
       items: [
@@ -193,15 +203,15 @@ function towardsVoreppe(conditions: RadioConditions, shuffle: Shuffle): Navigati
     }),
     radio('Premier appel à Lyon', {
       id: 'lyon-first-call',
-      situation: `Vous appelez Lyon, proche du point SW, à ${cruise.written}, en route vers Valence.`,
-      reply: phrase`Lyon Information, ${full}, bonjour, DR400, du Versoud à destination de Valence, proche du point ${southWest} du Versoud, ${cruise}, demande information de vol`,
+      situation: `Vous appelez Lyon, proche du point SW, à ${leavingAltitude.written}, en route vers Valence.`,
+      reply: phrase`Lyon Information, ${full}, bonjour, DR400, du Versoud à destination de Valence, proche du point ${southWest} du Versoud, ${leavingAltitude}, demande information de vol`,
       items: [
         item('station', 'Lyon Information'),
         item('callsign', full.written),
         item('aircraft', 'DR400'),
         item('intentions', 'du Versoud à destination de Valence'),
         item('position', `proche du point ${southWest.written}`),
-        item('position', cruise.written),
+        item('position', leavingAltitude.written),
         item('intentions', 'demande information de vol'),
       ],
       note: 'Lyon suit beaucoup de terrains : précisez de quel point SW vous parlez.',
@@ -220,15 +230,15 @@ function towardsVoreppe(conditions: RadioConditions, shuffle: Shuffle): Navigati
     }),
     decision('below-lyon', 'L’espace contrôlé de Lyon', shuffle, {
       situation:
-        'Vous arrivez à Voreppe à 4 500 ft. Au-dessus de votre route, la TMA de Lyon, de classe C, commence à 4 500 ft. Un peu au nord, elle commence à 3 500 ft et la CTR de Grenoble Alpes-Isère descend jusqu’au sol. Vous n’avez pas de clairance. Que faites-vous ?',
-      right: 'Vous descendez vers 3 300 ft et vous suivez l’Isère, au sud de la CTR',
+        'Vous avez passé la P 14 et vous approchez de Voreppe, encore à 5 700 ft. Juste devant vous, la TMA de Lyon, de classe C, commence à 4 500 ft. Un peu au nord, elle commence à 3 500 ft, et la CTR de Grenoble Alpes-Isère descend jusqu’au sol. Vous n’avez pas de clairance. Que faites-vous ?',
+      right: 'Vous descendez vers 3 300 ft avant d’y entrer, et vous suivez l’Isère au sud de la CTR',
       wrong: [
-        'Vous restez à 4 500 ft, puisque Lyon Information vous suit',
-        'Vous montez à 5 500 ft pour vous éloigner du relief',
-        'Vous coupez tout droit par l’aérodrome de Grenoble Alpes-Isère, sans l’appeler',
+        'Vous gardez 5 700 ft, puisque Lyon Information vous suit',
+        'Vous montez à 6 500 ft pour passer au-dessus de la TMA',
+        'Vous descendez à 3 300 ft et coupez par l’aérodrome de Grenoble Alpes-Isère',
       ],
       lesson:
-        'Lyon Information vous renseigne, mais ne délivre pas de clairance. En classe C comme en classe D, il en faut une avant d’entrer. Sous 3 500 ft, vous gardez une marge même si vous dérivez vers le nord, à condition de rester hors de la CTR.',
+        'Lyon Information vous renseigne, mais ne délivre pas de clairance. En classe C comme en classe D, il en faut une avant d’entrer, et la classe C continue au-dessus de 6 500 ft. Commencez la descente assez tôt, une fois la P 14 et la ville derrière vous. Sous 3 500 ft, vous gardez une marge même si vous dérivez vers le nord, à condition de rester hors de la CTR.',
     }),
   ]
 }
@@ -260,7 +270,7 @@ function downTheIsere(conditions: RadioConditions, { cruiseSpeed }: Aircraft, dr
       type: 'calculation',
       calculation: estimateCalculation(
         checkpoint,
-        `Vous passez Saint-Marcellin, à ${checkpoint.flown} NM de Voreppe. Vous aviez prévu ${checkpoint.planned} min, vous en avez mis ${checkpoint.taken}. Il reste ${checkpoint.left} NM jusqu’à Valence, avec le même vent et le même régime. Dans combien de temps arrivez-vous ?`,
+        `Le vent a tourné de face. Vous passez le point SM, à Saint-Marcellin, à ${checkpoint.flown} NM de Voreppe. Vous aviez prévu ${checkpoint.planned} min, vous en avez mis ${checkpoint.taken}. Il reste ${checkpoint.left} NM jusqu’à Valence, avec le même vent et le même régime. Dans combien de temps arrivez-vous ?`,
       ),
     },
     radio('Changement de fréquence', {
@@ -284,7 +294,7 @@ function lowVisibility(shuffle: Shuffle): NavigationStep {
       'Après Saint-Marcellin, une averse barre la vallée devant vous. Le plafond descend et la visibilité baisse nettement. Derrière vous, le ciel est dégagé. Que faites-vous ?',
     right: 'Vous faites demi-tour vers la zone dégagée, puis vous prévenez Lyon',
     wrong: [
-      'Vous continuez, Valence n’est plus qu’à dix minutes',
+      'Vous continuez, puisque Valence est toute proche',
       'Vous descendez pour garder le sol en vue, sous les nuages',
       'Vous montez dans la couche et demandez un guidage',
     ],
@@ -293,12 +303,12 @@ function lowVisibility(shuffle: Shuffle): NavigationStep {
   })
 }
 
-function intoValence(conditions: RadioConditions, draw: Draw, shuffle: Shuffle): NavigationStep[] {
+function intoValence(conditions: RadioConditions, inService: Arrival, draw: Draw, shuffle: Shuffle): NavigationStep[] {
   const { full, short, setting } = termsOf(conditions)
-  const inService = draw(VALENCE_RUNWAYS)
   const runway = digits(inService.runway)
   const surfaceWind: Wind = { direction: draw(inService.winds), speed: draw([5, 8, 10]) }
   const blowing = wind(surfaceWind)
+  const circuit = { written: inService.circuit, spoken: inService.circuit }
   const northEast = compassPoint('NE')
   const arrivalAltitude = altitude(2500)
 
@@ -318,7 +328,7 @@ function intoValence(conditions: RadioConditions, draw: Draw, shuffle: Shuffle):
     }),
     radio('Premier appel à Valence', {
       id: 'valence-first-call',
-      situation: `Vous approchez du point NE à ${arrivalAltitude.written}. La zone à radio obligatoire (RMZ) de Valence monte jusqu’à 2 500 ft.`,
+      situation: `Nous sommes un mardi, l’AFIS de Valence est ouvert. Vous approchez du point NE à ${arrivalAltitude.written}. La zone à radio obligatoire (RMZ) de Valence monte jusqu’à 2 500 ft.`,
       reply: phrase`Valence Information, ${full}, bonjour, DR400, en provenance du Versoud, proche du point ${northEast}, ${arrivalAltitude}, pour atterrissage`,
       items: [
         item('station', 'Valence Information'),
@@ -329,20 +339,21 @@ function intoValence(conditions: RadioConditions, draw: Draw, shuffle: Shuffle):
         item('position', arrivalAltitude.written),
         item('intentions', 'pour atterrissage'),
       ],
-      note: 'L’appel se fait avant d’entrer dans la RMZ.',
+      note: 'L’appel se fait avant d’entrer dans la RMZ. Quand l’AFIS est fermé, vous parlez en auto-information sur la même fréquence, et l’accès au terrain se demande à l’avance.',
     }),
     radio('Paramètres de Valence', {
       id: 'valence-parameters',
       situation: 'L’agent AFIS vous répond.',
-      heard: phrase`${short}, Valence Information, bonjour, piste ${runway} en service, ${blowing}, ${setting}, pas de trafic connu, rappelez vent arrière`,
-      reply: phrase`Piste ${runway}, ${setting}, je rappelle vent arrière, ${short}`,
+      heard: phrase`${short}, Valence Information, bonjour, circuit ${circuit} piste ${runway}, ${blowing}, ${setting}, pas de trafic connu, rappelez vent arrière`,
+      reply: phrase`Circuit ${circuit} piste ${runway}, ${setting}, je rappelle vent arrière, ${short}`,
       items: [
+        item('instruction', `circuit ${circuit.written}`),
         item('runway', `piste ${runway.written}`),
         item('qnh', setting.written),
         item('report', 'je rappelle vent arrière'),
         item('callsign', short.written),
       ],
-      note: `Le circuit se fait à l’est de la piste, à 1 500 ft : ${inService.circuit} en ${runway.written}. La vent arrière passe à l’est des Bérards.`,
+      note: `Le circuit se fait à l’est de la piste, à 1 500 ft. La vent arrière passe à l’est des Bérards.`,
     }),
     radio('En finale', {
       id: 'valence-final',
@@ -356,12 +367,12 @@ function intoValence(conditions: RadioConditions, draw: Draw, shuffle: Shuffle):
       note: 'Court et au bon moment : l’autre trafic doit savoir où vous regarder.',
     }),
     decision('afis-landing', 'Atterrir avec un AFIS', shuffle, {
-      situation: `Valence Information répond : « ${short.written}, piste ${runway.written}, pas de trafic connu, ${blowing.written} ». Que faites-vous ?`,
+      situation: `Valence Information répond : « ${short.written}, pas de trafic connu piste ${runway.written}, ${blowing.written} ». Que faites-vous ?`,
       right: 'Vous vérifiez que la piste est libre, puis vous décidez d’atterrir',
       wrong: [
         'Vous attendez le mot « autorisé » avant d’atterrir',
         'Vous remettez les gaz, faute de clairance',
-        'Vous atterrissez sans regarder, puisqu’il n’y a pas de trafic',
+        'Vous atterrissez, puisque « pas de trafic connu » vaut autorisation',
       ],
       lesson:
         'Un agent AFIS informe, il ne délivre pas de clairance. « Pas de trafic connu » ne garantit pas que la piste est libre : c’est à vous de le voir et de décider. Dans le doute, remettez les gaz.',
@@ -378,14 +389,14 @@ function toTheAlternate(conditions: RadioConditions, aircraft: Aircraft, shuffle
     decision('valence-closed', 'Valence ferme', shuffle, {
       situation:
         'Vous approchez du péage de Chatuzange. Lyon vous annonce que la piste de Valence est fermée, à cause d’un avion immobilisé, sans heure de réouverture. Votre terrain de repli est Grenoble Alpes-Isère. Que faites-vous ?',
-      right: 'Vous calculez temps et carburant, vous vous déroutez et vous le dites à Lyon',
+      right: 'Vous prenez un cap approché vers le repli, vous calculez, puis vous prévenez Lyon',
       wrong: [
-        'Vous attendez en vol la réouverture, sans fixer de limite',
-        'Vous gardez votre route et avisez une fois à la verticale',
-        'Vous rentrez au Versoud sans refaire vos calculs',
+        'Vous attendez en vol que la piste rouvre, aussi longtemps qu’il le faut',
+        'Vous gardez votre route et vous aviserez à la verticale de Valence',
+        'Vous finissez tous vos calculs avant de quitter votre route',
       ],
       lesson:
-        'Vous aviez prévu ce repli dans votre devis : c’est le moment de l’utiliser. Pilotez d’abord, prenez un cap approché, calculez ensuite, puis parlez.',
+        'Vous aviez prévu ce repli dans votre devis : c’est le moment de l’utiliser. Pilotez d’abord, prenez un cap approché, calculez ensuite, puis parlez. En allant vers Grenoble Alpes-Isère, restez à l’est de la zone R 220 A, à contourner quand elle est active.',
     }),
     {
       id: 'diversion',
@@ -412,7 +423,7 @@ function toTheAlternate(conditions: RadioConditions, aircraft: Aircraft, shuffle
         item('information', 'information Delta'),
         item('intentions', 'pour atterrissage'),
       ],
-      note: 'La CTR est de classe D. Sans clairance, vous attendez dehors, même si la Tour vous a répondu.',
+      note: 'La CTR est de classe D. Sans clairance, vous attendez dehors, même si la Tour vous a répondu. En hiver, ce terrain demande aussi de réserver le parking.',
     }),
   ]
 }

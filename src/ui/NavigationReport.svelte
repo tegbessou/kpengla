@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { stepsToReview, successesIn, type NavigationFlight, type NavigationStep } from '../domain/navigationFlight'
+  import { stepsToReview, successesIn, type NavigationFlight, type StepToReview } from '../domain/navigationFlight'
   import { written } from '../domain/phrase'
   import { PHASE_LABELS } from './labels'
 
@@ -12,7 +12,7 @@
   const scores = $derived((['preparation', 'flight'] as const).map((phase) => ({ phase, ...successesIn(flight, phase) })))
   const toReview = $derived(stepsToReview(flight))
 
-  function lessonsOf(step: NavigationStep): readonly string[] {
+  function lessonsOf({ step, mistakes }: StepToReview): readonly string[] {
     if (step.type === 'radio') return [written(step.exchange.reply), step.exchange.note]
     if (step.type === 'calculation') return step.calculation.method
     if (step.type === 'decision') {
@@ -21,7 +21,7 @@
       return [goodOne.text, step.decision.lesson]
     }
 
-    return ['Refaites cette fiche dans l’exercice « Devis carburant », ligne par ligne.']
+    return mistakes
   }
 </script>
 
@@ -38,10 +38,10 @@
     <section>
       <h2>À revoir</h2>
       <ul>
-        {#each toReview as step (step.id)}
+        {#each toReview as review (review.step.id)}
           <li>
-            <p><strong>{step.title}</strong></p>
-            {#each lessonsOf(step) as lesson (lesson)}<p class="lesson">{lesson}</p>{/each}
+            <p><strong>{review.step.title}</strong></p>
+            {#each lessonsOf(review) as lesson (lesson)}<p class="lesson">{lesson}</p>{/each}
           </li>
         {/each}
       </ul>
@@ -51,9 +51,8 @@
   {/if}
 
   <p class="source">
-    Points, fréquences et espaces aériens : AIP du SIA en vigueur au 24 décembre 2026. Vinay et Saint-Marcellin sont placés
-    approximativement. Ce trajet sert à s’entraîner. Avant un vrai vol, préparez-le sur la carte et les VAC du jour, avec votre
-    instructeur, surtout la sortie de Grenoble et les altitudes.
+    Points, fréquences et espaces aériens : AIP du SIA en vigueur au 24 décembre 2026. Vinay est placé approximativement.
+    {flight.warning}
   </p>
 
   <div class="actions">

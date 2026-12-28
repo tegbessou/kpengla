@@ -41,14 +41,14 @@ describe('Radio conditions', () => {
     expect(drawConditions(first)).toMatchObject({ runway: '04', wind: { direction: 360 } })
   })
 
-  it('cruises at a level that suits the direction of flight', () => {
+  it('cruises at a level that suits the direction of flight and the town below', () => {
     const levels = RUNWAYS.map((runway) => {
       const flights = manyFlights().filter((conditions) => conditions.runway === runway)
 
       return [...new Set(flights.map((conditions) => conditions.cruiseAltitude))].sort()
     })
 
-    expect(levels).toEqual([[3500, 5500], [3500, 4500]])
+    expect(levels).toEqual([[3500, 5500], [6500]])
   })
 
   it('never draws a distress, radio failure, hijack or standard VFR code', () => {
