@@ -84,7 +84,7 @@ function sectionsOf(plan: FuelPlan, flight: PlannedFlight): FuelSection[] {
       lines: [
         lineOf('alternative', 'Solution alternative (1)', plan.alternative, 'De la décision à l’atterrissage, avec le vent, en croisière'),
         lineOf('hazards', 'Aléas (2)', plan.hazards, '(1) + (2) = 30 min au minimum, règle d’aéroclub, en croisière', hazardsNote(plan, flight)),
-        lineOf('final-reserve', 'Réserve finale', plan.finalReserve, 'Jour 30 min, nuit 45 min, à la consommation d’attente. Tour de piste, absent de cet exercice : 10 min en croisière'),
+        lineOf('final-reserve', 'Réserve finale', plan.finalReserve, 'Jour 30 min, nuit 45 min, à la consommation d’attente. Tour de piste de jour, terrain toujours en vue : 10 min en croisière, cas absent de cet exercice'),
         totalOf('reserves', 'Total réserves (b)', plan.reserves, '(1) + (2) + réserve finale', [
           plan.alternative,
           plan.hazards,

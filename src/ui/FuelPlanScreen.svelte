@@ -122,7 +122,7 @@
         <button class="quiet" onclick={onleave}>Retour au terrain</button>
       </div>
     {:else}
-      <p class="note">Litres = minutes × consommation. Arrondissez chaque ligne au litre supérieur. Arrondir seulement le total est accepté aussi.</p>
+      <p class="note">Litres = minutes × consommation. Arrondissez chaque ligne au litre supérieur, ou seulement le total. N’arrondissez jamais vers le bas.</p>
       <form onsubmit={check}>
         {#each exercise.sections as section (section.title)}
           <fieldset>
