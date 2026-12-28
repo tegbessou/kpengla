@@ -5,6 +5,7 @@ import {
   altitude,
   callsign,
   compassPoint,
+  cruiseLevel,
   digits,
   frequency,
   holdingPoint,
@@ -183,7 +184,7 @@ function withLyonInformation(conditions: RadioConditions): RadioExchange[] {
     },
     {
       id: 'lyon-first-call',
-      situation: `Vous appelez Lyon. Vous êtes au-dessus de la vallée, près du point ${point.written}, à ${cruise.written}. Vous faites un vol local, avec retour au Versoud.`,
+      situation: `Votre montée est terminée, vous appelez Lyon. Vous êtes au-dessus de la vallée, près du point ${point.written}, à ${cruise.written}. Vous faites un vol local, avec retour au Versoud.`,
       reply: phrase`Lyon Information, ${full}, bonjour, DR400, vol local au départ et à destination du Versoud, proche du point ${point}, ${cruise}, demande information de vol`,
       items: [
         item('station', 'Lyon Information'),
@@ -206,7 +207,7 @@ function withLyonInformation(conditions: RadioConditions): RadioExchange[] {
         item('qnh', setting.written),
         item('callsign', short.written),
       ],
-      note: 'Le code et le calage se répètent toujours.',
+      note: 'Le code et le calage se répètent toujours. En niveau de vol, gardez 1013 et affichez ce calage en redescendant.',
     },
     {
       id: 'traffic',
@@ -416,7 +417,7 @@ function termsOf(conditions: RadioConditions) {
     blowing: wind(conditions.wind),
     setting: qnh(conditions.qnh),
     squawk: digits(conditions.squawk),
-    cruise: altitude(conditions.cruiseAltitude),
+    cruise: cruiseLevel(conditions.cruiseAltitude),
   }
 }
 

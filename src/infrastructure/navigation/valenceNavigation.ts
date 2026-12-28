@@ -36,7 +36,7 @@ const VOREPPE_TO_SAINT_MARCELLIN = 16
 const SAINT_MARCELLIN_TO_VALENCE = 20
 const CHATUZANGE_TO_GRENOBLE_ALPES_ISERE = 23
 const VALENCE_TO_GRENOBLE_ALPES_ISERE = 31
-const CLIMB_AND_DESCENT_MINUTES = 4
+const CLIMB_AND_DESCENT_MINUTES = 8
 
 // Vents en altitude, avec l’angle du rappel le plus proche pour la branche Voreppe-Vinay.
 const WINDS_ALOFT = [
@@ -64,7 +64,7 @@ type Arrival = typeof NORTHERLY_ARRIVAL
 type WindAloft = (typeof WINDS_ALOFT)[number] & { readonly wind: number }
 
 const WARNING =
-  'Ce trajet sert à s’entraîner, pas à préparer un vrai vol. La sortie de Grenoble se fixe avec votre instructeur : trajectoire dans la vallée, altitude au-dessus de la ville et de la zone P 14. Sur la carte du jour, regardez aussi la zone R 220 A au nord de l’Isère, et les NOTAM.'
+  'Ce trajet sert à s’entraîner, pas à préparer un vrai vol. La sortie de Grenoble se fixe avec votre instructeur : trajectoire dans la vallée, altitude au-dessus de la ville et de la zone P 14, lieu de la montée. L’exercice ne la décrit donc pas. Sur la carte du jour, regardez aussi la voltige à la verticale du Versoud, la zone R 220 A au nord de l’Isère, et les NOTAM.'
 
 export function valenceNavigation(aircraft: Aircraft, draw: Draw, shuffle: Shuffle): NavigationPlan {
   const conditions = drawConditions(draw)
@@ -157,7 +157,7 @@ function preparation(aircraft: Aircraft, aloft: WindAloft, draw: Draw, shuffle: 
 function towardsVoreppe(conditions: RadioConditions, shuffle: Shuffle): NavigationStep[] {
   const { full, short, information, runway, blowing, setting, squawk } = termsOf(conditions)
   const southWest = compassPoint('SW')
-  const leavingAltitude = altitude(5700)
+  const valleyAltitude = altitude(3300)
 
   return [
     radio('Premier appel', {
@@ -191,7 +191,7 @@ function towardsVoreppe(conditions: RadioConditions, shuffle: Shuffle): Navigati
     }),
     radio('Passage avec Lyon', {
       id: 'to-lyon',
-      situation: `Vous avez rappelé le point SW. Dans cet exercice, vous êtes à ${leavingAltitude.written} : assez haut pour la ville et pour la P 14, que vous n’avez pas encore atteinte. La Tour vous transfère.`,
+      situation: 'Vous avez rappelé le point SW et vous suivez la trajectoire fixée avec votre instructeur. La Tour vous transfère.',
       heard: phrase`${short}, contactez Lyon Information ${LYON_NORTH}, au revoir`,
       reply: phrase`Je contacte Lyon Information ${LYON_NORTH}, ${short}, au revoir`,
       items: [
@@ -201,20 +201,32 @@ function towardsVoreppe(conditions: RadioConditions, shuffle: Shuffle): Navigati
       ],
       note: 'Près des massifs, le contact n’est pas garanti. Sans réponse, revenez sur la fréquence précédente.',
     }),
+    decision('below-lyon', 'L’espace contrôlé de Lyon', shuffle, {
+      situation:
+        'Vous venez de passer la P 14, plus haut que 4 500 ft. Dans 6 NM, à Voreppe, la TMA de Lyon, de classe C, commence à 4 500 ft. Un peu au nord, elle commence à 3 500 ft, et la CTR de Grenoble Alpes-Isère descend jusqu’au sol. Vous n’avez pas de clairance. Que faites-vous ?',
+      right: 'Vous descendez dès maintenant pour passer sous la TMA, et vous attendez avant elle si cela ne suffit pas',
+      wrong: [
+        'Vous gardez votre altitude, puisque Lyon Information vous suit',
+        'Vous montez au-dessus de 6 500 ft pour passer au-dessus de cette TMA',
+        'Vous descendez à 3 300 ft et coupez par l’aérodrome de Grenoble Alpes-Isère',
+      ],
+      lesson:
+        'Lyon Information vous renseigne, mais ne délivre pas de clairance. En classe C comme en classe D, il en faut une avant d’entrer, et la classe C continue au-dessus de 6 500 ft. La carte VAC du Versoud prévoit une attente possible avant la TMA de Lyon : l’endroit se voit avec votre instructeur. Ensuite, vers 3 300 ft le long de l’Isère, vous gardez une marge, au sud de la CTR.',
+    }),
     radio('Premier appel à Lyon', {
       id: 'lyon-first-call',
-      situation: `Vous appelez Lyon, proche du point SW, à ${leavingAltitude.written}, en route vers Valence.`,
-      reply: phrase`Lyon Information, ${full}, bonjour, DR400, du Versoud à destination de Valence, proche du point ${southWest} du Versoud, ${leavingAltitude}, demande information de vol`,
+      situation: `Dans la vallée, Lyon ne vous entendait pas : l’AIP prévient que le contact n’y est pas garanti. Vous rappelez depuis Voreppe, à ${valleyAltitude.written}, en route vers Valence.`,
+      reply: phrase`Lyon Information, ${full}, bonjour, DR400, du Versoud à destination de Valence, travers Voreppe, ${valleyAltitude}, demande information de vol`,
       items: [
         item('station', 'Lyon Information'),
         item('callsign', full.written),
         item('aircraft', 'DR400'),
         item('intentions', 'du Versoud à destination de Valence'),
-        item('position', `proche du point ${southWest.written}`),
-        item('position', leavingAltitude.written),
+        item('position', 'travers Voreppe'),
+        item('position', valleyAltitude.written),
         item('intentions', 'demande information de vol'),
       ],
-      note: 'Lyon suit beaucoup de terrains : précisez de quel point SW vous parlez.',
+      note: 'Lyon suit une grande région : donnez un lieu qu’il connaît, une ville plutôt qu’un point du Versoud.',
     }),
     radio('Transpondeur et calage', {
       id: 'squawk',
@@ -227,18 +239,6 @@ function towardsVoreppe(conditions: RadioConditions, shuffle: Shuffle): Navigati
         item('callsign', short.written),
       ],
       note: 'Le code et le calage se répètent toujours.',
-    }),
-    decision('below-lyon', 'L’espace contrôlé de Lyon', shuffle, {
-      situation:
-        'Vous avez passé la P 14 et vous approchez de Voreppe, encore à 5 700 ft. Juste devant vous, la TMA de Lyon, de classe C, commence à 4 500 ft. Un peu au nord, elle commence à 3 500 ft, et la CTR de Grenoble Alpes-Isère descend jusqu’au sol. Vous n’avez pas de clairance. Que faites-vous ?',
-      right: 'Vous descendez vers 3 300 ft avant d’y entrer, et vous suivez l’Isère au sud de la CTR',
-      wrong: [
-        'Vous gardez 5 700 ft, puisque Lyon Information vous suit',
-        'Vous montez à 6 500 ft pour passer au-dessus de la TMA',
-        'Vous descendez à 3 300 ft et coupez par l’aérodrome de Grenoble Alpes-Isère',
-      ],
-      lesson:
-        'Lyon Information vous renseigne, mais ne délivre pas de clairance. En classe C comme en classe D, il en faut une avant d’entrer, et la classe C continue au-dessus de 6 500 ft. Commencez la descente assez tôt, une fois la P 14 et la ville derrière vous. Sous 3 500 ft, vous gardez une marge même si vous dérivez vers le nord, à condition de rester hors de la CTR.',
     }),
   ]
 }
@@ -270,7 +270,7 @@ function downTheIsere(conditions: RadioConditions, { cruiseSpeed }: Aircraft, dr
       type: 'calculation',
       calculation: estimateCalculation(
         checkpoint,
-        `Le vent a tourné de face. Vous passez le point SM, à Saint-Marcellin, à ${checkpoint.flown} NM de Voreppe. Vous aviez prévu ${checkpoint.planned} min, vous en avez mis ${checkpoint.taken}. Il reste ${checkpoint.left} NM jusqu’à Valence, avec le même vent et le même régime. Dans combien de temps arrivez-vous ?`,
+        `Le vent vous freine plus que prévu. Vous passez le point SM, à Saint-Marcellin, à ${checkpoint.flown} NM de Voreppe. Vous aviez prévu ${checkpoint.planned} min, vous en avez mis ${checkpoint.taken}. Il reste ${checkpoint.left} NM jusqu’à Valence, avec le même vent et le même régime. Dans combien de temps arrivez-vous ?`,
       ),
     },
     radio('Changement de fréquence', {

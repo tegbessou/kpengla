@@ -83,6 +83,10 @@ describe('Le Versoud flight', () => {
     expect(written(returnCall!.reply)).toContain('proche du point SW')
   })
 
+  it('cruises above Grenoble on a flight level', () => {
+    expect(textOf({ ...CONDITIONS, runway: '22', cruiseAltitude: 6500, arrivalEvent: 'none' })).toContain('niveau de vol 065')
+  })
+
   it('speaks the callsign with the radio alphabet', () => {
     const [, firstCall] = leVersoudFlight({ ...CONDITIONS, runway: '04', arrivalEvent: 'none' }).exchanges
 

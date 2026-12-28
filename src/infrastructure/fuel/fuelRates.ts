@@ -14,9 +14,9 @@ export function ratesOf({ consumption }: Aircraft): AircraftRates {
   const { name, cruise, holding } = FUEL_RATES[0]!
   const cruisePerMinute = consumption / 60
 
-  return { name, cruise: toHundredths(cruisePerMinute), holding: toHundredths((cruisePerMinute * holding) / cruise) }
+  return { name, cruise: roundedUpToHundredths(cruisePerMinute), holding: roundedUpToHundredths((cruisePerMinute * holding) / cruise) }
 }
 
-function toHundredths(rate: number): number {
-  return Math.round(rate * 100) / 100
+function roundedUpToHundredths(rate: number): number {
+  return Math.ceil(rate * 100 - 1e-9) / 100
 }

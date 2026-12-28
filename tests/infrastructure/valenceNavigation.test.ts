@@ -134,16 +134,21 @@ describe('Navigation to Valence', () => {
     expect(thirsty.type === 'fuel' && thirsty.rates.cruise).toBe(0.67)
   })
 
-  it('leaves Grenoble high enough above the town, the relief and P 14', () => {
-    const SOUTH_WEST_ELEVATION = 719
-    const HEIGHT_OVER_A_LARGE_TOWN = 4921
-    const altitudes = steps
-      .filter((step) => ['to-lyon', 'lyon-first-call', 'below-lyon'].includes(step.id))
-      .flatMap((step) => [...`${textOf(step)} ${step.type === 'radio' ? step.exchange.situation : ''}`.matchAll(/(\d{4}) pieds/g)])
-      .map(([, feet]) => Number(feet))
+  it('leaves the way out of Grenoble to the instructor', () => {
+    const describingIt = steps.filter((step) => {
+      const beforeVoreppe = ['take-off', 'to-lyon'].includes(step.id) && step.type === 'radio'
+      return beforeVoreppe && /pieds|ft|niveau de vol/.test(`${step.exchange.situation} ${textOf(step)}`)
+    })
 
-    expect(altitudes.length).toBeGreaterThan(0)
-    expect(Math.min(...altitudes)).toBeGreaterThanOrEqual(SOUTH_WEST_ELEVATION + HEIGHT_OVER_A_LARGE_TOWN)
+    expect(describingIt).toEqual([])
+  })
+
+  it('calls Lyon from below its controlled airspace', () => {
+    const altitudes = steps
+      .filter((step) => step.id === 'lyon-first-call')
+      .map((step) => Number(/(\d{4}) pieds/.exec(textOf(step))![1]))
+
+    expect(Math.max(...altitudes)).toBeLessThan(3500)
   })
 
   it('lands into the wind that blows aloft', () => {
