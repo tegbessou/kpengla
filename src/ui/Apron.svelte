@@ -27,9 +27,10 @@
     onexam: () => void
     onradio: () => void
     oncalculate: () => void
+    onfuelplan: () => void
   }
 
-  let { progress, leg, subjects, subjectWeather, weatherOf, readiness, onsubject, ontakeoff, onexam, onradio, oncalculate }: Props =
+  let { progress, leg, subjects, subjectWeather, weatherOf, readiness, onsubject, ontakeoff, onexam, onradio, oncalculate, onfuelplan }: Props =
     $props()
 
   const subject = $derived(progress.subject)
@@ -84,6 +85,18 @@
       <p>L’entraînement reprendra après l’examen.</p>
     {:else}
       <button class="primary" onclick={oncalculate}>Sortir le chronomètre</button>
+    {/if}
+  </section>
+
+  <section>
+    <h2>Devis carburant</h2>
+    <p class="detail rule-text">
+      Un vol, une fiche à remplir ligne par ligne, et une décision : partir ou non. Sans effet sur la météo ni sur le test en vol.
+    </p>
+    {#if progress.ongoingExam}
+      <p>L’entraînement reprendra après l’examen.</p>
+    {:else}
+      <button class="primary" onclick={onfuelplan}>Remplir un devis</button>
     {/if}
   </section>
 
