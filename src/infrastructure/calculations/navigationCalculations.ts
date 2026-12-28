@@ -20,6 +20,7 @@ const LATEST = 1.35
 const FINAL_RESERVE_MINUTES = 30
 const DRIFT_MARGIN = 2
 const ESTIMATE_MARGIN = 1
+const A_GLASS_OF_FUEL = 0.2
 
 const SHARE_OF_GREATEST_DRIFT = [
   { angle: 30, share: 0.5 },
@@ -105,12 +106,9 @@ function windyMargin(minutes: number): number {
 
 function drift({ cruiseSpeed }: Aircraft, draw: Draw): Calculation {
   const route = draw(ROUTES)
-  const { angle, share } = draw(SHARE_OF_GREATEST_DRIFT)
-  const wind = draw(WINDS)
+  const { angle, share, wind, most, angleOfDrift } = draw(windsWorthCorrecting(cruiseSpeed))
   const fromTheRight = draw([true, false])
   const factor = shownBaseFactor(cruiseSpeed)
-  const most = roundTo(0.1, wind * factor)
-  const angleOfDrift = Math.round(roundTo(0.01, most * share))
 
   return {
     kind: 'drift',
@@ -133,6 +131,18 @@ function drift({ cruiseSpeed }: Aircraft, draw: Draw): Calculation {
       TO_THE_COMPASS,
     ],
   }
+}
+
+function windsWorthCorrecting(cruiseSpeed: number) {
+  const winds = SHARE_OF_GREATEST_DRIFT.flatMap(({ angle, share }) =>
+    WINDS.map((wind) => {
+      const most = roundTo(0.1, wind * shownBaseFactor(cruiseSpeed))
+
+      return { angle, share, wind, most, angleOfDrift: Math.round(roundTo(0.01, most * share)) }
+    }),
+  )
+
+  return winds.filter(({ angleOfDrift }) => angleOfDrift > DRIFT_MARGIN)
 }
 
 function estimate({ cruiseSpeed }: Aircraft, draw: Draw): Calculation {
@@ -163,14 +173,16 @@ function checkpointsWhereDelayGrows(cruiseSpeed: number) {
   return checkpoints.filter(({ flown, left, planned, taken }) => {
     const share = taken / planned
     const minutes = proportionOf(taken, left, flown)
-    const uncorrected = proportionOf(planned, left, flown)
-    const sameDelay = uncorrected + taken - planned
+    const plannedLeft = Math.round(flightMinutes(left, cruiseSpeed))
+    const stretched = proportionOf(plannedLeft, taken, planned)
+    const uncorrected = [proportionOf(planned, left, flown), plannedLeft]
+    const mistakes = uncorrected.flatMap((time) => [time, time + taken - planned])
 
     return (
       share >= EARLIEST &&
       share <= LATEST &&
-      Math.abs(minutes - uncorrected) > ESTIMATE_MARGIN &&
-      Math.abs(minutes - sameDelay) > ESTIMATE_MARGIN
+      Math.abs(minutes - stretched) <= ESTIMATE_MARGIN &&
+      mistakes.every((mistake) => Math.abs(minutes - mistake) > ESTIMATE_MARGIN)
     )
   })
 }
@@ -181,11 +193,11 @@ function proportionOf(taken: number, left: number, flown: number): number {
 
 function fuelLeft({ consumption }: Aircraft, draw: Draw): Calculation {
   const minutes = draw(MINUTES_LEFT)
-  const reserve = roundUp(fuelFor(FINAL_RESERVE_MINUTES, consumption))
+  const heldReserve = fuelFor(FINAL_RESERVE_MINUTES, consumption)
+  const reserve = roundUp(heldReserve)
   const burnt = roundUp(fuelFor(minutes, consumption))
   const onBoard = burnt + roundUp(draw(RESERVES_LEFT) * reserve)
   const left = onBoard - burnt
-  const heldReserve = fuelFor(FINAL_RESERVE_MINUTES, consumption)
 
   return {
     kind: 'fuel',
@@ -200,9 +212,9 @@ function fuelLeft({ consumption }: Aircraft, draw: Draw): Calculation {
       'Réserve finale en VFR de jour, vers un autre aérodrome = au moins 30 min de vol',
     ],
     method: [
-      `Trajet : ${minutes} × ${figures(consumption)} ÷ 60 ≈ ${burnt} L, arrondi au litre supérieur`,
+      `Trajet : ${minutes} × ${figures(consumption)} ÷ 60 ${litres(fuelFor(minutes, consumption))}`,
       `À l’arrivée : ${onBoard} − ${burnt} = ${left} L`,
-      `Réserve : ${figures(consumption)} ÷ 2 ≈ ${reserve} L, arrondie au litre supérieur`,
+      `Réserve : ${figures(consumption)} ÷ 2 ${litres(heldReserve)}`,
       left < reserve
         ? 'Vous entameriez la réserve finale : posez-vous avant pour faire le plein.'
         : 'La réserve finale est préservée. Surveillez-la jusqu’à l’arrivée.',
@@ -215,8 +227,8 @@ function diversion({ cruiseSpeed, consumption }: Aircraft, draw: Draw): Calculat
   const route = draw(ROUTES)
   const wind = draw(DIVERSION_WINDS)
   const fromTheRight = draw([true, false])
-  const factor = shownBaseFactor(cruiseSpeed)
-  const angleOfDrift = Math.round(wind * factor)
+  const factor = roundUp(baseFactor(cruiseSpeed) * 100) / 100
+  const angleOfDrift = Math.round(roundTo(0.01, wind * factor))
   const minutes = roundUp(distance * factor)
   const fuel = roundUp(fuelFor(minutes, consumption))
   const reallyBurnt = fuelFor(flightMinutes(distance, cruiseSpeed), consumption)
@@ -226,17 +238,17 @@ function diversion({ cruiseSpeed, consumption }: Aircraft, draw: Draw): Calculat
     statement: `Votre destination ferme. Le terrain de repli est à ${distance} NM, route vraie ${direction(route)}. Le vent vient du ${direction(windFrom(route, 90, fromTheRight))} vrai pour ${wind} kt. Quel cap vrai, combien de temps et combien d’essence ?`,
     asked: [
       headingOf(route, angleOfDrift, fromTheRight),
-      { label: 'Temps', unit: 'min', expected: minutes, ...within(Math.max(2, minutes * 0.1)) },
-      { label: 'Essence', unit: 'L', expected: fuel, below: Math.max(0, fuel - reallyBurnt), above: Math.max(2, fuel * 0.2) },
+      { label: 'Temps', unit: 'min', expected: minutes, below: Math.max(1, minutes * 0.1), above: Math.max(2, minutes * 0.1) },
+      { label: 'Essence', unit: 'L', expected: fuel, below: fuel - reallyBurnt + A_GLASS_OF_FUEL, above: Math.max(2, fuel * 0.2) },
     ],
-    formulas: [BASE_FACTOR, GREATEST_DRIFT, HEADING, 'Temps = distance × facteur de base, car le vent est de travers', FUEL],
+    formulas: [BASE_FACTOR, GREATEST_DRIFT, HEADING, 'Temps = distance × facteur de base, car le vent est de travers. Arrondissez à la minute supérieure.', FUEL],
     method: [
-      baseFactorOf(cruiseSpeed),
+      `Facteur de base : 60 ÷ ${figures(cruiseSpeed)} ≈ ${figures(factor)}, arrondi vers le haut`,
       `Le vent est plein travers. Dérive : ${wind} × ${figures(factor)} ≈ ${angleOfDrift}°`,
       headingMethod(route, angleOfDrift, fromTheRight),
       TO_THE_COMPASS,
-      `Temps : ${distance} × ${figures(factor)} ≈ ${minutes} min, arrondi à la minute supérieure`,
-      `Essence : ${minutes} × ${figures(consumption)} ÷ 60 ≈ ${fuel} L, arrondie au litre supérieur`,
+      `Temps : ${distance} × ${figures(factor)} ${roundedUp(distance * factor, 'min', 'à la minute supérieure')}`,
+      `Essence : ${minutes} × ${figures(consumption)} ÷ 60 ${litres(fuelFor(minutes, consumption))}`,
       'Vérifiez que la réserve finale reste intacte en plus.',
     ],
   }
@@ -275,6 +287,17 @@ function headingMethod(route: number, angleOfDrift: number, fromTheRight: boolea
   const heading = correctedHeading(route, angleOfDrift, fromTheRight)
 
   return `Le vent vient de ${fromTheRight ? 'droite' : 'gauche'} : ${direction(route)} ${fromTheRight ? '+' : '−'} ${angleOfDrift}° = ${direction(heading)}`
+}
+
+function litres(exact: number): string {
+  return roundedUp(exact, 'L', 'au litre supérieur')
+}
+
+function roundedUp(exact: number, unit: string, how: string): string {
+  const rounded = roundUp(exact)
+  const isWhole = Math.abs(rounded - exact) < 1e-6
+
+  return isWhole ? `= ${rounded} ${unit}` : `≈ ${rounded} ${unit}, en arrondissant ${how}`
 }
 
 function direction(angle: number): string {

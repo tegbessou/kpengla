@@ -63,6 +63,35 @@ function fooledBy(kind: CalculationKind, blunder: (numbers: number[], drawn: Dra
     .map(shorten)
 }
 
+const OPERATION = /(\d+(?:,\d+)?(?: [×÷+−] \d+(?:,\d+)?)+) [≈=] (\d+(?:,\d+)?)/
+
+function resultOf(line: string): number {
+  const [, written] = OPERATION.exec(line)!
+  const [first, ...steps] = written!.split(/ (?=[×÷+−])/)
+
+  return steps.reduce((total, step) => {
+    const by = numberOf(step.slice(2))
+    if (step.startsWith('×')) return total * by
+    if (step.startsWith('÷')) return total / by
+    return step.startsWith('+') ? total + by : total - by
+  }, numberOf(first!))
+}
+
+function shownIn(line: string): number {
+  return numberOf(OPERATION.exec(line)![2]!)
+}
+
+function givesTheResultShown(line: string): boolean {
+  const gap = shownIn(line) - resultOf(line)
+  if (line.includes('Le vent vient de')) return Math.abs(gap) % 360 === 0
+
+  const decimals = OPERATION.exec(line)![2]!.split(',')[1]?.length ?? 0
+  const unit = 10 ** -decimals
+  if (line.includes('supérieur') || line.includes('vers le haut')) return gap > -1e-9 && gap < unit
+
+  return Math.abs(gap) <= unit / 2 + 1e-9
+}
+
 // Facteur de base arrondi à 0,05 près, comme le conseille le rappel.
 function mentalBaseFactor({ cruiseSpeed }: Aircraft): number {
   return Math.round(60 / cruiseSpeed / 0.05) * 0.05
@@ -119,28 +148,18 @@ describe('Navigation calculations', () => {
   })
 
   it('only writes operations that give the result shown', () => {
-    const operation = /(\d+(?:,\d+)?(?: [×÷+−] \d+(?:,\d+)?)+) [≈=] (\d+(?:,\d+)?)/g
     const lines = manyCalculations.flatMap(({ calculation }) => calculation.method).map((line) => line.replaceAll('°', ''))
-    const wrong = lines.filter((line) =>
-      [...line.matchAll(operation)].some(([, written, shown]) => {
-        const [first, ...steps] = written!.split(/ (?=[×÷+−])/)
-        const exact = steps.reduce((total, step) => {
-          const by = numberOf(step.slice(2))
-          if (step.startsWith('×')) return total * by
-          if (step.startsWith('÷')) return total / by
-          return step.startsWith('+') ? total + by : total - by
-        }, numberOf(first!))
-        const decimals = shown!.split(',')[1]?.length ?? 0
-        const unit = 10 ** -decimals
-        const gap = numberOf(shown!) - exact
-        const isHeading = line.includes('Le vent vient de')
-        if (isHeading) return Math.abs(gap) % 360 !== 0
-        return line.includes('supérieur') ? gap < -1e-9 || gap >= unit : Math.abs(gap) > unit / 2 + 1e-9
-      }),
-    )
+    const operations = lines.filter((line) => OPERATION.test(line))
+
+    expect([...new Set(operations.filter((line) => !givesTheResultShown(line)))]).toEqual([])
+    expect(operations.length).toBeGreaterThan(manyCalculations.length)
+  })
+
+  it('only says it rounded up when it did', () => {
+    const lines = manyCalculations.flatMap(({ calculation }) => calculation.method)
+    const wrong = lines.filter((line) => line.includes('supérieur') && resultOf(line) === shownIn(line))
 
     expect([...new Set(wrong)]).toEqual([])
-    expect(lines.filter((line) => line.match(operation)).length).toBeGreaterThan(manyCalculations.length)
   })
 
   it('writes decimals the French way', () => {
@@ -196,6 +215,15 @@ describe('Navigation calculations', () => {
     })
   })
 
+  it('never lets a pilot forget the drift', () => {
+    const uncorrected = ofKind('drift').filter(({ calculation }) => {
+      const [route] = numbersIn(calculation.statement)
+      return isRight(calculation.asked[1]!, route!)
+    })
+
+    expect(uncorrected.map(shorten)).toEqual([])
+  })
+
   describe('estimate', () => {
     it('accepts the proportion', () => {
       expect(refusedBy('estimate', ([flown, , taken, left]) => [Math.round((taken! * left!) / flown!)])).toEqual([])
@@ -207,6 +235,22 @@ describe('Navigation calculations', () => {
 
       expect(fooledBy('estimate', plannedTime)).toEqual([])
       expect(fooledBy('estimate', sameDelay)).toEqual([])
+    })
+
+    it('is not fooled either when the planned time comes from the airspeed', () => {
+      const sameDelay = ([, planned, taken, left]: number[], { aircraft }: Drawn) =>
+        Math.round((left! * 60) / aircraft.cruiseSpeed) + taken! - planned!
+
+      expect(fooledBy('estimate', sameDelay)).toEqual([])
+    })
+
+    // Méthode de la question planning-late-at-checkpoint.
+    it('accepts the planned time left, stretched like the first part', () => {
+      const solve = ([, planned, taken, left]: number[], { aircraft }: Drawn) => [
+        Math.round((Math.round((left! * 60) / aircraft.cruiseSpeed) * taken!) / planned!),
+      ]
+
+      expect(refusedBy('estimate', solve)).toEqual([])
     })
 
     it('stays within a plausible wind', () => {
@@ -259,10 +303,19 @@ describe('Navigation calculations', () => {
       expect(refusedBy('diversion', solve)).toEqual([])
     })
 
-    it('refuses less fuel than the diversion burns', () => {
+    it('expects at least the fuel really burnt', () => {
+      const short = ofKind('diversion').filter(({ aircraft, calculation }) => {
+        const [distance] = numbersIn(calculation.statement)
+        return calculation.asked[2]!.expected < (distance! * aircraft.consumption) / aircraft.cruiseSpeed
+      })
+
+      expect(short.map(shorten)).toEqual([])
+    })
+
+    it('refuses less fuel than the diversion burns, give or take a glass', () => {
       const imprudent = ofKind('diversion').filter(({ aircraft, calculation }) => {
         const [distance] = numbersIn(calculation.statement)
-        return isRight(calculation.asked[2]!, (distance! * aircraft.consumption) / aircraft.cruiseSpeed - 0.1)
+        return isRight(calculation.asked[2]!, (distance! * aircraft.consumption) / aircraft.cruiseSpeed - 0.3)
       })
 
       expect(imprudent.map(shorten)).toEqual([])
@@ -271,7 +324,7 @@ describe('Navigation calculations', () => {
     it('neglects a crosswind that hardly slows the aircraft down', () => {
       const slowed = ofKind('diversion').filter(({ aircraft, calculation }) => {
         const [distance, , , wind] = numbersIn(calculation.statement)
-        return !isRight(calculation.asked[1]!, (distance! * 60) / Math.sqrt(aircraft.cruiseSpeed ** 2 - wind! ** 2))
+        return !isRight(calculation.asked[1]!, Math.round((distance! * 60) / Math.sqrt(aircraft.cruiseSpeed ** 2 - wind! ** 2)))
       })
 
       expect(slowed.map(shorten)).toEqual([])

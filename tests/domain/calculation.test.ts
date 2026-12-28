@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  acceptedRange,
   averageSeconds,
   currentCalculation,
   isRight,
@@ -34,6 +35,10 @@ describe('Asked value', () => {
     expect(isRight(HEADING, 1)).toBe(true)
     expect(isRight(HEADING, 4)).toBe(false)
     expect(isRight({ ...HEADING, expected: 1 }, 359)).toBe(true)
+  })
+
+  it('tells which whole numbers it accepts', () => {
+    expect(acceptedRange({ ...TIME, below: 1.4, above: 2.6 })).toEqual({ from: 19, to: 22 })
   })
 
   it('refuses a missing answer', () => {

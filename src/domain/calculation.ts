@@ -45,6 +45,10 @@ export function isRight({ unit, expected, below, above }: AskedValue, given: Giv
   return gap >= -below && gap <= above
 }
 
+export function acceptedRange({ expected, below, above }: AskedValue): { from: number; to: number } {
+  return { from: Math.ceil(expected - below), to: Math.floor(expected + above) }
+}
+
 export function isAnsweredRight({ calculation, given }: CalculationAnswer): boolean {
   return calculation.asked.every((asked, index) => isRight(asked, given[index]))
 }

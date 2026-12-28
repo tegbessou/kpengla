@@ -1,11 +1,13 @@
 <script lang="ts">
   import type { Aircraft } from '../domain/aircraft'
   import {
+    acceptedRange,
     currentCalculation,
     isAnsweredRight,
     isRight,
     isSeriesOver,
     submitAnswer,
+    type AskedValue,
     type CalculationSeries,
     type GivenValue,
     type Unit,
@@ -74,6 +76,13 @@
     return unit === '°' ? unit : ` ${unit}`
   }
 
+  function rangeOf(asked: AskedValue): string {
+    if (asked.unit === '°') return `Accepté à ${asked.above}° près`
+
+    const { from, to } = acceptedRange(asked)
+    return `Accepté de ${from} à ${to} ${asked.unit}`
+  }
+
   function wordingOf(given: GivenValue, unit: Unit): string {
     return given === undefined ? 'Pas de réponse' : `Votre réponse : ${given.toLocaleString('fr-FR')}${symbolOf(unit)}`
   }
@@ -113,6 +122,7 @@
               <dd>
                 <strong>Environ {asked.expected}{symbolOf(asked.unit)}</strong>
                 {wordingOf(answer.given[index], asked.unit)}
+                <small>{rangeOf(asked)}</small>
               </dd>
             </div>
           {/each}
@@ -165,7 +175,8 @@
 
   dl { display: grid; gap: var(--space-2); width: 100%; }
   dl div { padding: var(--space-2) var(--space-3); border: 2px solid; border-radius: var(--radius); }
-  dd strong { display: block; }
+  dd strong, dd small { display: block; }
+  dd small { font-size: var(--text-small); }
   .right { border-color: var(--right); background: var(--right-ground); }
   .wrong { border-color: var(--wrong); background: var(--wrong-ground); }
   ol { display: grid; gap: var(--space-2); padding-left: var(--space-4); list-style: decimal; }
