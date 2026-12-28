@@ -1,8 +1,11 @@
 <script lang="ts">
   import type { Voice } from './application/voice'
   import { answerExam, handInExam, isExamOverdue, startExam } from './application/mockExam'
+  import { beginCalculations, type FleetRepository } from './application/calculationTraining'
   import { beginRadioFlight } from './application/radioTraining'
   import { answerQuestion, beginFlight, type Progress, type ProgressRepository } from './application/revision'
+  import { chosenAircraft, type Fleet } from './domain/aircraft'
+  import type { CalculationSeries } from './domain/calculation'
   import type { Exam } from './domain/exam'
   import { examReadiness, isExamOpen, isSubjectOpen } from './domain/examBriefing'
   import type { Flight } from './domain/flight'
@@ -12,11 +15,14 @@
   import type { RadioFlight } from './domain/radioFlight'
   import { questionsOf, subjectOf, SUBJECTS, type Subject, type Theme } from './domain/question'
   import { weatherOver } from './domain/weather'
+  import { navigationCalculations } from './infrastructure/calculations/navigationCalculations'
   import { questionBank } from './infrastructure/questionBank'
   import { randomDraw } from './infrastructure/randomDraw'
   import { leVersoudFlight } from './infrastructure/radio/leVersoudFlight'
   import { randomShuffle } from './infrastructure/randomShuffle'
+  import AircraftChoice from './ui/AircraftChoice.svelte'
   import Apron from './ui/Apron.svelte'
+  import CalculationScreen from './ui/CalculationScreen.svelte'
   import Debriefing from './ui/Debriefing.svelte'
   import ExamReport from './ui/ExamReport.svelte'
   import ExamScreen from './ui/ExamScreen.svelte'
@@ -29,7 +35,13 @@
     masteryAtTakeOff: Mastery
   }
 
-  let { repository, voice }: { repository: ProgressRepository; voice: Voice | undefined } = $props()
+  interface Props {
+    repository: ProgressRepository
+    fleetRepository: FleetRepository
+    voice: Voice | undefined
+  }
+
+  let { repository, fleetRepository, voice }: Props = $props()
 
   // svelte-ignore state_referenced_locally
   let progress = $state.raw(repository.load())
@@ -38,6 +50,10 @@
   let sittingExam = $state(false)
   let handedInExam = $state.raw<Exam>()
   let radioFlight = $state.raw<RadioFlight>()
+  // svelte-ignore state_referenced_locally
+  let fleet = $state.raw(fleetRepository.load())
+  let choosingAircraft = $state(false)
+  let calculations = $state.raw<CalculationSeries>()
   let now = $state.raw(new Date())
 
   const leg = $derived(nextLeg(progress.logbook))
@@ -130,6 +146,21 @@
     window.scrollTo({ top: 0 })
   }
 
+  function chooseAircraft() {
+    choosingAircraft = true
+    window.scrollTo({ top: 0 })
+  }
+
+  function calculateWith(chosen: Fleet) {
+    if (progress.ongoingExam) return backToApron()
+
+    fleet = chosen
+    fleetRepository.save(chosen)
+    choosingAircraft = false
+    calculations = beginCalculations(progress, navigationCalculations(chosenAircraft(chosen), randomDraw, randomShuffle))
+    window.scrollTo({ top: 0 })
+  }
+
   function debrief() {
     debriefing = true
     window.scrollTo({ top: 0 })
@@ -141,6 +172,8 @@
     sittingExam = false
     handedInExam = undefined
     radioFlight = undefined
+    choosingAircraft = false
+    calculations = undefined
     window.scrollTo({ top: 0 })
   }
 </script>
@@ -156,6 +189,12 @@
   {#key radioFlight}
     <RadioScreen flight={radioFlight} {voice} onleave={backToApron} onrestart={takeTheMicrophone} />
   {/key}
+{:else if choosingAircraft}
+  <AircraftChoice {fleet} onchoose={calculateWith} onleave={backToApron} />
+{:else if calculations}
+  {#key calculations}
+    <CalculationScreen series={calculations} aircraft={chosenAircraft(fleet)} onleave={backToApron} onrestart={() => calculateWith(fleet)} />
+  {/key}
 {:else if !outing}
   <Apron
     {progress}
@@ -168,6 +207,7 @@
     ontakeoff={takeOff}
     onexam={goToExam}
     onradio={takeTheMicrophone}
+    oncalculate={chooseAircraft}
   />
 {:else if debriefing}
   <Debriefing {...outing} mastery={progress.mastery} weather={subjectWeather} onclose={backToApron} />
