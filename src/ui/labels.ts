@@ -1,4 +1,5 @@
 import type { CalculationKind } from '../domain/calculation'
+import type { NavigationPhase } from '../domain/navigationFlight'
 import type { Level, Subject, Theme } from '../domain/question'
 import type { ReadbackKind } from '../domain/radioFlight'
 import type { Weather } from '../domain/weather'
@@ -74,6 +75,11 @@ export const CALCULATION_LABELS: Record<CalculationKind, string> = {
   estimate: 'Estimée à recaler',
   fuel: 'Essence à l’arrivée',
   diversion: 'Déroutement',
+}
+
+export const PHASE_LABELS: Record<NavigationPhase, string> = {
+  preparation: 'Préparation',
+  flight: 'En vol',
 }
 
 export const READBACK_LABELS: Record<ReadbackKind, string> = {

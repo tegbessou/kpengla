@@ -28,9 +28,10 @@
     onradio: () => void
     oncalculate: () => void
     onfuelplan: () => void
+    onnavigate: () => void
   }
 
-  let { progress, leg, subjects, subjectWeather, weatherOf, readiness, onsubject, ontakeoff, onexam, onradio, oncalculate, onfuelplan }: Props =
+  let { progress, leg, subjects, subjectWeather, weatherOf, readiness, onsubject, ontakeoff, onexam, onradio, oncalculate, onfuelplan, onnavigate }: Props =
     $props()
 
   const subject = $derived(progress.subject)
@@ -97,6 +98,19 @@
       <p>L’entraînement reprendra après l’examen.</p>
     {:else}
       <button class="primary" onclick={onfuelplan}>Remplir un devis</button>
+    {/if}
+  </section>
+
+  <section>
+    <h2>Navigation</h2>
+    <p class="detail rule-text">
+      Du Versoud à Valence : préparation, radio, calculs et imprévus dans un même vol. Sans effet sur la météo ni sur le test en
+      vol.
+    </p>
+    {#if progress.ongoingExam}
+      <p>L’entraînement reprendra après l’examen.</p>
+    {:else}
+      <button class="primary" onclick={onnavigate}>Partir pour Valence</button>
     {/if}
   </section>
 

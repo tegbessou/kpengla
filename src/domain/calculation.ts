@@ -49,8 +49,12 @@ export function acceptedRange({ expected, below, above }: AskedValue): { from: n
   return { from: Math.ceil(expected - below), to: Math.floor(expected + above) }
 }
 
+export function isEveryValueRight({ asked }: Calculation, given: readonly GivenValue[]): boolean {
+  return asked.every((value, index) => isRight(value, given[index]))
+}
+
 export function isAnsweredRight({ calculation, given }: CalculationAnswer): boolean {
-  return calculation.asked.every((asked, index) => isRight(asked, given[index]))
+  return isEveryValueRight(calculation, given)
 }
 
 export function startSeries(calculations: readonly Calculation[]): CalculationSeries {

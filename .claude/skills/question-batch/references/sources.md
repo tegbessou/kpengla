@@ -19,6 +19,9 @@ Les textes extraits vivent dans `.sources/`, à la racine du dépôt et hors de 
 | `sia-aic-a-06-25.txt` | Circulaire du SIA de juin 2025 | nouveaux symboles des cartes VAC |
 | `sia-vac-lflg.pdf` | Carte VAC de LFLG, AIP du 24 décembre 2026 | entraînement radio |
 | `sia-ad-2-lflg.html` | AIP, AD 2 LFLG, même date | indicatifs radio, RMZ, consignes de départ |
+| `sia-vac-lflu.pdf`, `sia-ad-2-lflu.html` | Carte VAC et AD 2 de Valence, même date | navigation vers Valence |
+| `sia-vac-lfls.pdf`, `sia-ad-2-lfls.html` | Carte VAC et AD 2 de Grenoble Alpes-Isère, même date | CTR, points, déroutement |
+| `sia-enr-2-1.html`, `sia-enr-5-1.html` | AIP, ENR 2.1 et ENR 5.1, même date | TMA de Lyon, zone P 14 |
 | `sia-enr-2-2.html` | AIP, ENR 2.2, même date | SIV Lyon, fréquences |
 | `meteo-france-guide-2024.txt` | Guide aviation de Météo-France | METAR, TAF, TEMSI |
 | `faa-weather-handbook.txt` | Aviation Weather Handbook | météorologie |

@@ -30,8 +30,9 @@ const WIND_SPEEDS = [4, 5, 6, 7, 8, 9, 10, 11, 12]
 const LOWEST_QNH = 995
 const HIGHEST_QNH = 1033
 const QNHS = Array.from({ length: HIGHEST_QNH - LOWEST_QNH + 1 }, (_, above) => LOWEST_QNH + above)
-// SERA.5005 g) : au-dessus de 3 000 ft sol, le niveau dépend de la route suivie.
-const CRUISE_ALTITUDES: Readonly<Record<Runway, readonly number[]>> = { '04': [3500, 5500], '22': [3500, 4500] }
+// SERA.5005 g) : au-dessus de 3 000 ft sol, le niveau dépend de la route suivie. Au sud-ouest, l’agglomération de
+// Grenoble se survole en plus à 1 500 m du sol (arrêté du 10 octobre 1957).
+const CRUISE_ALTITUDES: Readonly<Record<Runway, readonly number[]>> = { '04': [3500, 5500], '22': [6500] }
 
 export function drawConditions(draw: Draw): RadioConditions {
   const runway = draw(RUNWAYS)

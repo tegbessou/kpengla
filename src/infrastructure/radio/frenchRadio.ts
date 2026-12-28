@@ -1,5 +1,9 @@
 import type { Term } from '../../domain/phrase'
 import type { Wind } from '../../domain/radioConditions'
+import type { ReadbackItem, ReadbackKind } from '../../domain/radioFlight'
+
+// TMA de Lyon, AIP ENR 2.1.
+const TRANSITION_ALTITUDE = 5000
 
 const DIGITS = ['zéro', 'unité', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf']
 
@@ -53,12 +57,24 @@ export function altitude(feet: number): Term {
   return { written: `${feet} pieds`, spoken: `${feet} pieds` }
 }
 
+export function cruiseLevel(feet: number): Term {
+  if (feet <= TRANSITION_ALTITUDE) return altitude(feet)
+
+  const level = String(feet / 100).padStart(3, '0')
+
+  return { written: `niveau de vol ${level}`, spoken: `niveau de vol ${spellFigures(level)}` }
+}
+
 export function holdingPoint(name: string): Term {
   return { written: `point d’attente ${name}`, spoken: `point d’attente ${spellMixed(name)}` }
 }
 
 export function compassPoint(name: string): Term {
   return { written: name, spoken: spellLetters(name) }
+}
+
+export function item(kind: ReadbackKind, said: string): ReadbackItem {
+  return { kind, said }
 }
 
 function spellFigures(figures: string): string {
