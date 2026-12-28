@@ -184,7 +184,7 @@ function withLyonInformation(conditions: RadioConditions): RadioExchange[] {
     },
     {
       id: 'lyon-first-call',
-      situation: `Votre montée est terminée, vous appelez Lyon. Vous êtes au-dessus de la vallée, près du point ${point.written}, à ${cruise.written}. Vous faites un vol local, avec retour au Versoud.`,
+      situation: `Votre montée est terminée, vous appelez Lyon. Vous êtes au-dessus de la vallée, près du point ${point.written}, ${cruise.written.startsWith('niveau') ? 'au' : 'à'} ${cruise.written}. Vous faites un vol local, avec retour au Versoud.`,
       reply: phrase`Lyon Information, ${full}, bonjour, DR400, vol local au départ et à destination du Versoud, proche du point ${point}, ${cruise}, demande information de vol`,
       items: [
         item('station', 'Lyon Information'),

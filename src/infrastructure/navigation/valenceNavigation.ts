@@ -204,14 +204,14 @@ function towardsVoreppe(conditions: RadioConditions, shuffle: Shuffle): Navigati
     decision('below-lyon', 'L’espace contrôlé de Lyon', shuffle, {
       situation:
         'Vous venez de passer la P 14, plus haut que 4 500 ft. Dans 6 NM, à Voreppe, la TMA de Lyon, de classe C, commence à 4 500 ft. Un peu au nord, elle commence à 3 500 ft, et la CTR de Grenoble Alpes-Isère descend jusqu’au sol. Vous n’avez pas de clairance. Que faites-vous ?',
-      right: 'Vous descendez dès maintenant pour passer sous la TMA, et vous attendez avant elle si cela ne suffit pas',
+      right: 'Vous descendez dès maintenant sous la TMA, quitte à attendre avant elle',
       wrong: [
-        'Vous gardez votre altitude, puisque Lyon Information vous suit',
+        'Vous gardez votre altitude, puisque la Tour vous a transféré à Lyon Information',
         'Vous montez au-dessus de 6 500 ft pour passer au-dessus de cette TMA',
         'Vous descendez à 3 300 ft et coupez par l’aérodrome de Grenoble Alpes-Isère',
       ],
       lesson:
-        'Lyon Information vous renseigne, mais ne délivre pas de clairance. En classe C comme en classe D, il en faut une avant d’entrer, et la classe C continue au-dessus de 6 500 ft. La carte VAC du Versoud prévoit une attente possible avant la TMA de Lyon : l’endroit se voit avec votre instructeur. Ensuite, vers 3 300 ft le long de l’Isère, vous gardez une marge, au sud de la CTR.',
+        'Lyon Information vous renseigne, mais ne délivre pas de clairance. En classe C comme en classe D, il en faut une avant d’entrer, et la classe C continue au-dessus de 6 500 ft. La carte VAC du Versoud prévoit une attente possible avant la TMA de Lyon : l’endroit se voit avec votre instructeur. La hauteur de survol de la ville compte aussi pendant la descente. Ensuite, vers 3 300 ft le long de l’Isère, vous gardez une marge, au sud de la CTR.',
     }),
     radio('Premier appel à Lyon', {
       id: 'lyon-first-call',
