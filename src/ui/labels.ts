@@ -1,3 +1,4 @@
+import type { CalculationKind } from '../domain/calculation'
 import type { Level, Subject, Theme } from '../domain/question'
 import type { ReadbackKind } from '../domain/radioFlight'
 import type { Weather } from '../domain/weather'
@@ -64,6 +65,15 @@ export const WEATHER_LABELS: Record<Weather, string> = {
   clear: 'Beau temps',
   cloudy: 'Ça se couvre',
   overcast: 'Couvert, à réviser',
+}
+
+export const CALCULATION_LABELS: Record<CalculationKind, string> = {
+  'leg-time': 'Temps sans vent',
+  'ground-speed': 'Temps avec le vent',
+  drift: 'Dérive et cap',
+  estimate: 'Estimée à recaler',
+  fuel: 'Essence à l’arrivée',
+  diversion: 'Déroutement',
 }
 
 export const READBACK_LABELS: Record<ReadbackKind, string> = {

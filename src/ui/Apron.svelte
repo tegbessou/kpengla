@@ -26,9 +26,10 @@
     ontakeoff: () => void
     onexam: () => void
     onradio: () => void
+    oncalculate: () => void
   }
 
-  let { progress, leg, subjects, subjectWeather, weatherOf, readiness, onsubject, ontakeoff, onexam, onradio }: Props =
+  let { progress, leg, subjects, subjectWeather, weatherOf, readiness, onsubject, ontakeoff, onexam, onradio, oncalculate }: Props =
     $props()
 
   const subject = $derived(progress.subject)
@@ -60,7 +61,7 @@
 </header>
 
 <main>
-  <section class="radio">
+  <section>
     <h2>Entraînement radio</h2>
     <p class="detail rule-text">
       Un vol local au départ du Versoud, du parking au parking. Vous écoutez, vous répondez à voix haute, puis vous vérifiez.
@@ -70,6 +71,19 @@
       <p>L’entraînement reprendra après l’examen.</p>
     {:else}
       <button class="primary" onclick={onradio}>Prendre le micro</button>
+    {/if}
+  </section>
+
+  <section>
+    <h2>Calculs en vol</h2>
+    <p class="detail rule-text">
+      Dix calculs à faire de tête pour votre avion : temps, dérive, estimée, essence et déroutement. Les formules restent sous
+      les yeux. Sans effet sur la météo ni sur le test en vol.
+    </p>
+    {#if progress.ongoingExam}
+      <p>L’entraînement reprendra après l’examen.</p>
+    {:else}
+      <button class="primary" onclick={oncalculate}>Sortir le chronomètre</button>
     {/if}
   </section>
 
@@ -189,7 +203,6 @@
   label input { position: absolute; opacity: 0; }
   label strong, label small { display: block; line-height: 1.3; }
   label small { color: var(--ink-soft); font-size: var(--text-small); }
-  .radio { grid-column: 1 / -1; }
   .records { display: grid; align-content: start; gap: var(--space-5); }
   .themes li { display: grid; grid-template-columns: 40px 1fr; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--line); }
   .sky { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--ink); }
