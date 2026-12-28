@@ -26,13 +26,29 @@ const HIGHEST_ABOVE_A_TOTAL = 2
 const FLOATING_NOISE = 1e-6
 
 export function drawFuelExercise(rates: AircraftRates, draw: Draw): FuelExercise {
-  const legWithoutWind = draw(LEG_MINUTES)
-  const alternativeWithoutWind = draw(ALTERNATIVE_MINUTES)
-  const alternativeMinutes = alternativeWithoutWind + draw(windDelaysOver(alternativeWithoutWind))
   const pilot = draw(['supervised-solo', 'supervised-solo', 'licensed'] as const)
+
+  return fuelExerciseFor(
+    { legWithoutWind: draw(LEG_MINUTES), alternativeWithoutWind: draw(ALTERNATIVE_MINUTES), airfields: draw([1, 1, 2]), pilot },
+    rates,
+    draw,
+  )
+}
+
+export interface KnownFlight extends Pick<PlannedFlight, 'airfields' | 'pilot'> {
+  readonly legWithoutWind: number
+  readonly alternativeWithoutWind: number
+}
+
+export function fuelExerciseFor(
+  { legWithoutWind, alternativeWithoutWind, airfields, pilot }: KnownFlight,
+  rates: AircraftRates,
+  draw: Draw,
+): FuelExercise {
+  const alternativeMinutes = alternativeWithoutWind + draw(windDelaysOver(alternativeWithoutWind))
   const flight: PlannedFlight = {
     legMinutes: legWithoutWind + draw(windDelaysOver(legWithoutWind)),
-    airfields: draw([1, 1, 2]),
+    airfields,
     alternativeMinutes,
     hazardMinutes: draw(hazardsBesides(alternativeMinutes)),
     byNight: pilot === 'licensed' && draw([true, false]),

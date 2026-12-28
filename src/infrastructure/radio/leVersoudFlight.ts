@@ -1,6 +1,6 @@
 import { phrase, type Term } from '../../domain/phrase'
 import type { ArrivalEvent, RadioConditions, Runway } from '../../domain/radioConditions'
-import type { RadioExchange, RadioScenario, ReadbackItem, ReadbackKind } from '../../domain/radioFlight'
+import type { RadioExchange, RadioScenario } from '../../domain/radioFlight'
 import {
   altitude,
   callsign,
@@ -8,6 +8,7 @@ import {
   digits,
   frequency,
   holdingPoint,
+  item,
   letter,
   qnh,
   shortCallsign,
@@ -417,10 +418,6 @@ function termsOf(conditions: RadioConditions) {
     squawk: digits(conditions.squawk),
     cruise: altitude(conditions.cruiseAltitude),
   }
-}
-
-function item(kind: ReadbackKind, said: string): ReadbackItem {
-  return { kind, said }
 }
 
 function plain(text: string): Term {

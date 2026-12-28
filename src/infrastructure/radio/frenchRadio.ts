@@ -1,5 +1,6 @@
 import type { Term } from '../../domain/phrase'
 import type { Wind } from '../../domain/radioConditions'
+import type { ReadbackItem, ReadbackKind } from '../../domain/radioFlight'
 
 const DIGITS = ['zéro', 'unité', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf']
 
@@ -59,6 +60,10 @@ export function holdingPoint(name: string): Term {
 
 export function compassPoint(name: string): Term {
   return { written: name, spoken: spellLetters(name) }
+}
+
+export function item(kind: ReadbackKind, said: string): ReadbackItem {
+  return { kind, said }
 }
 
 function spellFigures(figures: string): string {

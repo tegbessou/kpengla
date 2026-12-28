@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { spoken, written } from '../../src/domain/phrase'
 import { ARRIVAL_EVENTS, RUNWAYS, type RadioConditions } from '../../src/domain/radioConditions'
-import type { ReadbackKind } from '../../src/domain/radioFlight'
 import { leVersoudFlight } from '../../src/infrastructure/radio/leVersoudFlight'
+import { figuresLeftToTheVoice, itemsNeverSaid, mandatoryReadbacksLeftOut } from './radioRules'
 
 const CONDITIONS: Omit<RadioConditions, 'runway' | 'arrivalEvent'> = {
   registration: 'F-GXYZ',
@@ -17,16 +17,6 @@ const everyFlight = RUNWAYS.flatMap((runway) =>
   ARRIVAL_EVENTS.map((arrivalEvent) => ({ ...CONDITIONS, runway, arrivalEvent })),
 )
 
-// SERA.8015 e) 1) : éléments toujours répétés.
-const ALWAYS_READ_BACK: readonly (readonly [RegExp, ReadbackKind])[] = [
-  [/piste \d\d/i, 'runway'],
-  [/QNH/, 'qnh'],
-  [/\d{3}\.\d{3}/, 'frequency'],
-  [/transpondeur \d{4}/i, 'squawk'],
-  [/autorisé/i, 'clearance'],
-  [/maintenez avant/i, 'holding'],
-]
-
 describe.each(everyFlight)('Le Versoud flight, runway $runway, $arrivalEvent', (conditions) => {
   const { exchanges } = leVersoudFlight(conditions)
 
@@ -34,23 +24,16 @@ describe.each(everyFlight)('Le Versoud flight, runway $runway, $arrivalEvent', (
     expect(new Set(exchanges.map((exchange) => exchange.id)).size).toBe(exchanges.length)
   })
 
-  it.each(exchanges)('$id says every item it asks for', ({ reply, items }) => {
-    const said = written(reply).toLowerCase()
-
-    expect(items.filter((item) => !said.includes(item.said.toLowerCase()))).toEqual([])
+  it.each(exchanges)('$id says every item it asks for', (exchange) => {
+    expect(itemsNeverSaid(exchange)).toEqual([])
   })
 
-  it.each(exchanges.filter((exchange) => exchange.heard))('$id asks for every mandatory readback', ({ heard, items }) => {
-    const message = written(heard!)
-    const mandatory = ALWAYS_READ_BACK.filter(([pattern]) => pattern.test(message)).map(([, kind]) => kind)
-
-    expect(items.map((item) => item.kind)).toEqual(expect.arrayContaining(mandatory))
+  it.each(exchanges.filter((exchange) => exchange.heard))('$id asks for every mandatory readback', (exchange) => {
+    expect(mandatoryReadbacksLeftOut(exchange)).toEqual([])
   })
 
-  it.each(exchanges)('$id leaves no figure for the voice to guess', ({ heard, reply }) => {
-    const aloud = `${heard ? spoken(heard) : ''} ${spoken(reply)}`
-
-    expect(aloud).not.toMatch(/\d{3}\.\d{3}|\b\d\d\b|QNH \d|F-[A-Z]/)
+  it.each(exchanges)('$id leaves no figure for the voice to guess', (exchange) => {
+    expect(figuresLeftToTheVoice(exchange)).toEqual([])
   })
 
   it('never says « décollage » before the take-off clearance', () => {

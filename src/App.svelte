@@ -3,6 +3,7 @@
   import { answerExam, handInExam, isExamOverdue, startExam } from './application/mockExam'
   import { beginCalculations, type FleetRepository } from './application/calculationTraining'
   import { beginFuelPlan } from './application/fuelPlanTraining'
+  import { beginNavigationTraining } from './application/navigationTraining'
   import { beginRadioFlight } from './application/radioTraining'
   import { answerQuestion, beginFlight, type Progress, type ProgressRepository } from './application/revision'
   import { chosenAircraft, type Fleet } from './domain/aircraft'
@@ -13,6 +14,7 @@
   import { nextLeg, type Leg } from './domain/logbook'
   import type { Mastery } from './domain/mastery'
   import { drawConditions } from './domain/radioConditions'
+  import type { NavigationFlight } from './domain/navigationFlight'
   import type { RadioFlight } from './domain/radioFlight'
   import { questionsOf, subjectOf, SUBJECTS, type Subject, type Theme } from './domain/question'
   import { weatherOver } from './domain/weather'
@@ -20,6 +22,7 @@
   import { drawFuelExercise } from './infrastructure/fuel/fuelExercise'
   import { FUEL_RATES } from './infrastructure/fuel/fuelRates'
   import { questionBank } from './infrastructure/questionBank'
+  import { valenceNavigation } from './infrastructure/navigation/valenceNavigation'
   import { randomDraw } from './infrastructure/randomDraw'
   import { leVersoudFlight } from './infrastructure/radio/leVersoudFlight'
   import { randomShuffle } from './infrastructure/randomShuffle'
@@ -31,6 +34,7 @@
   import ExamScreen from './ui/ExamScreen.svelte'
   import FlightScreen from './ui/FlightScreen.svelte'
   import FuelPlanScreen from './ui/FuelPlanScreen.svelte'
+  import NavigationScreen from './ui/NavigationScreen.svelte'
   import RadioScreen from './ui/RadioScreen.svelte'
 
   interface Outing {
@@ -59,6 +63,7 @@
   let choosingAircraft = $state(false)
   let calculations = $state.raw<CalculationSeries>()
   let planningFuel = $state(false)
+  let navigation = $state.raw<NavigationFlight>()
   let now = $state.raw(new Date())
 
   const leg = $derived(nextLeg(progress.logbook))
@@ -171,6 +176,16 @@
     window.scrollTo({ top: 0 })
   }
 
+  // La navigation se fait sur le DR400-120, le DR420 de la fiche carburant.
+  const navigationAircraft = $derived({ aircraft: fleet.aircraft[0]!, rates: FUEL_RATES[0]! })
+
+  function navigate() {
+    if (progress.ongoingExam) return backToApron()
+
+    navigation = beginNavigationTraining(progress, valenceNavigation(navigationAircraft, randomDraw, randomShuffle))
+    window.scrollTo({ top: 0 })
+  }
+
   function debrief() {
     debriefing = true
     window.scrollTo({ top: 0 })
@@ -185,6 +200,7 @@
     choosingAircraft = false
     calculations = undefined
     planningFuel = false
+    navigation = undefined
     window.scrollTo({ top: 0 })
   }
 </script>
@@ -199,6 +215,16 @@
 {:else if radioFlight}
   {#key radioFlight}
     <RadioScreen flight={radioFlight} {voice} onleave={backToApron} onrestart={takeTheMicrophone} />
+  {/key}
+{:else if navigation}
+  {#key navigation}
+    <NavigationScreen
+      flight={navigation}
+      aircraft={navigationAircraft.aircraft}
+      {voice}
+      onleave={backToApron}
+      onrestart={navigate}
+    />
   {/key}
 {:else if planningFuel && !examUnderWay}
   <FuelPlanScreen models={FUEL_RATES} draw={(rates) => beginFuelPlan(progress, drawFuelExercise(rates, randomDraw))} onleave={backToApron} />
@@ -222,6 +248,7 @@
     onradio={takeTheMicrophone}
     oncalculate={chooseAircraft}
     onfuelplan={planFuel}
+    onnavigate={navigate}
   />
 {:else if debriefing}
   <Debriefing {...outing} mastery={progress.mastery} weather={subjectWeather} onclose={backToApron} />

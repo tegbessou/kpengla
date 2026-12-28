@@ -33,6 +33,7 @@ const BASE_FACTOR = 'Facteur de base = 60 ÷ vitesse propre. De tête, arrondiss
 const GREATEST_DRIFT = 'Dérive maximale = vent × facteur de base'
 const HEADING = 'Cap = route + dérive si le vent vient de droite, route − dérive s’il vient de gauche'
 const FUEL = 'Essence = temps × consommation ÷ 60, arrondie au litre supérieur'
+const RESERVE_ON_TOP = 'Vérifiez que la réserve finale reste intacte en plus.'
 const TO_THE_COMPASS = 'Avant d’afficher ce cap, corrigez-le de la déclinaison, puis de la déviation du compas.'
 
 type DrawCalculation = (aircraft: Aircraft, draw: Draw) => Calculation
@@ -55,12 +56,21 @@ export function navigationCalculations(aircraft: Aircraft, draw: Draw, shuffle: 
 
 function legTime({ cruiseSpeed }: Aircraft, draw: Draw): Calculation {
   const distance = draw(DISTANCES)
+
+  return legTimeCalculation(
+    cruiseSpeed,
+    distance,
+    `Votre branche fait ${distance} NM. Il n’y a pas de vent. Combien de temps dure-t-elle ?`,
+  )
+}
+
+export function legTimeCalculation(cruiseSpeed: number, distance: number, statement: string): Calculation {
   const factor = shownBaseFactor(cruiseSpeed)
   const minutes = Math.round(distance * factor)
 
   return {
     kind: 'leg-time',
-    statement: `Votre branche fait ${distance} NM. Il n’y a pas de vent. Combien de temps dure-t-elle ?`,
+    statement,
     asked: [{ label: 'Temps', unit: 'min', expected: minutes, ...within(Math.max(1, minutes * 0.1)) }],
     formulas: [BASE_FACTOR, 'Temps sans vent = distance × facteur de base'],
     method: [baseFactorOf(cruiseSpeed), `${distance} × ${figures(factor)} ≈ ${minutes} min`],
@@ -106,13 +116,30 @@ function windyMargin(minutes: number): number {
 
 function drift({ cruiseSpeed }: Aircraft, draw: Draw): Calculation {
   const route = draw(ROUTES)
-  const { angle, share, wind, most, angleOfDrift } = draw(windsWorthCorrecting(cruiseSpeed))
+  const { angle, share, wind } = draw(windsWorthCorrecting(cruiseSpeed))
   const fromTheRight = draw([true, false])
+  const windDirection = windFrom(route, angle, fromTheRight)
+
+  return driftCalculation(cruiseSpeed, { route, windDirection, wind, angle, share, fromTheRight })
+}
+
+export interface WindOnRoute {
+  readonly route: number
+  readonly windDirection: number
+  readonly wind: number
+  readonly angle: number
+  readonly share: number
+  readonly fromTheRight: boolean
+}
+
+export function driftCalculation(cruiseSpeed: number, windOnRoute: WindOnRoute, place = ''): Calculation {
+  const { route, windDirection, wind, angle, share, fromTheRight } = windOnRoute
   const factor = shownBaseFactor(cruiseSpeed)
+  const { most, angleOfDrift } = driftOf(cruiseSpeed, wind, share)
 
   return {
     kind: 'drift',
-    statement: `Route vraie ${direction(route)}. Le vent vient du ${direction(windFrom(route, angle, fromTheRight))} vrai pour ${wind} kt. Quelle est la dérive, et quel cap vrai prenez-vous ?`,
+    statement: `${place}Route vraie ${direction(route)}. Le vent vient du ${direction(windDirection)} vrai pour ${wind} kt. Quelle est la dérive, et quel cap vrai prenez-vous ?`,
     asked: [
       { label: 'Dérive', unit: '°', expected: angleOfDrift, ...within(DRIFT_MARGIN) },
       headingOf(route, angleOfDrift, fromTheRight),
@@ -126,33 +153,60 @@ function drift({ cruiseSpeed }: Aircraft, draw: Draw): Calculation {
     method: [
       baseFactorOf(cruiseSpeed),
       `Dérive maximale : ${wind} × ${figures(factor)} ≈ ${figures(most)}°`,
-      `Le vent est à ${angle}° de la route : ${figures(most)} × ${figures(share)} ≈ ${angleOfDrift}°`,
+      `${angleMethod(windOnRoute)} : ${figures(most)} × ${figures(share)} ≈ ${angleOfDrift}°`,
       headingMethod(route, angleOfDrift, fromTheRight),
       TO_THE_COMPASS,
     ],
   }
 }
 
+function angleMethod({ route, windDirection, angle }: WindOnRoute): string {
+  const turn = Math.abs(windDirection - route)
+  const exactAngle = Math.min(turn, 360 - turn)
+
+  return `Le vent est à ${exactAngle}° de la route${exactAngle === angle ? '' : `, soit environ ${angle}°`}`
+}
+
+export function driftOf(cruiseSpeed: number, wind: number, share: number): { most: number; angleOfDrift: number } {
+  const most = roundTo(0.1, wind * shownBaseFactor(cruiseSpeed))
+
+  return { most, angleOfDrift: Math.round(roundTo(0.01, most * share)) }
+}
+
 function windsWorthCorrecting(cruiseSpeed: number) {
-  const winds = SHARE_OF_GREATEST_DRIFT.flatMap(({ angle, share }) =>
-    WINDS.map((wind) => {
-      const most = roundTo(0.1, wind * shownBaseFactor(cruiseSpeed))
-
-      return { angle, share, wind, most, angleOfDrift: Math.round(roundTo(0.01, most * share)) }
-    }),
+  return SHARE_OF_GREATEST_DRIFT.flatMap(({ angle, share }) => WINDS.map((wind) => ({ angle, share, wind }))).filter(
+    ({ wind, share }) => isWorthCorrecting(cruiseSpeed, wind, share),
   )
+}
 
-  return winds.filter(({ angleOfDrift }) => angleOfDrift > DRIFT_MARGIN)
+export function isWorthCorrecting(cruiseSpeed: number, wind: number, share: number): boolean {
+  return driftOf(cruiseSpeed, wind, share).angleOfDrift > DRIFT_MARGIN
 }
 
 function estimate({ cruiseSpeed }: Aircraft, draw: Draw): Calculation {
-  const { flown, left, planned, taken } = draw(checkpointsWhereDelayGrows(cruiseSpeed))
+  const checkpoint = draw(checkpointsWhereDelayGrows(cruiseSpeed))
+  const { flown, left, planned, taken } = checkpoint
+
+  return estimateCalculation(
+    checkpoint,
+    `En croisière, un repère est à ${flown} NM du précédent, prévu en ${planned} min. Vous mettez ${taken} min. Il reste ${left} NM sur la même route, avec le même vent et le même régime. Dans combien de temps arrivez-vous ?`,
+  )
+}
+
+export interface Checkpoint {
+  readonly flown: number
+  readonly left: number
+  readonly planned: number
+  readonly taken: number
+}
+
+export function estimateCalculation({ flown, left, planned, taken }: Checkpoint, statement: string): Calculation {
   const minutes = proportionOf(taken, left, flown)
   const gap = Math.abs(taken - planned)
 
   return {
     kind: 'estimate',
-    statement: `En croisière, un repère est à ${flown} NM du précédent, prévu en ${planned} min. Vous mettez ${taken} min. Il reste ${left} NM sur la même route, avec le même vent et le même régime. Dans combien de temps arrivez-vous ?`,
+    statement,
     asked: [{ label: 'Temps restant', unit: 'min', expected: minutes, ...within(ESTIMATE_MARGIN) }],
     formulas: ['Temps restant = temps mis × distance restante ÷ distance parcourue'],
     method: [
@@ -187,7 +241,7 @@ function checkpointsWhereDelayGrows(cruiseSpeed: number) {
   })
 }
 
-function proportionOf(taken: number, left: number, flown: number): number {
+export function proportionOf(taken: number, left: number, flown: number): number {
   return Math.round((taken * left) / flown)
 }
 
@@ -222,36 +276,85 @@ function fuelLeft({ consumption }: Aircraft, draw: Draw): Calculation {
   }
 }
 
-function diversion({ cruiseSpeed, consumption }: Aircraft, draw: Draw): Calculation {
+function diversion(aircraft: Aircraft, draw: Draw): Calculation {
   const distance = draw(DIVERSION_DISTANCES)
   const route = draw(ROUTES)
   const wind = draw(DIVERSION_WINDS)
   const fromTheRight = draw([true, false])
-  const factor = roundUp(baseFactor(cruiseSpeed) * 100) / 100
+  const factor = safeBaseFactor(aircraft.cruiseSpeed)
   const angleOfDrift = Math.round(roundTo(0.01, wind * factor))
-  const minutes = roundUp(distance * factor)
-  const fuel = roundUp(fuelFor(minutes, consumption))
-  const reallyBurnt = fuelFor(flightMinutes(distance, cruiseSpeed), consumption)
+  const [time, fuel] = safeTimeAndFuel(aircraft, distance)
 
   return {
     kind: 'diversion',
     statement: `Votre destination ferme. Le terrain de repli est à ${distance} NM, route vraie ${direction(route)}. Le vent vient du ${direction(windFrom(route, 90, fromTheRight))} vrai pour ${wind} kt. Quel cap vrai, combien de temps et combien d’essence ?`,
-    asked: [
-      headingOf(route, angleOfDrift, fromTheRight),
-      { label: 'Temps', unit: 'min', expected: minutes, below: Math.max(1, minutes * 0.1), above: Math.max(2, minutes * 0.1) },
-      { label: 'Essence', unit: 'L', expected: fuel, below: fuel - reallyBurnt + A_GLASS_OF_FUEL, above: Math.max(2, fuel * 0.2) },
+    asked: [headingOf(route, angleOfDrift, fromTheRight), time.asked, fuel.asked],
+    formulas: [
+      BASE_FACTOR,
+      GREATEST_DRIFT,
+      HEADING,
+      'Temps = distance × facteur de base, car le vent est de travers. Arrondissez à la minute supérieure.',
+      FUEL,
     ],
-    formulas: [BASE_FACTOR, GREATEST_DRIFT, HEADING, 'Temps = distance × facteur de base, car le vent est de travers. Arrondissez à la minute supérieure.', FUEL],
     method: [
-      `Facteur de base : 60 ÷ ${figures(cruiseSpeed)} ≈ ${figures(factor)}, arrondi vers le haut`,
+      safeBaseFactorOf(aircraft.cruiseSpeed),
       `Le vent est plein travers. Dérive : ${wind} × ${figures(factor)} ≈ ${angleOfDrift}°`,
       headingMethod(route, angleOfDrift, fromTheRight),
       TO_THE_COMPASS,
-      `Temps : ${distance} × ${figures(factor)} ${roundedUp(distance * factor, 'min', 'à la minute supérieure')}`,
-      `Essence : ${minutes} × ${figures(consumption)} ÷ 60 ${litres(fuelFor(minutes, consumption))}`,
-      'Vérifiez que la réserve finale reste intacte en plus.',
+      time.method,
+      fuel.method,
+      RESERVE_ON_TOP,
     ],
   }
+}
+
+export function timeAndFuelCalculation(aircraft: Aircraft, distance: number, statement: string): Calculation {
+  const [time, fuel] = safeTimeAndFuel(aircraft, distance)
+
+  return {
+    kind: 'diversion',
+    statement,
+    asked: [time.asked, fuel.asked],
+    formulas: [BASE_FACTOR, 'Temps = distance × facteur de base. Arrondissez à la minute supérieure.', FUEL],
+    method: [safeBaseFactorOf(aircraft.cruiseSpeed), time.method, fuel.method, RESERVE_ON_TOP],
+  }
+}
+
+interface AskedWithMethod {
+  readonly asked: AskedValue
+  readonly method: string
+}
+
+function safeTimeAndFuel({ cruiseSpeed, consumption }: Aircraft, distance: number): [AskedWithMethod, AskedWithMethod] {
+  const factor = safeBaseFactor(cruiseSpeed)
+  const minutes = roundUp(distance * factor)
+  const litresNeeded = roundUp(fuelFor(minutes, consumption))
+  const reallyBurnt = fuelFor(flightMinutes(distance, cruiseSpeed), consumption)
+
+  return [
+    {
+      asked: { label: 'Temps', unit: 'min', expected: minutes, below: Math.max(1, minutes * 0.1), above: Math.max(2, minutes * 0.1) },
+      method: `Temps : ${distance} × ${figures(factor)} ${roundedUp(distance * factor, 'min', 'à la minute supérieure')}`,
+    },
+    {
+      asked: {
+        label: 'Essence',
+        unit: 'L',
+        expected: litresNeeded,
+        below: litresNeeded - reallyBurnt + A_GLASS_OF_FUEL,
+        above: Math.max(2, litresNeeded * 0.2),
+      },
+      method: `Essence : ${minutes} × ${figures(consumption)} ÷ 60 ${litres(fuelFor(minutes, consumption))}`,
+    },
+  ]
+}
+
+function safeBaseFactor(airspeed: number): number {
+  return roundUp(baseFactor(airspeed) * 100) / 100
+}
+
+function safeBaseFactorOf(airspeed: number): string {
+  return `Facteur de base : 60 ÷ ${figures(airspeed)} ≈ ${figures(safeBaseFactor(airspeed))}, arrondi vers le haut`
 }
 
 function within(margin: number): Pick<AskedValue, 'below' | 'above'> {
