@@ -1,10 +1,6 @@
-import type { FuelRates } from '../../domain/fuelPlan'
+import type { AircraftRates } from '../../domain/fuelPlan'
 
-export interface AircraftRates extends FuelRates {
-  readonly name: string
-}
-
-// En litres par minute, d’après une fiche de devis carburant d’aéroclub.
+// En litres par minute, valeurs indicatives d’une fiche de devis carburant d’aéroclub. Croisière à 75 % de puissance.
 export const FUEL_RATES: readonly AircraftRates[] = [
   { name: 'DR420', cruise: 0.42, holding: 0.33 },
   { name: 'DR435', cruise: 0.35, holding: 0.25 },

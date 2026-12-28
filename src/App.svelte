@@ -2,6 +2,7 @@
   import type { Voice } from './application/voice'
   import { answerExam, handInExam, isExamOverdue, startExam } from './application/mockExam'
   import { beginCalculations, type FleetRepository } from './application/calculationTraining'
+  import { beginFuelPlan } from './application/fuelPlanTraining'
   import { beginRadioFlight } from './application/radioTraining'
   import { answerQuestion, beginFlight, type Progress, type ProgressRepository } from './application/revision'
   import { chosenAircraft, type Fleet } from './domain/aircraft'
@@ -200,7 +201,7 @@
     <RadioScreen flight={radioFlight} {voice} onleave={backToApron} onrestart={takeTheMicrophone} />
   {/key}
 {:else if planningFuel && !examUnderWay}
-  <FuelPlanScreen models={FUEL_RATES} draw={(rates) => drawFuelExercise(rates, randomDraw)} onleave={backToApron} />
+  <FuelPlanScreen models={FUEL_RATES} draw={(rates) => beginFuelPlan(progress, drawFuelExercise(rates, randomDraw))} onleave={backToApron} />
 {:else if choosingAircraft}
   <AircraftChoice {fleet} onchoose={calculateWith} onleave={backToApron} />
 {:else if calculations}

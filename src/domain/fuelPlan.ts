@@ -9,6 +9,10 @@ export interface FuelRates {
   readonly holding: number
 }
 
+export interface AircraftRates extends FuelRates {
+  readonly name: string
+}
+
 export interface PlannedFlight {
   readonly legMinutes: number
   readonly airfields: number

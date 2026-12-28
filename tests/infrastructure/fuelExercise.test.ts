@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { isRight } from '../../src/domain/calculation'
+import type { FuelLineId } from '../../src/domain/fuelExercise'
 import type { Draw } from '../../src/domain/radioConditions'
 import { FUEL_RATES } from '../../src/infrastructure/fuel/fuelRates'
-import { drawFuelExercise, type FuelLineId } from '../../src/infrastructure/fuel/fuelExercise'
+import { drawFuelExercise } from '../../src/infrastructure/fuel/fuelExercise'
 
 function repeatableDraw(): Draw {
   let seed = 1
@@ -53,12 +54,9 @@ describe('Fuel exercise', () => {
     expect(refused).toEqual([])
   })
 
-  it('never accepts a line short of more than a glass of fuel', () => {
+  it('never accepts a line short of what is really needed', () => {
     const short = manyExercises.flatMap(({ exercise }) =>
-      exercise.sections.flatMap((section) => section.lines).filter(({ id, asked, exact }) => {
-        const isTotal = ['stage', 'reserves', 'regulatory', 'required'].includes(id)
-        return isRight(asked, exact - (isTotal ? 1.3 : 0.3))
-      }),
+      exercise.sections.flatMap((section) => section.lines).filter(({ asked, exact }) => isRight(asked, exact - 0.01)),
     )
 
     expect(short).toEqual([])
@@ -70,6 +68,44 @@ describe('Fuel exercise', () => {
     )
 
     expect(generous).toEqual([])
+  })
+
+  it('accepts exactly the range it shows', () => {
+    const contradicting = manyExercises.flatMap(({ exercise }) =>
+      exercise.sections
+        .flatMap((section) => section.lines)
+        .filter(({ asked, accepted }) => {
+          const [from, to] = [...accepted.matchAll(/\d+(?:,\d+)?/g)].map(([figures]) => Number(figures.replace(',', '.')))
+          const around = Array.from({ length: 11 }, (_, index) => asked.expected - 5 + index)
+          return !isRight(asked, from) || !isRight(asked, to) || around.some((litres) => isRight(asked, litres) !== (litres >= from! && litres <= to!))
+        }),
+    )
+
+    expect(contradicting).toEqual([])
+  })
+
+  it('draws a wind an aircraft of the club could meet', () => {
+    const windy = manyExercises.filter((drawn) =>
+      ['Trajet', 'Solution alternative'].some((fact) => {
+        const [without, withWind] = minutesIn(drawn, fact)
+        const longer = withWind! / without!
+        return longer < 1.1 || longer > 1.25
+      }),
+    )
+
+    expect(windy.map(({ exercise }) => exercise.facts)).toEqual([])
+  })
+
+  it('speaks of fuel in general, since some of these aircraft burn kerosene', () => {
+    const texts = manyExercises.flatMap(({ exercise }) => [...exercise.facts, exercise.decision.why])
+
+    expect(texts.filter((text) => /essence/i.test(text))).toEqual([])
+  })
+
+  it('does not pass the rules of a flying club off as the law', () => {
+    const reasons = manyExercises.map(({ exercise }) => exercise.decision.why)
+
+    expect(reasons.filter((why) => /réglementaire/.test(why))).toEqual([])
   })
 
   it('is not fooled by the leg without wind', () => {
@@ -91,11 +127,12 @@ describe('Fuel exercise', () => {
     expect(fooledBy('final-reserve', dayReserveAtNight)).toEqual([])
   })
 
-  it('leads to the same decision whether or not each line was rounded up', () => {
+  it('leads every accepted total to the same decision', () => {
     const debatable = manyExercises.filter((drawn) => {
       const { asked, exact } = lineOf(drawn, 'required')
       const { usable } = drawn.exercise
-      return usable >= exact !== usable >= asked.expected
+      const highestAccepted = asked.expected + asked.above
+      return usable >= exact !== usable >= highestAccepted
     })
 
     expect(debatable.map(({ exercise }) => exercise)).toEqual([])
@@ -111,22 +148,13 @@ describe('Fuel exercise', () => {
     expect(fooledBy('hazards', blunder)).toEqual([])
   })
 
-  it('never puts the usable fuel too close to what is needed', () => {
-    const tooClose = manyExercises.filter(({ exercise }) => {
-      const required = exercise.sections.at(-1)!.lines.at(-1)!
-      return Math.abs(exercise.usable - required.asked.expected) < 2 && exercise.usable !== required.asked.expected
-    })
-
-    expect(tooClose).toEqual([])
-  })
-
-  it('decides from the whole amount, and says when the flight would only be legal', () => {
+  it('decides from the whole amount, and says when only the minimum of the sheet is met', () => {
     const wrong = manyExercises.filter((drawn) => {
       const { decision, usable } = drawn.exercise
       const required = lineOf(drawn, 'required').asked.expected
       const regulatory = lineOf(drawn, 'regulatory').asked.expected
       const onlyLegal = usable >= regulatory && usable < required
-      return decision.mayDepart !== usable >= required || decision.why.includes('minimum réglementaire est atteint') !== onlyLegal
+      return decision.mayDepart !== usable >= required || decision.why.includes('minimum de la fiche est atteint') !== onlyLegal
     })
     const outcomes = new Set(manyExercises.map(({ exercise }) => exercise.decision.why.replace(/\d+/g, '').slice(0, 20)))
 

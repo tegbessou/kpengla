@@ -1,7 +1,13 @@
 <script lang="ts">
-  import { acceptedRange, isRight } from '../domain/calculation'
-  import type { FuelExercise } from '../infrastructure/fuel/fuelExercise'
-  import type { AircraftRates } from '../infrastructure/fuel/fuelRates'
+  import {
+    countRightLines,
+    isRightDecision,
+    isRightLine,
+    type DepartureDecision,
+    type FilledLines,
+    type FuelExercise,
+  } from '../domain/fuelExercise'
+  import type { AircraftRates } from '../domain/fuelPlan'
 
   interface Props {
     models: readonly AircraftRates[]
@@ -14,15 +20,15 @@
   // svelte-ignore state_referenced_locally
   let rates = $state.raw(models[0]!)
   let exercise = $state.raw<FuelExercise>()
-  let typed = $state<Record<string, number | null>>({})
-  let decision = $state<'go' | 'stay'>()
+  let typed = $state<{ -readonly [Line in keyof FilledLines]: FilledLines[Line] }>({})
+  let decision = $state<DepartureDecision>()
   let corrected = $state(false)
   let heading = $state<HTMLElement>()
   let correctionHeading = $state<HTMLElement>()
 
-  const lines = $derived(exercise?.sections.flatMap((section) => section.lines) ?? [])
-  const rightLines = $derived(lines.filter((line) => isRight(line.asked, typed[line.id] ?? undefined)).length)
-  const rightDecision = $derived(decision !== undefined && (decision === 'go') === exercise?.decision.mayDepart)
+  const lineCount = $derived(exercise?.sections.flatMap((section) => section.lines).length ?? 0)
+  const rightLines = $derived(exercise ? countRightLines(exercise, typed) : 0)
+  const rightDecision = $derived(exercise ? isRightDecision(exercise, decision) : false)
 
   $effect(() => {
     if (corrected) correctionHeading?.focus()
@@ -58,7 +64,7 @@
 <main>
   {#if !exercise}
     <h1 bind:this={heading} tabindex="-1">Devis carburant</h1>
-    <p>Recevez un vol, remplissez la fiche en litres, puis décidez si vous partez.</p>
+    <p>Recevez un vol, remplissez la fiche en litres, puis décidez si vous partez. Une fiche vaut pour une seule branche.</p>
     <fieldset>
       <legend>Avion</legend>
       {#each models as model (model.name)}
@@ -69,8 +75,8 @@
       {/each}
     </fieldset>
     <p class="note">
-      Ces consommations servent à s’entraîner. Pour un vrai vol, prenez celles de votre avion et faites relire votre devis à
-      votre instructeur.
+      Consommations indicatives, en croisière à 75 % de puissance. Pour un vrai vol, prenez celles de votre avion et faites
+      relire votre devis à votre instructeur. La fiche n’a pas de ligne pour le roulage : demandez-lui comment le compter.
     </p>
     <div class="actions">
       <button class="primary" onclick={takeAFlight}>Recevoir un vol</button>
@@ -81,24 +87,24 @@
     <ul class="facts">
       {#each exercise.facts as fact (fact)}<li>{fact}</li>{/each}
       <li>{rates.name} : croisière {perMinute(rates.cruise)}, attente {perMinute(rates.holding)}</li>
-      <li>Essence utilisable à bord : {exercise.usable} L</li>
+      <li>Carburant utilisable à bord : {exercise.usable} L</li>
     </ul>
 
     {#if corrected}
       <h2 bind:this={correctionHeading} tabindex="-1">
-        {rightLines} {rightLines > 1 ? 'lignes justes' : 'ligne juste'} sur {lines.length}, {rightDecision
+        {rightLines} {rightLines > 1 ? 'lignes justes' : 'ligne juste'} sur {lineCount}, {rightDecision
           ? 'bonne décision'
           : 'décision à revoir'}
       </h2>
       {#each exercise.sections as section (section.title)}
         <section>
           <h3>{section.title}</h3>
-          {#each section.lines as { id, asked, rule, method } (id)}
-            {@render verdict(isRight(asked, typed[id] ?? undefined), asked.label, [
-              `${asked.expected} L`,
-              wordingOf(typed[id]),
-              method,
-              `Règle : ${rule}. Accepté de ${acceptedRange(asked).from} à ${acceptedRange(asked).to} L.`,
+          {#each section.lines as line (line.id)}
+            {@render verdict(isRightLine(line, typed), line.asked.label, [
+              `${line.asked.expected} L`,
+              wordingOf(typed[line.id]),
+              line.method,
+              `Règle : ${line.rule}. ${line.accepted}`,
             ])}
           {/each}
         </section>
@@ -106,7 +112,7 @@
       <section>
         <h3>Décision</h3>
         {@render verdict(rightDecision, 'Partir', [
-          exercise.decision.mayDepart ? 'Oui, vous pouvez partir' : 'Non, vous ne partez pas',
+          exercise.decision.mayDepart ? 'Côté carburant, oui' : 'Non, vous ne partez pas',
           decision === undefined ? 'Pas de réponse' : `Votre réponse : ${decision === 'go' ? 'oui' : 'non'}`,
           exercise.decision.why,
         ])}
@@ -116,7 +122,7 @@
         <button class="quiet" onclick={onleave}>Retour au terrain</button>
       </div>
     {:else}
-      <p class="note">Litres = minutes × consommation. Arrondissez chaque ligne au litre supérieur.</p>
+      <p class="note">Litres = minutes × consommation. Arrondissez chaque ligne au litre supérieur. Arrondir seulement le total est accepté aussi.</p>
       <form onsubmit={check}>
         {#each exercise.sections as section (section.title)}
           <fieldset>
